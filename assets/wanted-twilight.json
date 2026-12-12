@@ -1,0 +1,18 @@
+{
+  "titre": "WANTED – My Little Pony TCG (Kayou)",
+  "sous_titre": "Deck Twilight Sparkle · VO anglaise · cartes jouables (Fantasy Wonderland BP01 / starter SD01A)",
+  "note": "Versions Shining (※) acceptées · Échange ou achat · Total : 20 cartes",
+  "cartes": [
+    {"qte": 4, "nom": "Found Scroll", "num": "BP01-SPR21", "rarete": "Sapphire Rare", "ponyrec": 107},
+    {"qte": 2, "nom": "Twilight Sparkle", "num": "SD01A-SR01", "rarete": "Silver Rare", "ponyrec": 273},
+    {"qte": 2, "nom": "Super Spicy Sauce", "num": "BP01-SPR22", "rarete": "Sapphire Rare", "ponyrec": 108},
+    {"qte": 2, "nom": "Twilight Sparkle", "num": "BP01-CR07", "rarete": "Colorful Rare", "ponyrec": 133},
+    {"qte": 1, "nom": "Twilight Sparkle", "num": "BP01-CR01", "rarete": "Colorful Rare", "ponyrec": 127},
+    {"qte": 2, "nom": "Twilight Sparkle", "num": "BP01-C02", "rarete": "Common", "ponyrec": 2},
+    {"qte": 2, "nom": "Spike", "num": "BP01-C14", "rarete": "Common", "ponyrec": 14},
+    {"qte": 1, "nom": "Owlowiscious", "num": "BP01-SR07", "rarete": "Silver Rare", "ponyrec": 79},
+    {"qte": 2, "nom": "Owlowiscious", "num": "SD01A-SR02", "rarete": "Silver Rare", "ponyrec": 274},
+    {"qte": 1, "nom": "Search the Library", "num": "SD01A-SPR02", "rarete": "Sapphire Rare", "ponyrec": 276},
+    {"qte": 1, "nom": "Experience Report", "num": "SD01A-SPR03", "rarete": "Sapphire Rare", "ponyrec": 277}
+  ]
+}

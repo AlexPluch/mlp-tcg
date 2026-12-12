@@ -1,0 +1,70 @@
+{
+  "titre": "WANTED – My Little Pony TCG (Kayou)",
+  "sous_titre": "Deck Pinkie Pie · VO anglaise · cartes jouables (Fantasy Wonderland BP01)",
+  "note": "Versions Shining (※) acceptées · Échange ou achat · Total : 16 cartes",
+  "cartes": [
+    {
+      "qte": 3,
+      "nom": "Pinkie Pie's Flying Device",
+      "num": "BP01-SPR25",
+      "rarete": "Sapphire Rare",
+      "ponyrec": 111
+    },
+    {
+      "qte": 2,
+      "nom": "Time for Clean-up!",
+      "num": "BP01-SPR02",
+      "rarete": "Sapphire Rare",
+      "ponyrec": 88
+    },
+    {
+      "qte": 3,
+      "nom": "Pinkie Pie",
+      "num": "BP01-GR03",
+      "rarete": "Gold Rare",
+      "ponyrec": 117
+    },
+    {
+      "qte": 2,
+      "nom": "Pinkie Pie",
+      "num": "BP01-U05",
+      "rarete": "Uncommon",
+      "ponyrec": 53
+    },
+    {
+      "qte": 2,
+      "nom": "Pinkie Pie",
+      "num": "BP01-SR03",
+      "rarete": "Silver Rare",
+      "ponyrec": 75
+    },
+    {
+      "qte": 1,
+      "nom": "Pinkie Pie",
+      "num": "BP01-CR03",
+      "rarete": "Colorful Rare",
+      "ponyrec": 129
+    },
+    {
+      "qte": 1,
+      "nom": "Gummy",
+      "num": "BP01-SR09",
+      "rarete": "Silver Rare",
+      "ponyrec": 81
+    },
+    {
+      "qte": 1,
+      "nom": "Pinkie Pie",
+      "num": "BP01-GR09",
+      "rarete": "Gold Rare",
+      "ponyrec": 123
+    },
+    {
+      "qte": 1,
+      "nom": "Pinkie Pie",
+      "num": "BP01-CR09",
+      "rarete": "Colorful Rare",
+      "ponyrec": 135
+    }
+  ]
+}

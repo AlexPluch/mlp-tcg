@@ -1,0 +1,16 @@
+# Liste blanche : tout est ignoré sauf ce qui est listé ici.
+/*
+!/.gitignore
+!/CLAUDE.md
+!/About.md
+!/Roadmap.md
+!/wanted.py
+!/site.py
+!/files/
+!/assets/
+!/docs/
+# Visuels Kayou/Hasbro : jamais dans le dépôt public (voir CLAUDE.md, Interdits)
+/assets/cartes/
+*.webp
+*.png
+*.jpg

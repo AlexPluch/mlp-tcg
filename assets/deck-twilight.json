@@ -1,0 +1,243 @@
+{
+  "titre": "Deck Twilight Sparkle",
+  "version": "v1.1",
+  "fiche": "files/deck-twilight.md",
+  "resume": "Courbe basse, Owlowiscious + Twilight SR pour retirer, Événements en défausse pour activer CR01 / CR07.",
+  "main_character": {
+    "qte": 1,
+    "nom": "Twilight Sparkle",
+    "num": "SD01-RR01",
+    "ponyrec": 279
+  },
+  "story": {
+    "nom": "The Ticket Master",
+    "cartes": [
+      {
+        "qte": 1,
+        "nom": "I",
+        "num": "BP01-C25",
+        "ponyrec": 25
+      },
+      {
+        "qte": 1,
+        "nom": "II",
+        "num": "BP01-C26",
+        "ponyrec": 26
+      },
+      {
+        "qte": 1,
+        "nom": "III",
+        "num": "BP01-C27",
+        "ponyrec": 27
+      },
+      {
+        "qte": 1,
+        "nom": "IV",
+        "num": "BP01-C28",
+        "ponyrec": 28
+      }
+    ]
+  },
+  "scene": {
+    "qte": 15,
+    "nom": "Golden Oak Library",
+    "num": "SD01-ER01",
+    "ponyrec": 236
+  },
+  "sections": [
+    {
+      "titre": "Personnages",
+      "cartes": [
+        {
+          "qte": 3,
+          "nom": "Owlowiscious",
+          "num": "BP01-SR07",
+          "ponyrec": 79,
+          "cout_insp": "1/2",
+          "effet": "Appear : +1 si une Twilight est en jeu"
+        },
+        {
+          "qte": 1,
+          "nom": "Twilight Sparkle",
+          "num": "BP01-SR01",
+          "ponyrec": 73,
+          "cout_insp": "1/2",
+          "effet": "Pioche 2, défausse 1 si un Spike est en défausse"
+        },
+        {
+          "qte": 4,
+          "nom": "Owlowiscious",
+          "num": "SD01A-C05",
+          "ponyrec": 264,
+          "cout_insp": "2/3",
+          "effet": "Regarde la carte du dessus, la laisse ou la met dessous"
+        },
+        {
+          "qte": 3,
+          "nom": "Spike",
+          "num": "SD01A-U04",
+          "ponyrec": 272,
+          "cout_insp": "2/3",
+          "effet": "Appear : défausse 1, pioche 1"
+        },
+        {
+          "qte": 2,
+          "nom": "Spike",
+          "num": "BP01-C14",
+          "ponyrec": 14,
+          "cout_insp": "2/3",
+          "effet": "+2 pendant ton tour si une Twilight est en défausse"
+        },
+        {
+          "qte": 1,
+          "nom": "Twilight Sparkle",
+          "num": "BP01-CR07",
+          "ponyrec": 133,
+          "cout_insp": "2/3",
+          "effet": "+2 pendant ton tour si un Événement est en défausse"
+        },
+        {
+          "qte": 2,
+          "nom": "Owlowiscious",
+          "num": "SD01A-SR02",
+          "ponyrec": 274,
+          "cout_insp": "3/4",
+          "effet": "Appear : une Twilight +2"
+        },
+        {
+          "qte": 3,
+          "nom": "Spike",
+          "num": "SD01A-U03",
+          "ponyrec": 271,
+          "cout_insp": "3/4",
+          "effet": "Farewell : pioche 2, défausse 1"
+        },
+        {
+          "qte": 3,
+          "nom": "Twilight Sparkle",
+          "num": "SD01A-U01",
+          "ponyrec": 269,
+          "cout_insp": "3/4",
+          "effet": "Appear : +2"
+        },
+        {
+          "qte": 2,
+          "nom": "Twilight Sparkle",
+          "num": "SD01-SR01",
+          "ponyrec": 208,
+          "cout_insp": "3/4",
+          "effet": "Tap : pioche 1, défausse 1"
+        },
+        {
+          "qte": 3,
+          "nom": "Twilight Sparkle",
+          "num": "SD01-U01",
+          "ponyrec": 201,
+          "cout_insp": "4/5",
+          "effet": "Appear : pioche 2 si la carte du dessus est un Événement"
+        },
+        {
+          "qte": 1,
+          "nom": "Twilight Sparkle",
+          "num": "BP01-C02",
+          "ponyrec": 2,
+          "cout_insp": "4/5",
+          "effet": "Appear : pioche 1 si un Événement est en défausse"
+        },
+        {
+          "qte": 1,
+          "nom": "Twilight Sparkle",
+          "num": "BP01-GR07",
+          "ponyrec": 121,
+          "cout_insp": "4/5",
+          "effet": "Appear : récupère un Spike de coût 3 ou moins"
+        },
+        {
+          "qte": 1,
+          "nom": "Twilight Sparkle",
+          "num": "BP01-CR01",
+          "ponyrec": 127,
+          "cout_insp": "4/5",
+          "effet": "Appear : un adversaire -3 si un Événement est en défausse"
+        },
+        {
+          "qte": 2,
+          "nom": "Twilight Sparkle",
+          "num": "SD01A-SR01",
+          "ponyrec": 273,
+          "cout_insp": "5/5",
+          "effet": "Appear : retire un adversaire d'Insp. 5 ou moins (avec Owlowiscious)"
+        },
+        {
+          "qte": 1,
+          "nom": "Twilight Sparkle",
+          "num": "PR13",
+          "ponyrec": 851,
+          "cout_insp": "5/5",
+          "effet": "Adventure : tes Licornes +1"
+        }
+      ]
+    },
+    {
+      "titre": "Événements et Objets",
+      "cartes": [
+        {
+          "qte": 4,
+          "nom": "Field Reference",
+          "num": "SD01A-SPR01",
+          "ponyrec": 275,
+          "cout_insp": "2",
+          "effet": "Une Twilight +2"
+        },
+        {
+          "qte": 3,
+          "nom": "Search the Library",
+          "num": "SD01A-SPR02",
+          "ponyrec": 276,
+          "cout_insp": "3",
+          "effet": "Pioche 2"
+        },
+        {
+          "qte": 3,
+          "nom": "Experience Report",
+          "num": "SD01A-SPR03",
+          "ponyrec": 277,
+          "cout_insp": "3",
+          "effet": "Un personnage ne peut pas être retiré pendant le Contact"
+        },
+        {
+          "qte": 4,
+          "nom": "Guiding Tome",
+          "num": "SD01A-SPR04",
+          "ponyrec": 278,
+          "cout_insp": "2",
+          "effet": "Objet sur une Twilight : ses voisins +1"
+        },
+        {
+          "qte": 1,
+          "nom": "Deliver letters",
+          "num": "BP01-SPR03",
+          "ponyrec": 89,
+          "cout_insp": "1",
+          "effet": "Pioche 1 si Twilight ou Spike est en jeu"
+        },
+        {
+          "qte": 1,
+          "nom": "Head Up to the Night Sky",
+          "num": "BP01-SPR20",
+          "ponyrec": 106,
+          "cout_insp": "2",
+          "effet": "Une Twilight de coût 3 ou moins +3"
+        },
+        {
+          "qte": 1,
+          "nom": "Accidentally Burnt Book",
+          "num": "BP01-SPR18",
+          "ponyrec": 104,
+          "cout_insp": "2",
+          "effet": "Un personnage +2"
+        }
+      ]
+    }
+  ]
+}

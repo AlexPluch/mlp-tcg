@@ -1,0 +1,45 @@
+# Roadmap
+
+## Deck Twilight : cartes à obtenir (voir `files/deck-twilight.md`)
+
+- [ ] 4 Found Scroll BP01-SPR21
+- [ ] 2 Twilight Sparkle SD01A-SR01
+- [ ] 2 Super Spicy Sauce BP01-SPR22
+- [ ] 2 Twilight Sparkle BP01-CR07
+- [ ] 1 Twilight Sparkle BP01-CR01
+- [ ] 2 Twilight Sparkle BP01-C02
+- [ ] 2 Spike BP01-C14
+- [ ] 1 Owlowiscious BP01-SR07
+- [ ] 2 Owlowiscious SD01A-SR02
+- [ ] 1 Search the Library SD01A-SPR02 (bonus)
+- [ ] 1 Experience Report SD01A-SPR03 (bonus)
+- [ ] Ou bien un 2e starter Twilight, qui couvre SR01, SR02 et les 2 bonus
+- [ ] Passer en v1.1 : +Deliver letters, +Head Up to the Night Sky, +Accidentally Burnt Book, -3 Twilight BP01-U01
+- [ ] Une fois les cartes reçues : passer au deck v2, puis mettre à jour `assets/wanted-twilight.json` et relancer `wanted.py`
+
+## Deck Pinkie Pie
+
+- [x] Photographier le starter Pinkie Pie et les cartes Pinkie Pie du display
+- [x] Construire le deck dans `files/deck-pinkie-pie.md`
+- [x] Faire la liste d'achats, `assets/wanted-pinkie-pie.json` et l'image `output/wanted-pinkie-pie.png`
+- [ ] Monter le deck v1
+- [x] Relever le numéro de la Pinkie holo sombre (SD01-GR03), compter les Gummy SD01C-SR02 (2)
+- [ ] Cartes à obtenir pour la v2 : 3 Flying Device BP01-SPR25, 2 Time for Clean-up! BP01-SPR02, 3 Pinkie BP01-GR03, 2 Pinkie BP01-U05, 2 Pinkie BP01-SR03, 1 Pinkie BP01-CR03, 1 Gummy BP01-SR09, 1 Pinkie BP01-GR09, 1 Pinkie BP01-CR09
+
+## Échanges
+
+- [ ] Poster `output/wanted-twilight.png`, `output/wanted-pinkie-pie.png`, `output/trade.png` et `output/trade-communes.png` sur les groupes Discord
+- [ ] Retirer de `assets/trade.json` ou `assets/trade-communes.json` les cartes échangées, puis relancer `wanted.py` (`--colonnes 5` pour les communes)
+
+## Démos
+
+- [ ] Préparer les 2 decks pour des démos (fiche résumé des règles à imprimer ?)
+- [ ] Tester les pistes des listes de tournoi (`files/ressources.md`) : 4 BP01-U01 dans Twilight, Trixie BP01-SR14, Wire Accident BP01-SPR10
+
+## Mini-site
+
+- [x] Choisir la forme : générateur Python (`site.py`) + GitHub Pages
+- [x] Dépôt git local, decklists JSON, `docs/` généré et vérifié en local
+- [ ] Publier `AlexPluch/mlp-tcg` (public) et activer Pages sur `main` / `docs`
+- [ ] Ajouter le dépôt dans la carte des projets de `~/projets/CLAUDE.md`
+- [ ] Idées : page « nos parties » (résultats entre copains), decks des copains

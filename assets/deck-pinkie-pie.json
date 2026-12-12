@@ -1,0 +1,236 @@
+{
+  "titre": "Deck Pinkie Pie",
+  "version": "v1",
+  "fiche": "files/deck-pinkie-pie.md",
+  "resume": "Objets à coût 1, cartes qui comptent les Objets, moteur de pioche Gummy.",
+  "main_character": {
+    "qte": 1,
+    "nom": "Pinkie Pie",
+    "num": "SD01-RR03",
+    "ponyrec": null
+  },
+  "story": {
+    "nom": "Party of One",
+    "cartes": [
+      {
+        "qte": 1,
+        "nom": "I",
+        "num": "BP01-C33",
+        "ponyrec": 33
+      },
+      {
+        "qte": 1,
+        "nom": "II",
+        "num": "BP01-C34",
+        "ponyrec": 34
+      },
+      {
+        "qte": 1,
+        "nom": "III",
+        "num": "BP01-C35",
+        "ponyrec": 35
+      },
+      {
+        "qte": 1,
+        "nom": "IV",
+        "num": "BP01-C36",
+        "ponyrec": 36
+      }
+    ]
+  },
+  "scene": {
+    "qte": 15,
+    "nom": "Sugarcube Corner",
+    "num": "SD01-ER03",
+    "ponyrec": 238
+  },
+  "sections": [
+    {
+      "titre": "Personnages",
+      "cartes": [
+        {
+          "qte": 2,
+          "nom": "Gummy",
+          "num": "SD01C-SR02",
+          "ponyrec": null,
+          "cout_insp": "1/1",
+          "effet": "Farewell : pioche 1, défausse 1"
+        },
+        {
+          "qte": 2,
+          "nom": "Gummy",
+          "num": "SD01C-C05",
+          "ponyrec": null,
+          "cout_insp": "1/2"
+        },
+        {
+          "qte": 4,
+          "nom": "Pinkie Pie",
+          "num": "SD01C-C01",
+          "ponyrec": null,
+          "cout_insp": "2/3",
+          "effet": "Fin de ton tour : pioche 1 si un Gummy est en jeu"
+        },
+        {
+          "qte": 2,
+          "nom": "Pinkie Pie",
+          "num": "SD01C-SR01",
+          "ponyrec": null,
+          "cout_insp": "2/3",
+          "effet": "+2 tant qu'un de tes personnages porte un Objet"
+        },
+        {
+          "qte": 3,
+          "nom": "Pinkie Pie",
+          "num": "SD01C-U01",
+          "ponyrec": null,
+          "cout_insp": "2/4"
+        },
+        {
+          "qte": 1,
+          "nom": "Pinkie Pie",
+          "num": "SD01-GR03",
+          "ponyrec": 226,
+          "cout_insp": "2/3",
+          "effet": "Pre-plan : tous tes personnages +1"
+        },
+        {
+          "qte": 3,
+          "nom": "Gummy",
+          "num": "SD01C-U04",
+          "ponyrec": null,
+          "cout_insp": "3/4",
+          "effet": "+2 pendant ton tour"
+        },
+        {
+          "qte": 3,
+          "nom": "Pinkie Pie",
+          "num": "SD01C-U02",
+          "ponyrec": null,
+          "cout_insp": "3/4",
+          "effet": "+2 pendant ton tour si un Objet est en défausse"
+        },
+        {
+          "qte": 1,
+          "nom": "Pinkie Pie",
+          "num": "BP01-C06",
+          "ponyrec": 6,
+          "cout_insp": "3/4",
+          "effet": "Farewell : pioche 1"
+        },
+        {
+          "qte": 3,
+          "nom": "Mrs. Cake",
+          "num": "SD01C-U03",
+          "ponyrec": null,
+          "cout_insp": "4/5",
+          "effet": "Appear : un adversaire -2"
+        },
+        {
+          "qte": 2,
+          "nom": "Gummy",
+          "num": "BP01-SR09",
+          "ponyrec": 81,
+          "cout_insp": "4/5",
+          "effet": "Farewell : pioche 2, défausse 1"
+        },
+        {
+          "qte": 1,
+          "nom": "Mrs. Cake",
+          "num": "SD01C-C03",
+          "ponyrec": null,
+          "cout_insp": "4/6"
+        },
+        {
+          "qte": 1,
+          "nom": "Zecora",
+          "num": "BP01-SR13",
+          "ponyrec": 85,
+          "cout_insp": "5/6",
+          "effet": "Appear : retire un adversaire d'Insp. 5 ou moins si il a plus de Plans"
+        },
+        {
+          "qte": 2,
+          "nom": "Pinkie Pie",
+          "num": "SD01C-C02",
+          "ponyrec": null,
+          "cout_insp": "6/8"
+        }
+      ]
+    },
+    {
+      "titre": "Objets",
+      "cartes": [
+        {
+          "qte": 4,
+          "nom": "Pinkie's Flying Balloon",
+          "num": "SD01C-SPR04",
+          "ponyrec": null,
+          "cout_insp": "1",
+          "effet": "Sur Pinkie : +1"
+        },
+        {
+          "qte": 4,
+          "nom": "Instrument Set",
+          "num": "SD01C-SPR02",
+          "ponyrec": null,
+          "cout_insp": "1",
+          "effet": "+1 pendant ton tour"
+        },
+        {
+          "qte": 2,
+          "nom": "Head Umbrella",
+          "num": "SD01C-SPR03",
+          "ponyrec": null,
+          "cout_insp": "3",
+          "effet": "+2 pendant le tour adverse"
+        },
+        {
+          "qte": 2,
+          "nom": "Funny Glasses",
+          "num": "SD01-SPR07",
+          "ponyrec": 220,
+          "cout_insp": "3",
+          "effet": "Sur Pinkie : part à sa place si elle devait être retirée"
+        }
+      ]
+    },
+    {
+      "titre": "Événements",
+      "cartes": [
+        {
+          "qte": 3,
+          "nom": "Blue Curse",
+          "num": "SD01C-SPR01",
+          "ponyrec": null,
+          "cout_insp": "2",
+          "effet": "Pioche 2, défausse 1"
+        },
+        {
+          "qte": 2,
+          "nom": "Meteor Shower",
+          "num": "SD01-SPR06",
+          "ponyrec": 219,
+          "cout_insp": "2",
+          "effet": "Récupère un Objet de coût 2 ou moins"
+        },
+        {
+          "qte": 2,
+          "nom": "Make a Cake",
+          "num": "BP01-SPR11",
+          "ponyrec": 97,
+          "cout_insp": "2",
+          "effet": "Récupère un personnage de coût 3 ou moins"
+        },
+        {
+          "qte": 1,
+          "nom": "Time for Clean-up!",
+          "num": "BP01-SPR02",
+          "ponyrec": 88,
+          "cout_insp": "3",
+          "effet": "Retire un adversaire d'Insp. 4 ou moins"
+        }
+      ]
+    }
+  ]
+}

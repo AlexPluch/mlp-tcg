@@ -1,0 +1,24 @@
+# mlp-tcg
+
+My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange avec visuels.
+
+## Commandes
+- Image « WANTED » pour Discord : `python3 -I wanted.py assets/wanted-<deck>.json --dry-run`, puis sans `--dry-run`. Elle télécharge les visuels manquants depuis PonyRec vers `assets/cartes/<numéro>.webp` et écrit `output/wanted-<deck>.html` et `.png`.
+
+- Mini-site : `python3 -I site.py --dry-run`, puis sans `--dry-run`. Il lit `assets/deck-*.json`, les listes wanted / trade et `files/*.md`, complète le cache `assets/ponyrec-images.json` (adresses og:image, aucune image téléchargée) et écrit `docs/` (servi par GitHub Pages). Aperçu local : `python3 -m http.server 8765 --directory docs`.
+
+## Règles
+- Une fiche par deck : `files/deck-<poney>.md` (version montée, banc, version visée, liste d'achats, conseils).
+- Vérifier le texte d'une carte sur le wiki fan ou PonyRec avant de la conseiller ; le lien PonyRec d'une carte est sur sa page du wiki. Ne jamais deviner un identifiant PonyRec.
+- Visuels nommés par numéro de carte (`BP01-SPR21.webp`).
+- Tout script qui modifie quelque chose propose `--dry-run`.
+- Une decklist modifiée dans `files/deck-<poney>.md` doit l'être aussi dans `assets/deck-<poney>.json` (le site affiche le JSON).
+- `docs/` est généré : ne pas le modifier à la main, relancer `site.py`.
+- Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git.
+
+## Interdits
+- Jamais de secret dans un fichier (variables d'environnement). Ne pas lire les fichiers `.env*`.
+- Ne pas publier ni revendre les visuels Kayou/Hasbro : usage perso (listes d'échange) seulement. Le site les affiche depuis PonyRec, il ne les héberge pas.
+
+## Suivi
+- Suivi : `About.md` dans ce dossier (état, décisions et leur raison).

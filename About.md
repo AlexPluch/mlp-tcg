@@ -1,0 +1,73 @@
+# mlp-tcg
+
+**But :** suivre mes decks du My Little Pony TCG de Kayou (VO anglaise, 2026) : règles, listes, évolutions, cartes à acheter ou échanger, conseils de jeu. Objectif : avoir 2 decks prêts (Twilight Sparkle et Pinkie Pie) pour faire des démos.
+
+## Contenu
+
+| Fichier | Rôle |
+|---|---|
+| `files/regles.md` | Résumé des règles de construction et de jeu, vocabulaire des cartes |
+| `files/deck-twilight.md` | Deck Twilight : version v1 montée, v1.1 possible tout de suite, banc, version v2 visée, liste d'achats, conseils de jeu |
+| `files/deck-pinkie-pie.md` | Deck Pinkie Pie (Objets) : version v1 proposée, banc, liste d'achats, conseils de jeu, points à vérifier |
+| `assets/wanted-<deck>.json`, `assets/trade.json`, `assets/trade-communes.json` | Listes des cartes recherchées et des cartes à échanger (entrées de `wanted.py`) |
+| `assets/cartes/<numéro>.webp` | Visuels des cartes, téléchargés depuis PonyRec |
+| `assets/deck-<poney>.json` | Decklists structurées (numéro, ID PonyRec, coût/Insp., effet), entrées de `site.py` |
+| `site.py`, `docs/` | Mini-site statique pour les copains (GitHub Pages), généré depuis les JSON et les fiches |
+| `wanted.py` | Génère l'image « WANTED » pour Discord (HTML puis PNG via Chrome headless) |
+| `output/wanted-twilight.png`, `output/wanted-pinkie-pie.png`, `output/trade.png`, `output/trade-communes.png` | Images à poster sur les groupes Discord d'échange |
+| `Roadmap.md` | Achats en cours, montage du deck Pinkie, démos |
+
+## Ressources
+
+- Base de cartes et deck builder : [PonyRec](https://ponyrec.net/) (visuels : balise `og:image` de `https://ponyrec.net/cards/<id>`).
+- Wiki fan, avec le texte des cartes et le lien PonyRec de chaque carte : [kayoumylittleponycardgame.miraheze.org](https://kayoumylittleponycardgame.miraheze.org/wiki/BP01_set_list).
+- Règles et guides : [Collector's Edge](https://collectorsedge.co.uk/pages/how-to-play-my-little-pony-tcg), [Cottier TCG – Fantasy Wonderland](https://cottiertcg.com.au/blog/my-little-pony-tcg-fantasy-wonderland-guide).
+- Outils, vidéos, guides et analyse des listes de tournoi : voir `files/ressources.md` (DreamTCG, Flutterguy…).
+- Achat et échange : eBay (.fr / .de, annonces « pick your card »), Vinted, Whatnot, boutique locale, groupes Discord.
+
+## État
+
+- **2026-12-08 :** analyse du starter Twilight et du display Fantasy Wonderland à partir des photos de mes cartes, puis construction du deck.
+- **2026-12-11 :**
+  - Deck Twilight v1 monté.
+  - Liste d'achats établie (11 cartes différentes, 20 exemplaires).
+  - Projet créé, 11 visuels téléchargés, `output/wanted-twilight.png` généré.
+  - Deck Pinkie Pie v1 construit (photos du starter et du lot Pinkie), pas encore monté.
+  - Liste d'achats Pinkie (9 cartes différentes, 20 exemplaires) et liste d'échange (14 cartes différentes, 17 exemplaires).
+  - 3 Événements Twilight trouvés dans le lot Pinkie (v1.1 du deck Twilight).
+  - Images `wanted-pinkie-pie.png` et `trade.png` générées (34 visuels en tout).
+- **2026-12-12 :**
+  - La Pinkie holo est SD01-GR03 (Pre-plan : tous tes personnages +1), elle reste dans le deck. Les 2 Gummy SD01C-SR02 sont bien là.
+  - Deck Pinkie v2 (après achats) écrit dans `files/deck-pinkie-pie.md`.
+  - Liste wanted Pinkie ramenée à 16 cartes pour correspondre exactement à la v2, et image régénérée.
+  - Conseils de jeu Pinkie complétés sur le modèle du deck Twilight (mulligan, tours 1-3, milieu de partie, Objets, Retirement Area, histoire, pièges).
+  - Nouveau lot d'échange identifié sur le wiki (5 photos). Liste séparée en 2 : `trade.json` (rares et holos, 14 cartes) et `trade-communes.json` (communes et peu communes, 18 cartes avec visuel + 9 cartes SD01C en texte, sans visuel PonyRec). 2 versions alternatives repérées : ※BP01-GR06 Rarity et ※SD01-ER04 Night.
+  - Le Treat ※TK-01 (promo NYCC / Pony Day) est en dessin au trait, mais PonyRec n'a que la version en couleurs : le visuel de l'image ne correspond pas exactement.
+  - La « Pinkie 3/5 sans texte » du banc est SD01-C03, mise à l'échange.
+  - `wanted.py` : pastilles de couleur ajoutées pour les raretés Promo et Token.
+  - Ressources compétitives relevées dans `files/ressources.md` : DreamTCG (decklists des tournois thaïlandais, 2-3 extensions d'avance), chaîne YouTube Flutterguy. Pistes : Trixie BP01-SR14 et Wire Accident BP01-SPR10 pour Twilight, garder 4 BP01-U01.
+  - Mini-site : dépôt git local créé (`main`, `.gitignore` en liste blanche), decklists JSON (`assets/deck-twilight.json`, `assets/deck-pinkie-pie.json`), `site.py` écrit, `docs/` généré et vérifié en local (ordinateur et mobile). La Twilight « cadre doré » est PR13 (promo Gold 5/5, Licornes +1).
+- **Prochaine étape :** publier le dépôt `AlexPluch/mlp-tcg` (public) et activer GitHub Pages sur `main` / `docs` (en attente de mon accord) ; monter les decks ; poster les 4 images sur Discord.
+
+## Décisions
+
+- **Story Twilight : The Ticket Master**, plutôt que *Searching for Elements of Harmony* (le starter). Le deck pioche déjà beaucoup ; il lui manque de l'énergie (étape III : +1 Scène) et de la force en combat (étape II : +2). Searching for Elements reste l'alternative si le deck manque de cartes en main.
+- **Story Pinkie : Party of One**, plutôt que *Feeling Pinkie Keen* (le starter). Son étape II trouve un Objet et remplit la Retirement Area, ce qui active Pinkie U02, Meteor Shower et Make a Cake. Feeling Pinkie Keen reste l'alternative si je veux le -2 plus tôt (étape II) et la récupération d'Objet (étape III).
+- **Deck Pinkie tourné vers les Objets** plutôt que vers les Cutie Mark Crusaders ou les Earth Ponies : c'est là que le starter et le lot ont le plus de cartes qui se combinent.
+- **Time for Clean-up! dans le deck Pinkie**, pas dans Twilight : Twilight a déjà son retrait (SD01A-SR01), Pinkie n'en avait pas.
+- **Cartes écartées et pourquoi :**
+  - Twilight Alicorne PR01 (7/8) : aucun effet.
+  - Pillow Fight : -1 seulement, bien plus faible que Twilight CR01 (-3).
+  - Canterlot Tower : même effet que Golden Oak Library, donc inutile.
+  - Personnages sans effet (Spike SD01A-C03/C04, Twilight SD01A-C01/C02, SD01-C01) : remplacés par des cartes qui piochent, boostent ou retirent.
+  - Pinkie : Gummy C04, Mrs. Cake C03 (sauf 1), Pinkie U06 et la 2e paire de C02 sont sans effet ; Award Ceremony et Rain Under the Roof servent de remplaçants.
+  - Mis en échange : les cartes Applejack, Rarity, Fluttershy et Rainbow Dash, les Cutie Mark Crusaders, Silver Spoon, Granny Smith et Diamond Tiara, qui n'entrent dans aucun de mes 2 decks.
+  - Pas dans la liste d'échange : les 4 Alicornes PR01 (gardées, confirmé le 2026-12-12).
+  - 2026-12-12 : tout le reste du lot Pinkie hors deck part à l'échange (Pinkie SD01-C03, Mrs. Cake C03 ×3, Gummy C04 ×4, Gummy C05 ×2). Toutes les cartes Twilight et Spike restent chez moi pour le moment, même celles du banc et les 3 BP01-U01 sorties en v1.1.
+- **Échange : 2 images** plutôt qu'une, une pour les rares et holos et une pour les communes. Les gens repèrent tout de suite les cartes de valeur, et l'image des communes passe à 5 colonnes pour rester lisible.
+- **Visuel pour Discord : une image PNG**, plutôt qu'un PDF ou une liste de noms. Discord affiche l'image directement, et les gens reconnaissent les cartes au visuel et au numéro.
+- **Génération en local :** Python stdlib et Chrome headless avec un profil jetable, pour ne pas toucher au profil Chrome habituel. Pas d'API payante.
+- **Pas de dépôt Git** pour l'instant : projet perso de notes et d'images.
+- **Mini-site : générateur Python stdlib + GitHub Pages** (2026-12-12). Gratuit, mis à jour par `site.py` + push, réutilise les JSON et fiches existants. Rejetés : page Claude partagée (dépend de Claude, pas modifiable par les copains), Quartz (Node.js à installer), Google Sites (tout à la main), Obsidian Publish (payant).
+- **Git : le projet passe sous git** (2026-12-12), alors qu'il n'en avait pas, parce que GitHub Pages en a besoin. Dépôt public (Pages gratuit l'exige), donc visuels exclus par le `.gitignore` et affichés depuis PonyRec.
+- **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.
