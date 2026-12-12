@@ -47,7 +47,8 @@
   - `wanted.py` : pastilles de couleur ajoutées pour les raretés Promo et Token.
   - Ressources compétitives relevées dans `files/ressources.md` : DreamTCG (decklists des tournois thaïlandais, 2-3 extensions d'avance), chaîne YouTube Flutterguy. Pistes : Trixie BP01-SR14 et Wire Accident BP01-SPR10 pour Twilight, garder 4 BP01-U01.
   - Mini-site : dépôt git local créé (`main`, `.gitignore` en liste blanche), decklists JSON (`assets/deck-twilight.json`, `assets/deck-pinkie-pie.json`), `site.py` écrit, `docs/` généré et vérifié en local (ordinateur et mobile). La Twilight « cadre doré » est PR13 (promo Gold 5/5, Licornes +1).
-- **Prochaine étape :** publier le dépôt `AlexPluch/mlp-tcg` (public) et activer GitHub Pages sur `main` / `docs` (en attente de mon accord) ; monter les decks ; poster les 4 images sur Discord.
+  - Publié : dépôt public [AlexPluch/mlp-tcg](https://github.com/AlexPluch/mlp-tcg), GitHub Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
+- **Prochaine étape :** monter les decks ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
 

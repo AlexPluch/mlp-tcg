@@ -40,6 +40,6 @@
 
 - [x] Choisir la forme : générateur Python (`site.py`) + GitHub Pages
 - [x] Dépôt git local, decklists JSON, `docs/` généré et vérifié en local
-- [ ] Publier `AlexPluch/mlp-tcg` (public) et activer Pages sur `main` / `docs`
-- [ ] Ajouter le dépôt dans la carte des projets de `~/projets/CLAUDE.md`
+- [x] Publier `AlexPluch/mlp-tcg` (public) et activer Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
+- [x] Ajouter le dépôt dans la carte des projets de `~/projets/CLAUDE.md`
 - [ ] Idées : page « nos parties » (résultats entre copains), decks des copains
