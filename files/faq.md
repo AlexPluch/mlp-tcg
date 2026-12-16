@@ -1,0 +1,88 @@
+# Questions fréquentes
+
+Les numéros entre parenthèses renvoient au [règlement officiel v1.3.0](https://cdn.shopify.com/s/files/1/0957/9574/0955/files/MLP_TCG_Comprehensive_Regulation_v1.3.0.pdf?v=1779849947) (PDF, en anglais). Si une carte contredit une règle, c'est la carte qui l'emporte (101.1).
+
+## Mise en place
+
+### Pourquoi mélanger le Scene Deck si toutes les Scènes sont identiques ?
+Dans ce cas, ça ne sert à rien. La règle (103.1) est faite pour les decks qui mettent des Scènes différentes : l'ordre compte alors, puisqu'on ajoute la carte du dessus à chaque tour.
+
+### Ma main de départ est mauvaise, que faire ?
+Un mulligan, une seule fois : toute la main va sous le Main Deck, puis tu repioches 5 cartes. Le premier joueur décide en premier (103.4.1).
+
+### Est-ce que je peux regarder mes Plans ?
+Non, ni les tiens ni ceux de l'adversaire, sauf si une carte le permet (304.3).
+
+## Pendant mon tour
+
+### Quand puis-je jouer une carte ?
+Seulement pendant ta phase Main (503.1.1). Pendant le tour de l'adversaire, tu ne joues rien de ta main, mais tu peux utiliser tes Inspo Boost s'il y a un Contact (404.3.2).
+
+### Un personnage posé ce tour-ci peut-il agir tout de suite ?
+Oui. Les règles ne prévoient aucun délai : il peut utiliser un effet « Tap » et participer au Contact du même tour.
+
+### Mes 3 emplacements sont pleins. Puis-je remplacer un personnage ?
+Non. Il faut un emplacement vide, et on ne déplace pas ses personnages, sauf effet de carte (303).
+
+### Puis-je mettre 2 Objets sur le même personnage ?
+Non, un seul. Le nouvel Objet envoie l'ancien dans la Retirement Area, et si le personnage part, son Objet part avec lui (203).
+
+### Une Scène face cachée sert-elle encore ?
+Oui, elle peut toujours payer 1. Elle ne peut plus donner d'Inspo Boost (204.5.2a), et aucune règle ne la remet face visible.
+
+### Dois-je défausser ma main à la fin du tour ?
+Non. C'est une limite de main : si tu as 11 cartes ou plus, tu défausses le surplus pour en garder 10. Avec 10 cartes ou moins, tu ne défausses rien (405.2).
+
+## Contact
+
+### Puis-je refuser un Contact ?
+Non. Deux personnages face à face se battent toujours (404.3), même s'ils sont inclinés.
+
+### Dans quel ordre résout-on les couloirs ?
+Gauche, milieu, droite **du premier joueur**, quel que soit le joueur dont c'est le tour (404.2).
+
+### Combien d'Inspo Boost peut-on utiliser ?
+Autant que tu as de Scènes face visible, même inclinées. Le joueur dont c'est le tour les utilise d'abord, puis l'adversaire. Le premier ne peut pas en rajouter après la réponse (404.3.1 et 404.3.2).
+
+### Que se passe-t-il en cas d'égalité ?
+Les deux personnages sont retirés (404.3.3).
+
+### J'ai gagné le Contact. Est-ce que j'avance mon histoire ?
+Non. Le vainqueur reste en place et ne fait rien d'autre (404.3.4a). Pour faire Promote ou Intervene, il faut que personne ne soit en face au moment où on arrive à ce couloir.
+
+### L'adversaire a un personnage sans personne en face. Agit-il pendant mon tour ?
+Non, seul le joueur dont c'est le tour fait des actions (404.4). Mais si tu laisses l'emplacement vide, il agira pendant le sien.
+
+### L'Inspiration peut-elle être négative ?
+Non, elle s'arrête à 0 (607.1). Un personnage à 0 n'est pas retiré pour autant : il reste jusqu'à ce qu'il perde un Contact ou qu'un effet le retire.
+
+## L'histoire et les Plans
+
+### Pourquoi je ne peux pas avancer ?
+Parce que l'adversaire a encore un Plan sur l'étape où tu veux aller. Exemple : pour passer de I à II, il ne doit plus avoir de Plan sur son étape II. Retire-le d'abord avec Intervene (404.4.1).
+
+### Où va un Plan retiré ?
+S'il a un effet *Pre-plan*, l'effet s'applique et la carte va dans la Retirement Area. Sinon, son propriétaire la prend en main (404.4.2).
+
+### Je joue une carte Pre-plan de ma main. Que fait-elle ?
+Son effet *Pre-plan* ne se déclenche pas. Il ne marche que si la carte était un de tes Plans et qu'elle est retirée de l'histoire (201.6.3 et 605.1).
+
+### En combien de temps gagne-t-on ?
+Sans effet de carte, il faut 8 actions : 4 Intervene pour retirer les Plans adverses et 4 Promote pour avancer. On peut faire jusqu'à 3 actions par tour, une par couloir.
+
+## Les cartes
+
+### Que veulent dire les crochets 「 」 ?
+Ils désignent un **mot-clé**, écrit sur la bande sous le nom de la carte. 「Twilight Sparkle」 désigne donc tous les personnages qui ont ce mot-clé (201.4).
+
+### Deux effets se déclenchent en même temps. Lequel passe en premier ?
+S'ils sont au même joueur, il choisit l'ordre. Sinon, l'adversaire du joueur dont c'est le tour commence (501.1.1).
+
+### Je ne peux pas appliquer tout l'effet d'une carte. Puis-je la jouer ?
+En général oui : tu fais ce qui est possible et tu ignores le reste (502.1). Deux exceptions : une carte « Only use when… » exige que sa condition soit remplie, et un Objet a besoin d'un personnage qui peut le porter.
+
+### Les cartes brillantes ※ sont-elles différentes ?
+Non, ce sont les mêmes cartes en jeu. Elles comptent ensemble dans la limite de 4 exemplaires (102.1.1).
+
+### Que se passe-t-il si mon deck est vide ?
+Main Deck vide : tu perds dès que tu dois piocher (104.2). Scene Deck vide : rien de grave, tu n'ajoutes plus de Scène (402.3).

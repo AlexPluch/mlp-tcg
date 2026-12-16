@@ -21,6 +21,7 @@ import html
 import json
 import re
 import sys
+import unicodedata
 import urllib.request
 from pathlib import Path
 
@@ -43,9 +44,25 @@ REPLIS = [("Banc", "banc", "Banc (cartes en réserve)"),
           ("Mise à jour possible", "maj", "Ce qui change entre la v1 et la v1.1"),
           ("Version visée", "v2", "Version visée (v2, après achats)"),
           ("Liste d'achats", "achats", "Liste d'achats")]
-PAGES_MD = [("regles", "regles.md", "Règles"), ("ressources", "ressources.md", "Ressources")]
-MENU = [("index.html", "Accueil"), ("twilight.html", "Deck Twilight"), ("pinkie-pie.html", "Deck Pinkie Pie"),
-        ("echanges.html", "Échanges"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"), ("ressources.html", "Ressources")]
+PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions fréquentes"),
+            ("regles", "regles.md", "Règles"), ("ressources", "ressources.md", "Ressources")]
+SOMMAIRES = {"faq", "regles"}                    # pages longues : sommaire des sections « ## »
+MENU = [("index.html", "Accueil"), ("twilight.html", "Twilight"), ("pinkie-pie.html", "Pinkie Pie"),
+        ("echanges.html", "Échanges"), ("debuter.html", "Apprendre"), ("ressources.html", "Ressources")]
+# Pages regroupées sous « Apprendre » (2e ligne de menu)
+APPRENDRE = [("debuter.html", "Débuter"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"), ("faq.html", "FAQ")]
+
+SITE = "https://alexpluch.github.io/mlp-tcg/"
+# Texte de l'aperçu quand on colle un lien dans Discord (balises og:)
+DESCRIPTIONS = {
+    "index.html": "Nos decks, nos échanges et tout pour apprendre le My Little Pony Card Game de Kayou.",
+    "echanges.html": "Les cartes que je cherche et celles que j'échange, avec les visuels.",
+    "debuter.html": "Jamais joué ? Le jeu en 3 phrases, ta première partie pas à pas et quel deck prendre.",
+    "aide-de-jeu.html": "Les règles en 2 pages A4 avec des schémas, à imprimer ou à lire sur téléphone.",
+    "regles.html": "Les règles détaillées en français, avec les numéros du règlement officiel.",
+    "faq.html": "Les réponses aux questions qu'on se pose en jouant, vérifiées dans le règlement officiel.",
+    "ressources.html": "Vidéos, guides, outils et decklists de tournoi.",
+}
 
 RARETES = {
     "Common": "#9e9e9e", "Uncommon": "#4caf50", "Silver Rare": "#78909c",
@@ -86,9 +103,14 @@ def inline(t: str) -> str:
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
-    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r'<a href="\2">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\(((?:https?://|[\w-]+\.html)[^)\s]*)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<)|]+)', r'<a href="\1">\1</a>', t)
     return t
+
+
+def identifiant(titre: str) -> str:
+    sans_accents = unicodedata.normalize("NFD", titre.lower()).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", sans_accents).strip("-")
 
 
 def markdown(md: str, sauter_h1: bool = True) -> str:
@@ -102,7 +124,8 @@ def markdown(md: str, sauter_h1: bool = True) -> str:
         if m:
             n = len(m.group(1))
             if not (n == 1 and sauter_h1):
-                out.append(f"<h{n + 1}>{inline(m.group(2))}</h{n + 1}>")
+                ident = f' id="{identifiant(m.group(2))}"' if n == 2 else ""
+                out.append(f"<h{n + 1}{ident}>{inline(m.group(2))}</h{n + 1}>")
             i += 1
             continue
         if l.lstrip().startswith("|"):
@@ -204,19 +227,33 @@ def empreinte(contenu: str) -> str:
     return hashlib.sha256(contenu.encode()).hexdigest()[:8]
 
 
-def page(titre: str, actif: str, corps: str, maj: str) -> str:
-    menu = "".join(f'<a href="{f}"{" class=actif" if f == actif else ""}>{e(n)}</a>' for f, n in MENU)
+def liens_menu(entrees: list, actif: str) -> str:
+    return "".join(f'<a href="{f}"{" class=actif" if f == actif else ""}>{e(n)}</a>' for f, n in entrees)
+
+
+def page(titre: str, actif: str, corps: str, maj: str, description: str = "") -> str:
+    apprendre = actif in dict(APPRENDRE)
+    menu = liens_menu(MENU, "debuter.html" if apprendre else actif)
+    sous_menu = f'<nav class="sous-menu" aria-label="Apprendre à jouer">{liens_menu(APPRENDRE, actif)}</nav>\n' if apprendre else ""
+    description = e(description or DESCRIPTIONS[actif])
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>{e(titre)} – MLP TCG entre amis</title>
+<meta name="description" content="{description}">
+<meta property="og:site_name" content="MLP TCG entre amis">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{e(titre)}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{SITE}{"" if actif == "index.html" else actif}">
+<meta name="theme-color" content="#ff4081">
 <link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
 <script src="site.js?v={empreinte(JS)}" defer></script>
 </head><body>
 <header><div class="marque">🦄 MLP TCG entre amis</div><nav>{menu}</nav></header>
 <main>
-{corps}
+{sous_menu}{corps}
 </main>
 <footer>Mis à jour le {maj} · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
 Visuels affichés depuis <a href="https://ponyrec.net/">PonyRec</a>, textes vérifiés sur le
@@ -232,7 +269,8 @@ header { background: #1e1530; padding: 12px 20px; display: flex; flex-wrap: wrap
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
 nav a { color: #d9cbe6; text-decoration: none; padding: 4px 10px; border-radius: 14px; }
 nav a:hover, nav a.actif { background: #ff4081; color: #fff; }
-main { max-width: 1200px; margin: 0 auto; padding: 20px; }
+main { max-width: 1200px; margin: 0 auto; padding: 20px; overflow-wrap: anywhere; }
+table { overflow-wrap: normal; }
 h1 { color: #f3c4ff; margin: 10px 0 4px; }
 h2 { color: #f3c4ff; border-bottom: 2px solid #4a3866; padding-bottom: 4px; margin-top: 36px; }
 h3 { color: #ffb3d1; margin-top: 24px; }
@@ -263,10 +301,14 @@ th { background: #3a2a55; }
 .cadre { background: #3a2a55; border-radius: 12px; padding: 16px; }
 .cadre h3 { margin-top: 0; }
 .bandeau { background: #3a2a55; border-left: 4px solid #ff4081; padding: 10px 14px; border-radius: 6px; }
+main > h3 { font-size: 20px; }
+main > h4 { font-size: 16px; margin: 20px 0 0; }
+main > h4 + p { margin-top: 4px; max-width: 75ch; }
+.sous-menu { border-bottom: 2px solid #4a3866; padding-bottom: 10px; margin-bottom: 16px; }
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .sommaire a { background: #3a2a55; color: #f4eefa; text-decoration: none; padding: 5px 12px; border-radius: 14px; font-size: 14px; }
 .sommaire a:hover { background: #ff4081; }
-h2, details { scroll-margin-top: 80px; }
+h2, h3, details { scroll-margin-top: 80px; }
 button { font: inherit; color: #fff; background: #c2185b; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
 button:hover { background: #ad1457; }
 button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #8fd3ff; outline-offset: 2px; }
@@ -278,7 +320,7 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 #apercu img { display: block; max-width: 100%; max-height: 68vh; margin: 0 auto 10px; border-radius: 12px; }
 #apercu p { margin: 4px 0; }
 .commandes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 12px; }
-@media (max-width: 700px) { header { position: static; } h2, details { scroll-margin-top: 12px; } }
+@media (max-width: 700px) { header { position: static; } h2, h3, details { scroll-margin-top: 12px; } }
 .feuille { background: #fff; color: #111; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 900px; font-size: 14px; line-height: 1.4; }
 .feuille h2, .feuille h3 { color: #8e1450; margin: 0 0 6px; }
 .feuille h2 { border-color: #8e1450; margin-bottom: 8px; }
@@ -312,7 +354,7 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 @media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
 @page { size: A4; margin: 10mm; }
 @media print {
-  header, footer, h1, .sous, p:has(> button) { display: none !important; }
+  header, footer, .sous-menu, h1, .sous, p:has(> button) { display: none !important; }
   body { background: #fff; color: #111; } main { padding: 0; max-width: none; }
   .feuille { padding: 0; margin: 0; max-width: none; border-radius: 0; padding-right: 2px; font-size: 12px; line-height: 1.35; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .feuille:last-child { break-after: auto; }
@@ -418,10 +460,10 @@ def page_deck(d: dict, images: dict) -> str:
 def page_echanges(listes: list, images: dict) -> str:
     corps = ["<h1>Échanges</h1>", '<p class="sous">Les cartes que je cherche pour mes 2 decks, et celles que je propose. '
              "Fais-moi signe sur Discord.</p>", sommaire([(a, t) for a, t, _ in listes])]
-    for ancre, titre, l in listes:
+    for cible, titre, l in listes:
         total = sum(c["qte"] for c in l["cartes"])
         texte = f"{titre} ({total} cartes) – MLP TCG, VO anglaise\n" + "\n".join(map(ligne, l["cartes"]))
-        corps += [f'<h2 id="{ancre}">{e(titre)} <small>({total} cartes)</small></h2>', bouton_copier(texte), grille(l["cartes"], images)]
+        corps += [f'<h2 id="{cible}">{e(titre)} <small>({total} cartes)</small></h2>', bouton_copier(texte), grille(l["cartes"], images)]
     return "\n".join(corps)
 
 
@@ -437,10 +479,16 @@ def page_accueil(decks: list, maj: str) -> str:
                      f'<p>Version {e(d["version"])} · Story {e(d["story"]["nom"])}</p></div>' for slug, d in decks)
     return f"""<h1>MLP TCG entre amis</h1>
 <p class="sous">Nos decks, nos échanges et ce qu'on apprend sur le My Little Pony Card Game de Kayou (VO anglaise).</p>
+<p class="bandeau"><strong>Jamais joué ?</strong> Commence par <a href="debuter.html">Débuter</a> : le jeu en 3 phrases et ta première partie pas à pas.</p>
+<h2>Apprendre à jouer</h2>
+<div class="cadres">
+<div class="cadre"><h3><a href="aide-de-jeu.html">Aide de jeu</a></h3><p>2 pages à imprimer, avec des schémas.</p></div>
+<div class="cadre"><h3><a href="faq.html">Questions fréquentes</a></h3><p>Les réponses aux doutes qu'on a en pleine partie.</p></div>
+<div class="cadre"><h3><a href="regles.html">Règles</a></h3><p>Le détail, avec le vocabulaire et les numéros du règlement officiel.</p></div>
+</div>
+<h2>Nos decks et nos cartes</h2>
 <div class="cadres">{cadres}
 <div class="cadre"><h3><a href="echanges.html">Échanges</a></h3><p>Cartes recherchées et cartes à échanger, avec les visuels.</p></div>
-<div class="cadre"><h3><a href="aide-de-jeu.html">Aide de jeu</a></h3><p>2 pages à imprimer, avec des schémas, pour apprendre à jouer.</p></div>
-<div class="cadre"><h3><a href="regles.html">Règles</a></h3><p>Résumé des règles et du vocabulaire (Adventure, Farewell, Pre-plan…).</p></div>
 <div class="cadre"><h3><a href="ressources.html">Ressources</a></h3><p>Outils, vidéos, guides et ce que disent les listes de tournoi.</p></div>
 </div>
 <p>Dernière mise à jour : {maj}.</p>"""
@@ -476,12 +524,14 @@ def main() -> None:
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")       # GitHub Pages sert les fichiers tels quels
     (DOCS / "index.html").write_text(page("Accueil", "index.html", page_accueil(decks, maj), maj), encoding="utf-8")
     for slug, d in decks:
-        (DOCS / f"{slug}.html").write_text(page(d["titre"], f"{slug}.html", page_deck(d, images), maj), encoding="utf-8")
+        (DOCS / f"{slug}.html").write_text(page(d["titre"], f"{slug}.html", page_deck(d, images), maj, d["resume"]), encoding="utf-8")
     (DOCS / "echanges.html").write_text(page("Échanges", "echanges.html", page_echanges(listes, images), maj), encoding="utf-8")
     (DOCS / "aide-de-jeu.html").write_text(page("Aide de jeu", "aide-de-jeu.html", page_aide(), maj), encoding="utf-8")
     for slug, f, titre in PAGES_MD:
         md = (FICHES / f).read_text(encoding="utf-8")
-        (DOCS / f"{slug}.html").write_text(page(titre, f"{slug}.html", f"<h1>{e(titre)}</h1>\n" + markdown(md), maj), encoding="utf-8")
+        liens = [(identifiant(t), t) for t in re.findall(r"^## (.*)", md, re.M)] if slug in SOMMAIRES else []
+        corps = f"<h1>{e(titre)}</h1>\n" + (sommaire(liens) if liens else "") + markdown(md)
+        (DOCS / f"{slug}.html").write_text(page(titre, f"{slug}.html", corps, maj), encoding="utf-8")
     print(f"ok : {DOCS}/index.html")
 
 

@@ -6,6 +6,7 @@
 
 | Fichier | Rôle |
 |---|---|
+| `files/debuter.md`, `files/faq.md` | Parcours pour un nouveau joueur ; questions fréquentes |
 | `files/regles.md` | Résumé des règles de construction et de jeu, vocabulaire des cartes |
 | `files/deck-twilight.md` | Deck Twilight : version v1.1 montée (v1 + 3 changements), banc, version v2 visée, liste d'achats, conseils de jeu |
 | `files/deck-pinkie-pie.md` | Deck Pinkie Pie (Objets) : version v1 proposée, banc, liste d'achats, conseils de jeu, points à vérifier |
@@ -54,6 +55,7 @@
   - Les 2 decks sont montés : Twilight v1.1 et Pinkie Pie v1.
   - Aide de jeu A4 recto verso (`assets/aide-de-jeu.html`, page du site, `output/aide-de-jeu.pdf`), schémas SVG dessinés pour l'occasion.
   - Règles vérifiées sur le règlement officiel v1.3.0. Conseils corrigés : Pre-plan ne se déclenche que quand la carte est retirée en tant que Plan (Pinkie SD01-GR03, Twilight BP01-SR01, Trixie BP01-SR14) ; le vainqueur d'un Contact ne fait pas d'action ; Intervene débloque mon histoire mais ne ralentit pas l'adversaire ; l'Inspiration est en bas à droite.
+  - Site : pages Débuter (`files/debuter.md`) et FAQ (`files/faq.md`, réponses avec les numéros du règlement officiel), regroupées avec l'aide de jeu et les règles sous « Apprendre » ; balises `og:` pour l'aperçu des liens dans Discord.
 - **Prochaine étape :** faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
@@ -78,4 +80,6 @@
 - **Mini-site : générateur Python stdlib + GitHub Pages** (2026-12-12). Gratuit, mis à jour par `site.py` + push, réutilise les JSON et fiches existants. Rejetés : page Claude partagée (dépend de Claude, pas modifiable par les copains), Quartz (Node.js à installer), Google Sites (tout à la main), Obsidian Publish (payant).
 - **Git : le projet passe sous git** (2026-12-12), alors qu'il n'en avait pas, parce que GitHub Pages en a besoin. Dépôt public (Pages gratuit l'exige), donc visuels exclus par le `.gitignore` et affichés depuis PonyRec.
 - **Aide de jeu : page HTML imprimable avec schémas SVG** (2026-12-16), plutôt que des captures de cartes : publiable sans visuel Kayou, nette à l'impression, et le même fichier sert au site et au PDF.
+- **Écartés pour le site** (2026-12-16) : courbe de coût et filtres (peu utiles avec 2 decks), PWA (le site s'affiche déjà bien sur mobile), « Nos parties » tant qu'on ne joue pas régulièrement.
+- **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

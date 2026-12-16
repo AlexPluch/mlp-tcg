@@ -45,4 +45,8 @@
 - [x] Publier `AlexPluch/mlp-tcg` (public) et activer Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
 - [x] Ajouter le dépôt dans la carte des projets de `~/projets/CLAUDE.md`
 - [x] Aperçu des cartes en grand, bouton « Copier la liste », pages de deck réorganisées
-- [ ] Idées gratuites : courbe de coût et filtres, decks des copains, « nos parties » (Google Form lu par `site.py`), appli téléphone (PWA)
+- [x] FAQ, page Débuter, menu « Apprendre », sommaire des Règles, aperçu des liens dans Discord
+- [ ] Après la première vraie partie : partie commentée tour par tour, et face-à-face Twilight contre Pinkie Pie
+- [ ] Lire les cartes en anglais : les tournures fréquentes traduites
+- [ ] Compléter `files/faq.md` avec les questions posées pendant les démos
+- [ ] Autres idées : decks des copains, « nos parties » (Google Form lu par `site.py`), appli téléphone (PWA)
