@@ -148,8 +148,8 @@ def tuile(c: dict, images: dict, details: bool = False) -> str:
             f'<div class="nom">{e(c["nom"])}</div><div class="num">{e(c["num"])}{pastille}</div>{extra}</div>')
 
 
-def grille(cartes: list, images: dict, details: bool = False) -> str:
-    return '<div class="grille">' + "".join(tuile(c, images, details) for c in cartes) + "</div>"
+def grille(cartes: list, images: dict, details: bool = False, classe: str = "grille") -> str:
+    return f'<div class="{classe}">' + "".join(tuile(c, images, details) for c in cartes) + "</div>"
 
 
 def page(titre: str, actif: str, corps: str, maj: str) -> str:
@@ -193,6 +193,8 @@ th, td { border: 1px solid #4a3866; padding: 6px 10px; text-align: left; vertica
 th { background: #3a2a55; }
 .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; margin: 14px 0 22px; }
 .visuel { position: relative; aspect-ratio: 780 / 1075; }
+.paysage { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }   /* les cartes Story sont en paysage */
+.paysage .visuel { aspect-ratio: 1075 / 780; }
 .visuel img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; box-shadow: 0 4px 12px #0008; }
 .sans-visuel { height: 100%; border-radius: 8px; border: 2px dashed #8a6fb0; background: #3a2a55; display: flex; flex-direction: column;
                align-items: center; justify-content: center; text-align: center; padding: 8px; gap: 4px; }
@@ -216,8 +218,9 @@ def page_deck(d: dict, images: dict) -> str:
     n = {s["titre"]: sum(c["qte"] for c in s["cartes"]) for s in d["sections"]}
     corps = [f'<h1>{e(d["titre"])} <small>({e(d["version"])})</small></h1>', f'<p class="sous">{e(d["resume"])}</p>',
              '<h2>Main Character, Story et Scènes</h2>',
-             grille([d["main_character"], *d["story"]["cartes"], d["scene"]], images),
-             f'<p>Story : <strong>{e(d["story"]["nom"])}</strong> (étapes I à IV). Scene Deck : 15 × {e(d["scene"]["nom"])}.</p>']
+             grille([d["main_character"], d["scene"]], images),
+             f'<p>Story : <strong>{e(d["story"]["nom"])}</strong> (étapes I à IV). Scene Deck : 15 × {e(d["scene"]["nom"])}.</p>',
+             grille([{**c, "nom": f'Étape {c["nom"]}'} for c in d["story"]["cartes"]], images, classe="grille paysage")]
     for s in d["sections"]:
         corps += [f'<h2>{e(s["titre"])} ({n[s["titre"]]})</h2>', grille(s["cartes"], images, details=True)]
     corps.append(f'<p class="bandeau">Main Deck : {sum(n.values())} cartes. Le détail ci-dessous (banc, version visée, '

@@ -9,7 +9,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 
 ## Règles
 - Une fiche par deck : `files/deck-<poney>.md` (version montée, banc, version visée, liste d'achats, conseils).
-- Vérifier le texte d'une carte sur le wiki fan ou PonyRec avant de la conseiller ; le lien PonyRec d'une carte est sur sa page du wiki. Ne jamais deviner un identifiant PonyRec.
+- Vérifier le texte d'une carte sur le wiki fan ou PonyRec avant de la conseiller ; le lien PonyRec d'une carte est sur sa page du wiki ; s'il y manque, lire l'`og:image` des fiches PonyRec voisines, qui contient le numéro de la carte. Ne jamais deviner un identifiant PonyRec.
 - Visuels nommés par numéro de carte (`BP01-SPR21.webp`).
 - Tout script qui modifie quelque chose propose `--dry-run`.
 - Une decklist modifiée dans `files/deck-<poney>.md` doit l'être aussi dans `assets/deck-<poney>.json` (le site affiche le JSON).

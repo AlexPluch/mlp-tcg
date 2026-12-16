@@ -29,7 +29,7 @@
 ## Échanges
 
 - [ ] Poster `output/wanted-twilight.png`, `output/wanted-pinkie-pie.png`, `output/trade.png` et `output/trade-communes.png` sur les groupes Discord
-- [ ] Retirer de `assets/trade.json` ou `assets/trade-communes.json` les cartes échangées, puis relancer `wanted.py` (`--colonnes 5` pour les communes)
+- [ ] Retirer de `assets/trade.json` ou `assets/trade-communes.json` les cartes échangées, puis relancer `wanted.py` (`--colonnes 6` pour les communes)
 
 ## Démos
 

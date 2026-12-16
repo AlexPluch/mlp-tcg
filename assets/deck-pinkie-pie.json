@@ -7,7 +7,7 @@
     "qte": 1,
     "nom": "Pinkie Pie",
     "num": "SD01-RR03",
-    "ponyrec": null
+    "ponyrec": 319
   },
   "story": {
     "nom": "Party of One",
@@ -52,7 +52,7 @@
           "qte": 2,
           "nom": "Gummy",
           "num": "SD01C-SR02",
-          "ponyrec": null,
+          "ponyrec": 314,
           "cout_insp": "1/1",
           "effet": "Farewell : pioche 1, défausse 1"
         },
@@ -60,14 +60,14 @@
           "qte": 2,
           "nom": "Gummy",
           "num": "SD01C-C05",
-          "ponyrec": null,
+          "ponyrec": 304,
           "cout_insp": "1/2"
         },
         {
           "qte": 4,
           "nom": "Pinkie Pie",
           "num": "SD01C-C01",
-          "ponyrec": null,
+          "ponyrec": 300,
           "cout_insp": "2/3",
           "effet": "Fin de ton tour : pioche 1 si un Gummy est en jeu"
         },
@@ -75,7 +75,7 @@
           "qte": 2,
           "nom": "Pinkie Pie",
           "num": "SD01C-SR01",
-          "ponyrec": null,
+          "ponyrec": 313,
           "cout_insp": "2/3",
           "effet": "+2 tant qu'un de tes personnages porte un Objet"
         },
@@ -83,7 +83,7 @@
           "qte": 3,
           "nom": "Pinkie Pie",
           "num": "SD01C-U01",
-          "ponyrec": null,
+          "ponyrec": 309,
           "cout_insp": "2/4"
         },
         {
@@ -98,7 +98,7 @@
           "qte": 3,
           "nom": "Gummy",
           "num": "SD01C-U04",
-          "ponyrec": null,
+          "ponyrec": 312,
           "cout_insp": "3/4",
           "effet": "+2 pendant ton tour"
         },
@@ -106,7 +106,7 @@
           "qte": 3,
           "nom": "Pinkie Pie",
           "num": "SD01C-U02",
-          "ponyrec": null,
+          "ponyrec": 310,
           "cout_insp": "3/4",
           "effet": "+2 pendant ton tour si un Objet est en défausse"
         },
@@ -122,7 +122,7 @@
           "qte": 3,
           "nom": "Mrs. Cake",
           "num": "SD01C-U03",
-          "ponyrec": null,
+          "ponyrec": 311,
           "cout_insp": "4/5",
           "effet": "Appear : un adversaire -2"
         },
@@ -138,7 +138,7 @@
           "qte": 1,
           "nom": "Mrs. Cake",
           "num": "SD01C-C03",
-          "ponyrec": null,
+          "ponyrec": 302,
           "cout_insp": "4/6"
         },
         {
@@ -153,7 +153,7 @@
           "qte": 2,
           "nom": "Pinkie Pie",
           "num": "SD01C-C02",
-          "ponyrec": null,
+          "ponyrec": 301,
           "cout_insp": "6/8"
         }
       ]
@@ -165,7 +165,7 @@
           "qte": 4,
           "nom": "Pinkie's Flying Balloon",
           "num": "SD01C-SPR04",
-          "ponyrec": null,
+          "ponyrec": 318,
           "cout_insp": "1",
           "effet": "Sur Pinkie : +1"
         },
@@ -173,7 +173,7 @@
           "qte": 4,
           "nom": "Instrument Set",
           "num": "SD01C-SPR02",
-          "ponyrec": null,
+          "ponyrec": 316,
           "cout_insp": "1",
           "effet": "+1 pendant ton tour"
         },
@@ -181,7 +181,7 @@
           "qte": 2,
           "nom": "Head Umbrella",
           "num": "SD01C-SPR03",
-          "ponyrec": null,
+          "ponyrec": 317,
           "cout_insp": "3",
           "effet": "+2 pendant le tour adverse"
         },
@@ -202,7 +202,7 @@
           "qte": 3,
           "nom": "Blue Curse",
           "num": "SD01C-SPR01",
-          "ponyrec": null,
+          "ponyrec": 315,
           "cout_insp": "2",
           "effet": "Pioche 2, défausse 1"
         },

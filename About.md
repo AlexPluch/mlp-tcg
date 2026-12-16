@@ -41,13 +41,14 @@
   - Deck Pinkie v2 (après achats) écrit dans `files/deck-pinkie-pie.md`.
   - Liste wanted Pinkie ramenée à 16 cartes pour correspondre exactement à la v2, et image régénérée.
   - Conseils de jeu Pinkie complétés sur le modèle du deck Twilight (mulligan, tours 1-3, milieu de partie, Objets, Retirement Area, histoire, pièges).
-  - Nouveau lot d'échange identifié sur le wiki (5 photos). Liste séparée en 2 : `trade.json` (rares et holos, 14 cartes) et `trade-communes.json` (communes et peu communes, 18 cartes avec visuel + 9 cartes SD01C en texte, sans visuel PonyRec). 2 versions alternatives repérées : ※BP01-GR06 Rarity et ※SD01-ER04 Night.
+  - Nouveau lot d'échange identifié sur le wiki (5 photos). Liste séparée en 2 : `trade.json` (rares et holos, 14 cartes) et `trade-communes.json` (communes et peu communes, 27 cartes). 2 versions alternatives repérées : ※BP01-GR06 Rarity et ※SD01-ER04 Night.
   - Le Treat ※TK-01 (promo NYCC / Pony Day) est en dessin au trait, mais PonyRec n'a que la version en couleurs : le visuel de l'image ne correspond pas exactement.
   - La « Pinkie 3/5 sans texte » du banc est SD01-C03, mise à l'échange.
   - `wanted.py` : pastilles de couleur ajoutées pour les raretés Promo et Token.
   - Ressources compétitives relevées dans `files/ressources.md` : DreamTCG (decklists des tournois thaïlandais, 2-3 extensions d'avance), chaîne YouTube Flutterguy. Pistes : Trixie BP01-SR14 et Wire Accident BP01-SPR10 pour Twilight, garder 4 BP01-U01.
   - Mini-site : dépôt git local créé (`main`, `.gitignore` en liste blanche), decklists JSON (`assets/deck-twilight.json`, `assets/deck-pinkie-pie.json`), `site.py` écrit, `docs/` généré et vérifié en local (ordinateur et mobile). La Twilight « cadre doré » est PR13 (promo Gold 5/5, Licornes +1).
   - Publié : dépôt public [AlexPluch/mlp-tcg](https://github.com/AlexPluch/mlp-tcg), GitHub Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
+- **2026-12-16 :** images du site corrigées. Les cartes SD01C ont bien une fiche PonyRec (300 à 318) et Pinkie SD01-RR03 aussi (319) : c'est le wiki qui ne donne pas le lien. Les cartes Story s'affichent en paysage. `trade-communes.png` montre les 27 cartes.
 - **Prochaine étape :** monter les decks ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
