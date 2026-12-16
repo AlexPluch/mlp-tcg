@@ -14,7 +14,7 @@
 - [ ] 1 Search the Library SD01A-SPR02 (bonus)
 - [ ] 1 Experience Report SD01A-SPR03 (bonus)
 - [ ] Ou bien un 2e starter Twilight, qui couvre SR01, SR02 et les 2 bonus
-- [ ] Passer en v1.1 : +Deliver letters, +Head Up to the Night Sky, +Accidentally Burnt Book, -3 Twilight BP01-U01
+- [x] Passer en v1.1 (2026-12-16) : +Deliver letters, +Head Up to the Night Sky, +Accidentally Burnt Book, -3 Twilight BP01-U01
 - [ ] Une fois les cartes reçues : passer au deck v2, puis mettre à jour `assets/wanted-twilight.json` et relancer `wanted.py`
 
 ## Deck Pinkie Pie

@@ -1,13 +1,13 @@
 # Deck Twilight Sparkle
 
-Construit le 2026-12-08 avec le starter Twilight (*Friendships Begin*, SD01A), un display *Fantasy Wonderland* (BP01, 20 boosters) et 4 promos Alicorne. Le deck v1 est monté (confirmé le 2026-12-11).
+Construit le 2026-12-08 avec le starter Twilight (*Friendships Begin*, SD01A), un display *Fantasy Wonderland* (BP01, 20 boosters) et 4 promos Alicorne. Le deck est monté en **v1.1** (confirmé le 2026-12-16).
 
 **Plan de jeu :** une courbe basse pour toujours remplir les 3 emplacements, et trois moteurs qui se renforcent :
 1. **Owlowiscious + Twilight SD01A-SR01** : retrait d'un personnage adverse d'Inspiration 5 ou moins.
 2. **Un Événement dans la Retirement Area** active CR01 (-3), CR07 (+2), BP01-C02 (pioche), Super Spicy Sauce (+2).
 3. **Spike / Twilight dans la Retirement Area** : GR07 récupère un Spike, Spike BP01-C14 gagne +2, et BP01-SR01 pioche si l'adversaire la retire en tant que Plan (Pre-plan).
 
-## Version actuelle (v1, montée)
+## Version v1 (base ; la v1.1 montée ajoute les changements décrits plus bas)
 
 - **Main Character :** Twilight Sparkle SD01-RR01
 - **Story :** The Ticket Master (BP01-C25 à C28). I : pioche 1 · II : une Twilight +2 Insp. jusqu'à la fin du tour · III : ajoute 1 Scène · IV : victoire

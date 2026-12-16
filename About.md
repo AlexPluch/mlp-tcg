@@ -7,7 +7,7 @@
 | Fichier | Rôle |
 |---|---|
 | `files/regles.md` | Résumé des règles de construction et de jeu, vocabulaire des cartes |
-| `files/deck-twilight.md` | Deck Twilight : version v1 montée, v1.1 possible tout de suite, banc, version v2 visée, liste d'achats, conseils de jeu |
+| `files/deck-twilight.md` | Deck Twilight : version v1.1 montée (v1 + 3 changements), banc, version v2 visée, liste d'achats, conseils de jeu |
 | `files/deck-pinkie-pie.md` | Deck Pinkie Pie (Objets) : version v1 proposée, banc, liste d'achats, conseils de jeu, points à vérifier |
 | `assets/wanted-<deck>.json`, `assets/trade.json`, `assets/trade-communes.json` | Listes des cartes recherchées et des cartes à échanger (entrées de `wanted.py`) |
 | `assets/cartes/<numéro>.webp` | Visuels des cartes, téléchargés depuis PonyRec |
@@ -51,7 +51,7 @@
   - Publié : dépôt public [AlexPluch/mlp-tcg](https://github.com/AlexPluch/mlp-tcg), GitHub Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
 - **2026-12-16 :** images du site corrigées. Les cartes SD01C ont bien une fiche PonyRec (300 à 318) et Pinkie SD01-RR03 aussi (319) : c'est le wiki qui ne donne pas le lien. Les cartes Story s'affichent en paysage. `trade-communes.png` montre les 27 cartes.
   - Site : aperçu des cartes en grand (`<dialog>`, flèches, Échap), bouton « Copier la liste » (decks et échanges), pages de deck réorganisées (plan, conseils, decklist, puis banc / v2 / achats repliés).
-  - Les 2 decks sont montés.
+  - Les 2 decks sont montés : Twilight v1.1 et Pinkie Pie v1.
   - Aide de jeu A4 recto verso (`assets/aide-de-jeu.html`, page du site, `output/aide-de-jeu.pdf`), schémas SVG dessinés pour l'occasion.
   - Règles vérifiées sur le règlement officiel v1.3.0. Conseils corrigés : Pre-plan ne se déclenche que quand la carte est retirée en tant que Plan (Pinkie SD01-GR03, Twilight BP01-SR01, Trixie BP01-SR14) ; le vainqueur d'un Contact ne fait pas d'action ; Intervene débloque mon histoire mais ne ralentit pas l'adversaire ; l'Inspiration est en bas à droite.
 - **Prochaine étape :** faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.

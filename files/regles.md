@@ -23,7 +23,7 @@ Sources : [règlement officiel Kayou v1.3.0 (PDF, anglais)](https://cdn.shopify.
 
 ## Mise en place (103)
 
-1. Chacun mélange son Main Deck et son Scene Deck, et l'adversaire coupe.
+1. Chacun mélange son Main Deck et son Scene Deck, et l'adversaire coupe. Si les 15 Scènes sont identiques, mélanger le Scene Deck ne change rien.
 2. Main Character à gauche, puis les 4 cartes Story de I à IV.
 3. On tire au sort le premier joueur.
 4. Chacun pioche 5 cartes. Un seul mulligan possible, le premier joueur décide d'abord : toute la main va sous le Main Deck, puis on repioche 5.
@@ -35,7 +35,7 @@ Sources : [règlement officiel Kayou v1.3.0 (PDF, anglais)](https://cdn.shopify.
 1. **Starting :** redresser ses cartes, piocher 1 (sauf au tout premier tour de la partie), ajouter 1 Scène face visible.
 2. **Main :** jouer des Personnages, des Événements et des Objets, et activer les effets « Tap », dans l'ordre qu'on veut. Le coût se paie en inclinant autant de Scènes.
 3. **Contact :** résoudre les 3 couloirs un par un. Phase sautée pendant les 2 premiers tours de la partie (le premier de chaque joueur).
-4. **End :** les effets « jusqu'à la fin du tour » s'arrêtent, puis on défausse jusqu'à 10 cartes si on en a 11 ou plus.
+4. **End :** les effets « jusqu'à la fin du tour » s'arrêtent, puis limite de main : avec 11 cartes ou plus, on défausse le surplus pour en garder 10. Avec 10 cartes ou moins, on ne défausse rien (405.2).
 
 - **3 emplacements**, 1 personnage chacun. On ne peut ni remplacer ni déplacer un personnage, sauf effet de carte (303).
 - **1 Objet par personnage.** Un nouvel Objet envoie l'ancien en Retirement Area. Si le personnage part, l'Objet part aussi (203).
