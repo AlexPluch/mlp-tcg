@@ -13,6 +13,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Visuels nommés par numéro de carte (`BP01-SPR21.webp`).
 - Tout script qui modifie quelque chose propose `--dry-run`.
 - Une decklist modifiée dans `files/deck-<poney>.md` doit l'être aussi dans `assets/deck-<poney>.json` (le site affiche le JSON).
+- `site.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Conseils de jeu », « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
 - `docs/` est généré : ne pas le modifier à la main, relancer `site.py`.
 - Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git.
 

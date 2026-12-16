@@ -42,4 +42,5 @@
 - [x] Dépôt git local, decklists JSON, `docs/` généré et vérifié en local
 - [x] Publier `AlexPluch/mlp-tcg` (public) et activer Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
 - [x] Ajouter le dépôt dans la carte des projets de `~/projets/CLAUDE.md`
-- [ ] Idées : page « nos parties » (résultats entre copains), decks des copains
+- [x] Aperçu des cartes en grand, bouton « Copier la liste », pages de deck réorganisées
+- [ ] Idées gratuites : courbe de coût et filtres, aide de jeu imprimable pour les démos, decks des copains, « nos parties » (Google Form lu par `site.py`), appli téléphone (PWA)

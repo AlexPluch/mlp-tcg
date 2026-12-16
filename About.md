@@ -49,6 +49,7 @@
   - Mini-site : dépôt git local créé (`main`, `.gitignore` en liste blanche), decklists JSON (`assets/deck-twilight.json`, `assets/deck-pinkie-pie.json`), `site.py` écrit, `docs/` généré et vérifié en local (ordinateur et mobile). La Twilight « cadre doré » est PR13 (promo Gold 5/5, Licornes +1).
   - Publié : dépôt public [AlexPluch/mlp-tcg](https://github.com/AlexPluch/mlp-tcg), GitHub Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
 - **2026-12-16 :** images du site corrigées. Les cartes SD01C ont bien une fiche PonyRec (300 à 318) et Pinkie SD01-RR03 aussi (319) : c'est le wiki qui ne donne pas le lien. Les cartes Story s'affichent en paysage. `trade-communes.png` montre les 27 cartes.
+  - Site : aperçu des cartes en grand (`<dialog>`, flèches, Échap), bouton « Copier la liste » (decks et échanges), pages de deck réorganisées (plan, conseils, decklist, puis banc / v2 / achats repliés).
 - **Prochaine étape :** monter les decks ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
