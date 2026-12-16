@@ -92,7 +92,7 @@
           "num": "SD01-GR03",
           "ponyrec": 226,
           "cout_insp": "2/3",
-          "effet": "Pre-plan : tous tes personnages +1"
+          "effet": "Pre-plan (si retirée en tant que Plan) : tous tes personnages +1"
         },
         {
           "qte": 3,

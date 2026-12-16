@@ -5,7 +5,7 @@ Construit le 2026-12-08 avec le starter Twilight (*Friendships Begin*, SD01A), u
 **Plan de jeu :** une courbe basse pour toujours remplir les 3 emplacements, et trois moteurs qui se renforcent :
 1. **Owlowiscious + Twilight SD01A-SR01** : retrait d'un personnage adverse d'Inspiration 5 ou moins.
 2. **Un Événement dans la Retirement Area** active CR01 (-3), CR07 (+2), BP01-C02 (pioche), Super Spicy Sauce (+2).
-3. **Spike / Twilight dans la Retirement Area** : BP01-SR01 pioche, GR07 récupère un Spike, Spike BP01-C14 gagne +2.
+3. **Spike / Twilight dans la Retirement Area** : GR07 récupère un Spike, Spike BP01-C14 gagne +2, et BP01-SR01 pioche si l'adversaire la retire en tant que Plan (Pre-plan).
 
 ## Version actuelle (v1, montée)
 
@@ -137,7 +137,7 @@ Les visuels sont sur PonyRec. L'image pour Discord est dans `output/wanted-twili
 **Milieu de partie**
 - Twilight SD01A-SR01 : pose-la seulement avec un Owlowiscious en jeu. Vise le personnage adverse le plus fort parmi ceux à 5 ou moins, ou celui qui bloque le couloir où tu veux passer.
 - Twilight CR01 (-3) : garde-la pour un combat perdu de peu.
-- Concentre les bonus (Field Reference, Owlowiscious SR02, Super Spicy Sauce) sur le couloir que tu veux gagner. Un combat gagné laisse un personnage sans adversaire, qui peut faire Promote ou Intervene.
+- Concentre les bonus (Field Reference, Owlowiscious SR02, Super Spicy Sauce) sur le couloir que tu veux gagner. Le vainqueur ne fait pas d'action ce tour-ci ; il pourra faire Promote ou Intervene à ton prochain tour si l'adversaire n'a pas rempli l'emplacement et si ton personnage est toujours là.
 - Experience Report : protège ta Twilight SR ou celle qui porte la Sauce dans un combat à égalité ou perdu.
 - Guiding Tome : sur la Twilight du milieu, pour donner +1 aux deux voisins.
 
@@ -147,9 +147,9 @@ Les visuels sont sur PonyRec. L'image pour Discord est dans `output/wanted-twili
 - Quand tu défausses, jette d'abord les gros personnages inutiles ou un Événement en double : un Événement défaussé active quand même tes conditions.
 
 **L'histoire (The Ticket Master)**
-- Étape II (+2 à une Twilight) : monte d'étape avant un combat important si possible.
-- Étape III (+1 Scène) : avec cette énergie de plus, tu peux poser Twilight SR et un Événement dans le même tour.
-- Si l'adversaire est plus avancé que toi sur son histoire, retire-lui un Plan (Intervene). Sinon, avance la tienne (Promote).
+- Étape II (+2 à une Twilight) : le bonus vaut pour les couloirs résolus **après** dans le même tour. Donne-le à une Twilight dont le couloir n'est pas encore passé.
+- Étape III (+1 Scène) : elle arrive pendant le Contact. Elle sert tout de suite pour un Inspo Boost, et pour payer à partir de ton prochain tour.
+- **Promote ou Intervene ?** Les Plans adverses bloquent **ton** histoire : s'il y a un Plan adverse sur ta prochaine étape, fais Intervene ; sinon, fais Promote. Intervene ne ralentit pas l'adversaire. Pour le ralentir, garde un personnage dans chaque couloir.
 
 **Pièges**
 - Le deck pioche beaucoup : surveille ton Main Deck, tu perds si tu dois piocher dans un deck vide. En fin de partie, saute les pioches « gratuites » dont tu n'as pas besoin.

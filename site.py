@@ -5,7 +5,7 @@ Usage : python3 -I site.py [--dry-run]
 
 Étapes :
   1. lit les decklists (assets/deck-*.json), les listes wanted / trade (assets/*.json)
-     et les fiches Markdown (files/*.md) ;
+     les fiches Markdown (files/*.md) et l'aide de jeu (assets/aide-de-jeu.html) ;
   2. complète le cache assets/ponyrec-images.json : pour chaque ID PonyRec sans adresse d'image,
      lit la balise og:image de https://ponyrec.net/cards/<id> (aucune image n'est téléchargée) ;
   3. écrit docs/*.html, docs/style.css et docs/site.js (aperçu des cartes en grand, copie des listes).
@@ -45,7 +45,7 @@ REPLIS = [("Banc", "banc", "Banc (cartes en réserve)"),
           ("Liste d'achats", "achats", "Liste d'achats")]
 PAGES_MD = [("regles", "regles.md", "Règles"), ("ressources", "ressources.md", "Ressources")]
 MENU = [("index.html", "Accueil"), ("twilight.html", "Deck Twilight"), ("pinkie-pie.html", "Deck Pinkie Pie"),
-        ("echanges.html", "Échanges"), ("regles.html", "Règles"), ("ressources.html", "Ressources")]
+        ("echanges.html", "Échanges"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"), ("ressources.html", "Ressources")]
 
 RARETES = {
     "Common": "#9e9e9e", "Uncommon": "#4caf50", "Silver Rare": "#78909c",
@@ -279,6 +279,45 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 #apercu p { margin: 4px 0; }
 .commandes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 12px; }
 @media (max-width: 700px) { header { position: static; } h2, details { scroll-margin-top: 12px; } }
+.feuille { background: #fff; color: #111; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 900px; font-size: 14px; line-height: 1.4; }
+.feuille h2, .feuille h3 { color: #8e1450; margin: 0 0 6px; }
+.feuille h2 { border-color: #8e1450; margin-bottom: 8px; }
+.feuille h2 small { color: #444; font-weight: normal; }
+.feuille p { margin: 6px 0; }
+.feuille ol, .feuille ul { margin: 4px 0; padding-left: 20px; }
+.feuille .but { background: #fde7f1; padding: 8px 12px; border-radius: 6px; }
+.feuille .notes { font-size: 12px; color: #444; }
+.feuille section { min-width: 0; }
+.feuille table { font-size: inherit; width: 100%; margin: 0; }
+.feuille th, .feuille td { border-color: #bbb; padding: 3px 8px; }
+.feuille th { background: #fde7f1; }
+.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 12px 0; }
+.feuille .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0; list-style-position: inside; }
+.phases > li { border: 2px solid #8e1450; border-radius: 8px; padding: 8px; }
+.phases ul { padding-left: 16px; list-style-position: outside; }
+.feuille svg { display: block; width: 100%; height: auto; }
+.feuille svg.defs { position: absolute; width: 0; height: 0; }
+.feuille text { font-size: 11px; fill: #111; }
+.feuille .petit { font-size: 10px; } .feuille .mini { font-size: 8.5px; }
+.feuille .gras { font-weight: bold; font-size: 11px; } .feuille .grand { font-weight: bold; font-size: 20px; }
+.feuille .moi-t { fill: #8e1450; font-weight: bold; } .feuille .lui-t { fill: #0d4f8b; font-weight: bold; } .feuille text.blanc { fill: #fff; font-weight: bold; }
+.feuille rect { stroke: #555; stroke-width: 1; fill: #fff; }
+.feuille rect.moi { fill: #fbd3e4; stroke: #8e1450; stroke-width: 1.5; } .feuille rect.lui { fill: #d3e6f8; stroke: #0d4f8b; stroke-width: 1.5; }
+.feuille rect.vide { stroke-dasharray: 4 3; } .feuille rect.plan { fill: #fff3c4; stroke: #8a6d00; } .feuille rect.pile, .feuille rect.dos { fill: #ddd; }
+.feuille rect.scene { fill: #d5f0dd; stroke: #1b6e37; } .feuille rect.dessin { fill: #eee; } .feuille rect.tag { fill: #8e1450; stroke: none; }
+.feuille rect.insp { fill: #fff; stroke: #8e1450; stroke-width: 2; } .feuille .cout { fill: #fff; stroke: #8e1450; stroke-width: 2; }
+.feuille circle.num { fill: #111; } .feuille .pion { fill: #8e1450; }
+.feuille .trait { stroke: #555; } .feuille .fort { stroke: #111; stroke-width: 3; } .feuille .fleche { stroke: #111; stroke-width: 2.5; }
+.feuille .croix { stroke: #c00; stroke-opacity: .45; stroke-width: 3; fill: none; }
+@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
+@page { size: A4; margin: 10mm; }
+@media print {
+  header, footer, h1, .sous, p:has(> button) { display: none !important; }
+  body { background: #fff; color: #111; } main { padding: 0; max-width: none; }
+  .feuille { padding: 0; margin: 0; max-width: none; border-radius: 0; padding-right: 2px; font-size: 12px; line-height: 1.35; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .feuille:last-child { break-after: auto; }
+  .colonnes { grid-template-columns: 1fr 1fr; } .feuille .phases { grid-template-columns: repeat(4, 1fr); }
+}
 footer { text-align: center; color: #a898bd; font-size: 13px; padding: 30px 20px; }
 """
 
@@ -336,6 +375,11 @@ for (const bouton of document.querySelectorAll('.copier')) {
   });
 }
 
+for (const bouton of document.querySelectorAll('.imprimer')) {
+  bouton.hidden = false;
+  bouton.addEventListener('click', () => print());
+}
+
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
   const cible = document.getElementById(location.hash.slice(1));
@@ -381,6 +425,13 @@ def page_echanges(listes: list, images: dict) -> str:
     return "\n".join(corps)
 
 
+def page_aide() -> str:
+    """Feuille A4 recto verso : le fragment assets/aide-de-jeu.html, avec ses schémas SVG."""
+    return ('<h1>Aide de jeu</h1><p class="sous">Les règles essentielles en 2 pages A4, à imprimer recto verso. Le détail est dans '
+            '<a href="regles.html">Règles</a>.</p><p><button type="button" class="imprimer" hidden>🖨️ Imprimer ou enregistrer en PDF</button></p>\n'
+            + (ASSETS / "aide-de-jeu.html").read_text(encoding="utf-8"))
+
+
 def page_accueil(decks: list, maj: str) -> str:
     cadres = "".join(f'<div class="cadre"><h3><a href="{slug}.html">{e(d["titre"])}</a></h3><p>{e(d["resume"])}</p>'
                      f'<p>Version {e(d["version"])} · Story {e(d["story"]["nom"])}</p></div>' for slug, d in decks)
@@ -388,6 +439,7 @@ def page_accueil(decks: list, maj: str) -> str:
 <p class="sous">Nos decks, nos échanges et ce qu'on apprend sur le My Little Pony Card Game de Kayou (VO anglaise).</p>
 <div class="cadres">{cadres}
 <div class="cadre"><h3><a href="echanges.html">Échanges</a></h3><p>Cartes recherchées et cartes à échanger, avec les visuels.</p></div>
+<div class="cadre"><h3><a href="aide-de-jeu.html">Aide de jeu</a></h3><p>2 pages à imprimer, avec des schémas, pour apprendre à jouer.</p></div>
 <div class="cadre"><h3><a href="regles.html">Règles</a></h3><p>Résumé des règles et du vocabulaire (Adventure, Farewell, Pre-plan…).</p></div>
 <div class="cadre"><h3><a href="ressources.html">Ressources</a></h3><p>Outils, vidéos, guides et ce que disent les listes de tournoi.</p></div>
 </div>
@@ -404,7 +456,7 @@ def main() -> None:
     images = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     manquants = sorted(i for i in ids_utilises([d for _, d in decks], [l for _, _, l in listes]) if str(i) not in images)
 
-    fichiers = ["index.html", *[f"{s}.html" for s, _ in decks], "echanges.html", *[f"{s}.html" for s, _, _ in PAGES_MD], "style.css", "site.js"]
+    fichiers = ["index.html", *[f"{s}.html" for s, _ in decks], "echanges.html", "aide-de-jeu.html", *[f"{s}.html" for s, _, _ in PAGES_MD], "style.css", "site.js"]
     for i in manquants:
         print(f"adresse d'image à lire : https://ponyrec.net/cards/{i}")
     print(f"écriture : {', '.join('docs/' + f for f in fichiers)}" + (", assets/ponyrec-images.json" if manquants else ""))
@@ -426,6 +478,7 @@ def main() -> None:
     for slug, d in decks:
         (DOCS / f"{slug}.html").write_text(page(d["titre"], f"{slug}.html", page_deck(d, images), maj), encoding="utf-8")
     (DOCS / "echanges.html").write_text(page("Échanges", "echanges.html", page_echanges(listes, images), maj), encoding="utf-8")
+    (DOCS / "aide-de-jeu.html").write_text(page("Aide de jeu", "aide-de-jeu.html", page_aide(), maj), encoding="utf-8")
     for slug, f, titre in PAGES_MD:
         md = (FICHES / f).read_text(encoding="utf-8")
         (DOCS / f"{slug}.html").write_text(page(titre, f"{slug}.html", f"<h1>{e(titre)}</h1>\n" + markdown(md), maj), encoding="utf-8")

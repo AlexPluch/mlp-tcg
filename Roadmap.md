@@ -22,7 +22,7 @@
 - [x] Photographier le starter Pinkie Pie et les cartes Pinkie Pie du display
 - [x] Construire le deck dans `files/deck-pinkie-pie.md`
 - [x] Faire la liste d'achats, `assets/wanted-pinkie-pie.json` et l'image `output/wanted-pinkie-pie.png`
-- [ ] Monter le deck v1
+- [x] Monter le deck v1 (2026-12-16)
 - [x] Relever le numéro de la Pinkie holo sombre (SD01-GR03), compter les Gummy SD01C-SR02 (2)
 - [ ] Cartes à obtenir pour la v2 : 3 Flying Device BP01-SPR25, 2 Time for Clean-up! BP01-SPR02, 3 Pinkie BP01-GR03, 2 Pinkie BP01-U05, 2 Pinkie BP01-SR03, 1 Pinkie BP01-CR03, 1 Gummy BP01-SR09, 1 Pinkie BP01-GR09, 1 Pinkie BP01-CR09
 
@@ -33,7 +33,9 @@
 
 ## Démos
 
-- [ ] Préparer les 2 decks pour des démos (fiche résumé des règles à imprimer ?)
+- [x] Monter les 2 decks (2026-12-16)
+- [x] Aide de jeu à imprimer : `output/aide-de-jeu.pdf` et page du site
+- [ ] Faire une première démo et noter ce qui n'était pas clair dans l'aide de jeu
 - [ ] Tester les pistes des listes de tournoi (`files/ressources.md`) : 4 BP01-U01 dans Twilight, Trixie BP01-SR14, Wire Accident BP01-SPR10
 
 ## Mini-site
@@ -43,4 +45,4 @@
 - [x] Publier `AlexPluch/mlp-tcg` (public) et activer Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
 - [x] Ajouter le dépôt dans la carte des projets de `~/projets/CLAUDE.md`
 - [x] Aperçu des cartes en grand, bouton « Copier la liste », pages de deck réorganisées
-- [ ] Idées gratuites : courbe de coût et filtres, aide de jeu imprimable pour les démos, decks des copains, « nos parties » (Google Form lu par `site.py`), appli téléphone (PWA)
+- [ ] Idées gratuites : courbe de coût et filtres, decks des copains, « nos parties » (Google Form lu par `site.py`), appli téléphone (PWA)

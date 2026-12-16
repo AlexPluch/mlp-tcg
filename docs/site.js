@@ -51,6 +51,11 @@ for (const bouton of document.querySelectorAll('.copier')) {
   });
 }
 
+for (const bouton of document.querySelectorAll('.imprimer')) {
+  bouton.hidden = false;
+  bouton.addEventListener('click', () => print());
+}
+
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
   const cible = document.getElementById(location.hash.slice(1));

@@ -12,6 +12,7 @@
 | `assets/wanted-<deck>.json`, `assets/trade.json`, `assets/trade-communes.json` | Listes des cartes recherchées et des cartes à échanger (entrées de `wanted.py`) |
 | `assets/cartes/<numéro>.webp` | Visuels des cartes, téléchargés depuis PonyRec |
 | `assets/deck-<poney>.json` | Decklists structurées (numéro, ID PonyRec, coût/Insp., effet), entrées de `site.py` |
+| `assets/aide-de-jeu.html`, `output/aide-de-jeu.pdf` | Aide de jeu A4 recto verso : source (fragment HTML + SVG) et PDF à imprimer |
 | `site.py`, `docs/` | Mini-site statique pour les copains (GitHub Pages), généré depuis les JSON et les fiches |
 | `wanted.py` | Génère l'image « WANTED » pour Discord (HTML puis PNG via Chrome headless) |
 | `output/wanted-twilight.png`, `output/wanted-pinkie-pie.png`, `output/trade.png`, `output/trade-communes.png` | Images à poster sur les groupes Discord d'échange |
@@ -50,7 +51,10 @@
   - Publié : dépôt public [AlexPluch/mlp-tcg](https://github.com/AlexPluch/mlp-tcg), GitHub Pages sur `main` / `docs` : https://alexpluch.github.io/mlp-tcg/
 - **2026-12-16 :** images du site corrigées. Les cartes SD01C ont bien une fiche PonyRec (300 à 318) et Pinkie SD01-RR03 aussi (319) : c'est le wiki qui ne donne pas le lien. Les cartes Story s'affichent en paysage. `trade-communes.png` montre les 27 cartes.
   - Site : aperçu des cartes en grand (`<dialog>`, flèches, Échap), bouton « Copier la liste » (decks et échanges), pages de deck réorganisées (plan, conseils, decklist, puis banc / v2 / achats repliés).
-- **Prochaine étape :** monter les decks ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
+  - Les 2 decks sont montés.
+  - Aide de jeu A4 recto verso (`assets/aide-de-jeu.html`, page du site, `output/aide-de-jeu.pdf`), schémas SVG dessinés pour l'occasion.
+  - Règles vérifiées sur le règlement officiel v1.3.0. Conseils corrigés : Pre-plan ne se déclenche que quand la carte est retirée en tant que Plan (Pinkie SD01-GR03, Twilight BP01-SR01, Trixie BP01-SR14) ; le vainqueur d'un Contact ne fait pas d'action ; Intervene débloque mon histoire mais ne ralentit pas l'adversaire ; l'Inspiration est en bas à droite.
+- **Prochaine étape :** faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
 
@@ -73,4 +77,5 @@
 - **Pas de dépôt Git** pour l'instant : projet perso de notes et d'images.
 - **Mini-site : générateur Python stdlib + GitHub Pages** (2026-12-12). Gratuit, mis à jour par `site.py` + push, réutilise les JSON et fiches existants. Rejetés : page Claude partagée (dépend de Claude, pas modifiable par les copains), Quartz (Node.js à installer), Google Sites (tout à la main), Obsidian Publish (payant).
 - **Git : le projet passe sous git** (2026-12-12), alors qu'il n'en avait pas, parce que GitHub Pages en a besoin. Dépôt public (Pages gratuit l'exige), donc visuels exclus par le `.gitignore` et affichés depuis PonyRec.
+- **Aide de jeu : page HTML imprimable avec schémas SVG** (2026-12-16), plutôt que des captures de cartes : publiable sans visuel Kayou, nette à l'impression, et le même fichier sert au site et au PDF.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

@@ -7,7 +7,6 @@ Construit le 2026-12-11 avec le starter Pinkie Pie (*Friendships Begin*, SD01C) 
 2. **Cartes qui comptent les Objets** :
    - Pinkie SD01C-SR01 : +2 tant qu'un de tes personnages porte un Objet.
    - Pinkie SD01C-U02 : +2 pendant ton tour si un Objet est dans la Retirement Area.
-   - Pinkie SD01-GR03 (Pre-plan) : tous tes personnages +1 jusqu'à la fin du tour.
 3. **Recyclage** : Meteor Shower (un Objet de coût 2 ou moins de la défausse vers la main), Make a Cake (un personnage de coût 3 ou moins), et l'étape II de l'histoire.
 4. **Moteur Gummy** :
    - Pinkie SD01C-C01 pioche 1 à chaque fin de tour si un Gummy est en jeu.
@@ -37,7 +36,7 @@ Construit le 2026-12-11 avec le starter Pinkie Pie (*Friendships Begin*, SD01C) 
 | 4 | Pinkie SD01C-C01 (2/3) | Fin de ton tour : si un Gummy est en jeu, pioche 1 |
 | 2 | Pinkie SD01C-SR01 (2/3) | +2 tant qu'un de tes personnages porte un Objet |
 | 3 | Pinkie SD01C-U01 (2/4) | — |
-| 1 | Pinkie SD01-GR03 (2/3) | Pre-plan : tous tes personnages +1 jusqu'à la fin du tour |
+| 1 | Pinkie SD01-GR03 (2/3) | Pre-plan, seulement si l'adversaire la retire de ton histoire : tous tes personnages +1 jusqu'à la fin du tour. Jouée de la main : aucun effet |
 | 3 | Gummy SD01C-U04 (3/4) | +2 pendant ton tour |
 | 3 | Pinkie SD01C-U02 (3/4) | +2 pendant ton tour si un Objet est dans la Retirement Area |
 | 1 | Pinkie BP01-C06 (3/4) | Farewell : pioche 1 |
@@ -77,7 +76,7 @@ Total : 30 personnages + 12 Objets + 8 Événements = 50.
 
 ### Vérifié le 2026-12-12
 
-- La Pinkie holo sombre est **SD01-GR03** (Gold Rare, 2/3, PonyRec 226). Pre-plan : tous tes personnages +1 jusqu'à la fin du tour. Le moment exact où *Pre-plan* se déclenche reste à confirmer dans les règles officielles.
+- La Pinkie holo sombre est **SD01-GR03** (Gold Rare, 2/3, PonyRec 226). Pre-plan : tous tes personnages +1 jusqu'à la fin du tour. Vérifié le 2026-12-16 (règles officielles 201.6.3 et 605.1) : *Pre-plan* se déclenche seulement quand la carte est retirée de l'histoire en tant que Plan, jamais quand elle est jouée de la main.
 - Gummy SD01C-SR02 : 2 exemplaires, conformes au starter.
 - Sweetie Belle à 2/3 : c'est SD01-C08, identifiée le 2026-12-12 et mise à l'échange. Scootaloo à 2/3 : probablement SD01-C09 (même série), à confirmer avec une photo.
 
@@ -141,12 +140,12 @@ Ces conseils valent pour la v1 (cartes que j'ai) et pour la v2 ; les cartes prop
 **Tours 1-3 : poser les bases**
 - **Remplis tes 3 emplacements** en priorité : Gummy (1), Pinkie C01, SR01, U01 (2).
 - **Un Gummy à côté d'une Pinkie C01**, c'est une carte piochée à chaque fin de tour. Protège ce duo : c'est ton moteur de pioche.
-- **Pose tôt un Objet à coût 1** (Balloon sur une Pinkie, ou Instrument Set) : il active Pinkie SR01 (+2) pour toute la partie.
+- **Pose tôt un Objet à coût 1** (Balloon sur une Pinkie, ou Instrument Set) : il active Pinkie SR01 (+2) tant qu'un de tes personnages le porte.
 
 **Milieu de partie : gagner les couloirs**
-- **Pinkie SD01-GR03** (Pre-plan, tous tes personnages +1) : garde-la pour le tour où tu dois gagner plusieurs couloirs à la fois.
+- **Pinkie SD01-GR03** : jouée de la main, c'est une 2/3 sans effet, donc pose-la tôt pour remplir un emplacement ou porter un Objet. Son Pre-plan (tous tes personnages +1) ne marche que si elle est un de tes 4 Plans et que l'adversaire la retire.
 - **Gummy U04** frappe à 6 pendant ton tour : c'est ton meilleur attaquant à coût 3.
-- **Mrs. Cake U03** (-2) : sur le personnage adverse qui bloque le couloir que tu veux gagner, pour qu'un de tes personnages se retrouve sans adversaire et puisse faire Promote ou Intervene.
+- **Mrs. Cake U03** (-2) : sur le personnage adverse qui bloque le couloir que tu veux gagner, pour le gagner. Le vainqueur ne fait pas d'action ce tour-ci ; il en fera une à ton prochain tour si l'adversaire n'a pas rempli l'emplacement et si ton personnage est toujours là.
 - **Time for Clean-up!** : retire un personnage d'Insp. 4 ou moins. Vise de préférence celui qui porte un Objet adverse : l'Objet part avec lui.
 - **Zecora** : son retrait ne marche que si l'adversaire a **plus de Plans** que toi. Garde-la pour quand tu es en retard sur l'histoire.
 
@@ -168,8 +167,9 @@ Ces conseils valent pour la v1 (cartes que j'ai) et pour la v2 ; les cartes prop
 **L'histoire (Party of One)**
 - **Étape I** : pioche 1.
 - **Étape II** : regarde les 3 cartes du dessus, prends un Objet, le reste va en défausse. Elle remplit ta Retirement Area : Pinkie U02 s'active et Meteor Shower et Make a Cake ont des cibles.
-- **Étape III** : -2 à un personnage adverse. Monte d'étape juste avant le combat que tu dois gagner.
-- **Promote ou Intervene ?** Si l'adversaire est plus avancé que toi, retire-lui un Plan (Intervene) ; ça rend aussi Zecora jouable. Sinon, avance ton histoire (Promote).
+- **Étape III** : -2 à un personnage adverse. Le bonus vaut pour les couloirs résolus **après** dans le même tour : vise un personnage dont le couloir n'est pas encore passé.
+- **Promote ou Intervene ?** Les Plans adverses bloquent **ton** histoire : s'il y a un Plan adverse sur ta prochaine étape, fais Intervene ; sinon, fais Promote. Intervene ne ralentit pas l'adversaire. Pour le ralentir, garde un personnage dans chaque couloir.
+- **Zecora** compte les Plans : chaque Intervene que tu fais enlève un Plan adverse et rend sa condition plus difficile à remplir.
 
 **Pièges**
 - **Head Umbrella et Funny Glasses coûtent 3** : ne les pose pas avant d'avoir rempli tes emplacements.

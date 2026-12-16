@@ -12,6 +12,16 @@ Relevé le 2026-12-12. Contenu compétitif en anglais encore rare : la scène to
 | [PonyRec](https://ponyrec.net/) | Base de cartes, deck builder, visuels |
 | [Wiki fan Miraheze](https://kayoumylittleponycardgame.miraheze.org/wiki/BP01_set_list) | Texte exact des cartes, IDs PonyRec, versions alternatives « ※ » |
 
+## Apprendre les règles
+
+Pour un débutant, dans cet ordre (vidéos repérées le 2026-12-16, pas encore regardées) :
+
+1. [Aide de jeu du site](https://alexpluch.github.io/mlp-tcg/aide-de-jeu.html) : 2 pages à imprimer, en français, avec des schémas.
+2. [Learn to Play the My Little Pony TCG with Twilight Sparkle & Pinkie Pie!](https://www.youtube.com/watch?v=F1PQVxPw8BI) : vidéo **officielle Kayou**, avec les deux poneys de mes decks.
+3. [How to PLAY My Little Pony TCG as a New Player](https://www.youtube.com/watch?v=yZtv2rJrdC8) (Flutterguy) et [Beginners guide to the My Little Pony card game](https://www.youtube.com/watch?v=vnlZPhM7E74) (Pony Plays Card Games).
+4. [All Keywords Explained](https://cardgamer.com/games/my-little-pony-card-game-keywords/) (Card Gamer) : un exemple de carte par mot-clé.
+5. En cas de litige : [règlement officiel v1.3.0 (PDF)](https://cdn.shopify.com/s/files/1/0957/9574/0955/files/MLP_TCG_Comprehensive_Regulation_v1.3.0.pdf?v=1779849947), ou son [résumé sur le wiki](https://kayoumylittleponycardgame.miraheze.org/wiki/Current_rules), plus facile à lire.
+
 ## Vidéos
 
 - [Flutterguy](https://www.youtube.com/@Flutterguyish/videos) : chaîne anglophone, 2 chapitres d'avance sur la France. Deck profiles, gameplay commenté, courts formats sur la construction (combien de Scènes, quelles Story, combien d'exemplaires), conseils d'achat de boosters. Il a aussi une chaîne « How to Play MLP ».
@@ -35,7 +45,7 @@ Relevé le 2026-12-12. Contenu compétitif en anglais encore rare : la scène to
 **Twilight** (Acare, 2e au Maruya #47 et à la BCC Special Round ; « Twilight No plan », 4e en septembre) :
 - Story : The Ticket Master, comme mon deck. Main Character BP01-RR01.
 - Cœur commun aux 3 listes : **4 Twilight BP01-CR01**, **3-4 BP01-CR07**, **4 BP01-U01**, **4 Found Scroll BP01-SPR21**, **2-4 Deliver letters BP01-SPR03**, **4 Twilight SD01A-U01**, **4 Twilight SD01A-C02**.
-- **4 Trixie BP01-SR14** (2/3, Pre-plan : retire un personnage adverse de coût 3 ou moins) dans 2 listes sur 3. Le wiki la décrit comme la carte personnage la plus jouée.
+- **4 Trixie BP01-SR14** (2/3, Pre-plan : retire un personnage adverse de coût 3 ou moins) dans 2 listes sur 3. Le wiki la décrit comme la carte personnage la plus jouée. **Attention :** l'effet ne marche que si l'adversaire la retire de l'histoire en tant que Plan ; avec 4 exemplaires, il y a environ 29 % de chances d'en avoir au moins une parmi les 4 Plans. Jouée de la main, c'est une 2/3 sans effet.
 - Retraits en plus : Time for Clean-up! BP01-SPR02, Wire Accident BP01-SPR10 (retire un coût 3 ou moins si l'adversaire a plus de Plans).
 - Peu ou pas d'Owlowiscious ni de Spike : le plan est « Événements en défausse + retraits », pas le moteur Owlowiscious.
 
