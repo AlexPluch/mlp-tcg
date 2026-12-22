@@ -55,8 +55,13 @@
 - [ ] À la sortie de The Coronation (2027-02-19) : mettre à jour la page Extensions et vérifier si les règles v2.0 passent en anglais
 - [x] Partie stratégie : guides, 6 poneys, école, face-à-face, main d'essai, antisèches (2026-12-22)
 - [x] Site de référence : nom « MLP TCG », coin d'Alexandre, méta, 7 guides, pages de référence, SEO (2026-12-22)
-- [ ] Choisir un nom de domaine (sans marque Hasbro), changer `SITE` dans `site.py`, le déclarer dans GitHub Pages
+- [x] Choisir un nom de domaine : `poneytcg.fr` (2026-12-22)
+- [ ] Acheter `poneytcg.fr` (Alexandre), poser les DNS, le déclarer dans GitHub Pages, puis changer `SITE` dans `site.py`
 - [ ] Déclarer le site et `sitemap.xml` dans la Google Search Console (compte Google d'Alexandre)
+- [x] Rubrique Compétition : guide, vidéos, 4 outils, 5 mini-vidéos (2026-12-22)
+- [ ] Publier les mini-vidéos (textes dans `output/publications.md`)
+- [ ] Demander à Flutterguy et Kidzncardz l'accord pour monter de courts extraits
+- [ ] Après l'achat du domaine : changer `SITE` dans `mini_videos.py` et `site.py`, refaire les vidéos
 - [ ] Demander à PonyRec son accord pour afficher les visuels
 - [ ] Mettre à jour la page Méta chaque mois (chiffres DreamTCG) et dès qu'un tournoi français est connu ; revoir les prix de `files/acheter.md`
 - [ ] Après les premières vraies parties : corriger les guides et le face-à-face, écrire une partie commentée tour par tour

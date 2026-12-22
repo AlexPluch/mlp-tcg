@@ -73,6 +73,31 @@ if (recherche) {
   });
 }
 
+// Page Vidéos : le lecteur YouTube n'est chargé qu'au clic ; les minutages le lancent au bon moment
+function lire(bloc, debut) {
+  const cadre = document.createElement('iframe');
+  cadre.src = `https://www.youtube-nocookie.com/embed/${bloc.dataset.video}?autoplay=1&rel=0&start=${debut}`;
+  cadre.title = bloc.querySelector('h3').textContent;
+  cadre.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+  cadre.allowFullscreen = true;
+  cadre.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube refuse un lecteur sans origine
+  bloc.querySelector('.affiche, iframe').replaceWith(cadre);
+  cadre.focus();
+}
+for (const bouton of document.querySelectorAll('[data-debut]'))
+  bouton.addEventListener('click', () => lire(bouton.closest('.video'), bouton.dataset.debut));
+const filtres = document.querySelector('.filtres');
+if (filtres) {
+  filtres.hidden = false;
+  filtres.addEventListener('click', ev => {
+    const choix = ev.target.closest('button');
+    if (!choix) return;
+    for (const b of filtres.children) b.setAttribute('aria-pressed', b === choix);
+    for (const v of document.querySelectorAll('.video')) v.hidden = !!choix.dataset.deck && !v.dataset.decks.split(' ').includes(choix.dataset.deck);
+    for (const g of document.querySelectorAll('.groupe-videos')) g.hidden = !g.querySelector('.video:not([hidden])');
+  });
+}
+
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
   const cible = document.getElementById(location.hash.slice(1));

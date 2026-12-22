@@ -19,6 +19,9 @@
 | `files/poney-<slug>.md`, `assets/listes-tournoi.json`, `assets/decks-chapitre1.json` | Les 7 guides de deck : texte, liste de tournoi, version chapitre 1 |
 | `files/{lexique,starters,acheter,raretes,stories-scenes}.md` | Pages de référence |
 | `assets/{cartes-chapitre1,starters,stories}.json` | Les 257 cartes du chapitre 1 avec leur effet en français, le contenu des 6 starters, les 12 histoires |
+| `files/competition.md`, `assets/videos.json` | Guide de la compétition ; 18 vidéos de tournoi présentées en français |
+| `assets/outil-*.html`, `.js` | Outils : organisateur de tournoi, analyseur de deck, compagnon de partie, défi du jour |
+| `mini_videos.py`, `assets/mini-videos.json` | 5 mini-vidéos verticales pour les réseaux ; textes à coller dans `output/publications.md` |
 | `site.py`, `docs/` | Site statique « MLP TCG » (GitHub Pages), généré depuis les JSON et les fiches |
 | `wanted.py` | Génère l'image « WANTED » pour Discord (HTML puis PNG via Chrome headless) |
 | `output/wanted-twilight.png`, `output/wanted-pinkie-pie.png`, `output/trade.png`, `output/trade-communes.png` | Images à poster sur les groupes Discord d'échange |
@@ -71,7 +74,9 @@
   - **Site de référence en 5 lots** (publié) : nouveau nom « MLP TCG », rubrique « Le coin d'Alexandre », page Méta avec 3 schémas, 7 guides de deck complets (le 7e : deck à Presents) avec une version chapitre 1, 257 cartes traduites avec recherche, lexique, comparatif des starters, guide d'achat, raretés, histoires et Scènes, SEO (titres, canoniques, sitemap, données structurées), mentions légales. 33 pages.
   - Prix relevés le 22/12 : starter 19,90 €, booster 3 €, display 59,90 € (Playin, Les Gentlemen du Jeu), souvent en rupture.
   - Constat : 5 listes de tournoi sur 71 ont au moins 40 cartes du chapitre 1, dont 4 Twilight. Aucun tournoi français trouvé.
-- **Prochaine étape :** choisir un nom de domaine, puis déclarer le site dans la Search Console ; faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
+  - **Rubrique Compétition** (publiée) : guide, vidéos, 4 outils, 5 mini-vidéos. Vérifié : rondes suisses de 4 à 33 joueurs sans revanche ni double exemption ; mêmes chances que `site.py` dans l'analyseur.
+  - Aucun règlement de tournoi officiel ni tournoi français trouvé.
+- **Prochaine étape :** acheter `poneytcg.fr`, puis déclarer le site dans la Search Console ; faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
 
@@ -105,6 +110,9 @@
 - **Pas de version chapitre 1 pour le deck à Presents** : ses cartes n'existent que dans BP04.
 - **Cartes traduites en texte, sans visuel** sur la page Cartes : page légère (42 Ko), rien demandé à PonyRec. Les effets sont résumés, pas traduits mot à mot.
 - **SEO comme sur `lorcana-site`** : canoniques, sitemap, adresse unique (`SITE`). Pas de données structurées FAQ (Google ne les affiche plus), pas de `robots.txt` (lu seulement à la racine du domaine).
-- **Domaine : pas encore choisi** (2026-12-22). Un site utilisateur par compte GitHub, mais chaque dépôt peut avoir son propre domaine : Lorcana ne bloque donc pas MLP. Conseil : un nom sans « MLP » ni « My Little Pony », marques de Hasbro.
+- **Domaine : `poneytcg.fr`** (2026-12-22), choisi par Alexandre, pas encore acheté. Rejetés : `ponytcg.fr` (le .com est pris), `poneydeck`, `guideponeytcg`, `cartesponey` (évoque les cartes de collection), `galopdeck`. Un site utilisateur par compte GitHub, mais chaque dépôt peut avoir son propre domaine : Lorcana ne bloque donc pas MLP. Conseil : un nom sans « MLP » ni « My Little Pony », marques de Hasbro.
+- **Pas de best of monté à partir des vidéos des autres** (2026-12-22) : elles appartiennent à leurs auteurs, et les plateformes les retirent. À la place, des mini-vidéos originales qui citent la chaîne et la minute. Un vrai montage reste possible avec l'accord écrit d'une chaîne.
+- **Pas de simulateur de partie ni de deck builder** : DreamTCG, PonyRec et MLPTCG (nickllages) le font déjà. Le site mise sur le français, l'arbitrage, l'organisation de tournois et l'entraînement au Contact.
+- **Outils sans compte ni serveur** : tout reste dans le navigateur, donc gratuit et sans donnée personnelle à gérer.
 - **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

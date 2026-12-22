@@ -20,13 +20,15 @@ Pour une partie à distance, le [wiki fan](https://kayoumylittleponycardgame.mir
 
 Pour un débutant, dans cet ordre (vidéos repérées le 2026-12-16, pas encore regardées) :
 
-1. [Aide de jeu du site](https://alexpluch.github.io/mlp-tcg/aide-de-jeu.html) : 2 pages à imprimer, en français, avec des schémas.
+1. [Aide de jeu du site](aide-de-jeu.html) : 2 pages à imprimer, en français, avec des schémas.
 2. [Learn to Play the My Little Pony TCG with Twilight Sparkle & Pinkie Pie!](https://www.youtube.com/watch?v=F1PQVxPw8BI) : vidéo **officielle Kayou**, avec les deux poneys du [face-à-face](face-a-face.html).
 3. [How to PLAY My Little Pony TCG as a New Player](https://www.youtube.com/watch?v=yZtv2rJrdC8) (Flutterguy) et [Beginners guide to the My Little Pony card game](https://www.youtube.com/watch?v=vnlZPhM7E74) (Pony Plays Card Games).
 4. [All Keywords Explained](https://cardgamer.com/games/my-little-pony-card-game-keywords/) (Card Gamer) : un exemple de carte par mot-clé.
 5. En cas de litige : [règlement officiel v1.3.0 (PDF)](https://cdn.shopify.com/s/files/1/0957/9574/0955/files/MLP_TCG_Comprehensive_Regulation_v1.3.0.pdf?v=1779849947), ou son [résumé sur le wiki](https://kayoumylittleponycardgame.miraheze.org/wiki/Current_rules), plus facile à lire.
 
 ## Vidéos
+
+Les finales et parties de tournoi sont sur la page [Tournois en vidéo](videos.html), triées par deck et avec les moments à voir. Ici, les chaînes et les vidéos de conseils.
 
 - [Flutterguy](https://www.youtube.com/@Flutterguyish/videos) : chaîne anglophone, plusieurs vidéos par semaine. Deck profiles, gameplay commenté, courts formats sur la construction (combien de Scènes, quelles Story, combien d'exemplaires), conseils d'achat de boosters. Il a aussi une chaîne « How to Play MLP ».
   - [Testing Philomena in My Twilight Sparkle Deck!](https://www.youtube.com/watch?v=e1yLin9jN5M) (2026-12-22) : partie commentée, 18 min

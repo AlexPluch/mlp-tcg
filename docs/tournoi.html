@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Organiser un tournoi My Little Pony TCG : outil gratuit</title>
+<meta name="description" content="Rondes suisses, chrono, classement et top 8 pour ton tournoi My Little Pony TCG. Gratuit, en français, sans compte.">
+<link rel="canonical" href="https://alexpluch.github.io/mlp-tcg/tournoi.html">
+<meta property="og:site_name" content="MLP TCG">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Organisateur de tournoi">
+<meta property="og:description" content="Rondes suisses, chrono, classement et top 8 pour ton tournoi My Little Pony TCG. Gratuit, en français, sans compte.">
+<meta property="og:url" content="https://alexpluch.github.io/mlp-tcg/tournoi.html">
+<meta name="theme-color" content="#ff4081">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ctext%20y%3D%2226%22%20font-size%3D%2226%22%3E%F0%9F%A6%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=5dace3db">
+<script src="site.js?v=ca8fcfd4" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://alexpluch.github.io/mlp-tcg/"}, {"@type": "ListItem", "position": 2, "name": "Compétition", "item": "https://alexpluch.github.io/mlp-tcg/competition.html"}, {"@type": "ListItem", "position": 3, "name": "Organisateur de tournoi", "item": "https://alexpluch.github.io/mlp-tcg/tournoi.html"}]}, {"@type": "Article", "headline": "Organisateur de tournoi", "description": "Rondes suisses, chrono, classement et top 8 pour ton tournoi My Little Pony TCG. Gratuit, en français, sans compte.", "inLanguage": "fr", "mainEntityOfPage": "https://alexpluch.github.io/mlp-tcg/tournoi.html", "author": {"@type": "Person", "name": "Alexandre"}, "isPartOf": {"@type": "WebSite", "name": "MLP TCG", "url": "https://alexpluch.github.io/mlp-tcg/"}}]}</script>
+</head><body>
+<header><a class="marque" href="index.html">🦄 MLP TCG</a><nav aria-label="Menu principal"><a href="index.html">Accueil</a><a href="debuter.html">Apprendre</a><a href="meta.html">Decks et méta</a><a href="competition.html" class=actif>Compétition</a><a href="cartes.html">Cartes</a><a href="starters.html">Acheter</a><a href="decks.html">Le coin d&#x27;Alexandre</a></nav></header>
+<main>
+<nav class="sous-menu" aria-label="Compétition"><a href="competition.html">Guide</a><a href="videos.html">Vidéos</a><a href="tournoi.html" class=actif>Organiser</a><a href="partie.html">Compagnon</a><a href="defi.html">Défi du jour</a></nav>
+<h1>Organisateur de tournoi</h1>
+<p class="sous">Des rondes suisses, un chrono et un classement, pour un tournoi en boutique ou chez soi. Tout reste dans ce navigateur : rien n'est envoyé.</p>
+<noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+<div id="tournoi" hidden>
+<section class="panneau"><h2>1. Les joueurs <small class="nb"></small></h2>
+<form class="reglages ajout"><label>Nom <input name="nom" required maxlength="30" autocomplete="off"></label>
+<label>Deck <select name="deck"><option value="">non précisé</option><option>Twilight Sparkle</option><option>Rainbow Dash</option><option>Applejack</option><option>Fluttershy</option><option>Rarity</option><option>Pinkie Pie</option><option>Presents</option><option>Autre</option></select></label>
+<button>Ajouter</button></form>
+<ul class="joueurs"></ul></section>
+<section class="panneau"><h2>2. Les rondes</h2>
+<div class="reglages"><button type="button" data-t="ronde">Lancer la ronde 1</button><button type="button" data-t="annuler" class="discret">Annuler la dernière ronde</button>
+<label>Durée <input type="number" name="minutes" min="5" max="90" value="30"> min</label><button type="button" data-t="chrono" class="discret">Démarrer le chrono</button></div>
+<p class="chrono" role="timer"></p><p class="etat" aria-live="polite"></p><div class="tables"></div></section>
+<section class="panneau"><h2>3. Le classement</h2><div class="classement"></div>
+<div class="reglages"><button type="button" data-t="top4" class="discret">Lancer un top 4</button><button type="button" data-t="top8" class="discret">Lancer un top 8</button><button type="button" data-t="copier" class="discret">Copier le classement</button></div>
+<div class="finale"></div></section>
+<p><button type="button" data-t="zero" class="discret">Effacer ce tournoi</button></p></div>
+<h2>Comment ça marche</h2>
+<ul><li><strong>Appariements :</strong> à chaque ronde, on joue contre quelqu'un qui a autant de points que soi, et jamais deux fois contre la même personne tant que c'est possible.</li>
+<li><strong>Points :</strong> victoire 3, nul 1, défaite 0. Avec un nombre impair de joueurs, le moins bien classé qui n'a pas encore été exempté gagne sa ronde sans jouer.</li>
+<li><strong>Départage :</strong> la force des adversaires (moyenne de leur part de points, 33 % au minimum), puis celle des adversaires de leurs adversaires.</li>
+<li><strong>Nombre de rondes conseillé :</strong> 3 jusqu'à 8 joueurs, 4 jusqu'à 16, 5 jusqu'à 32, 6 jusqu'à 64.</li></ul>
+<p>Ce sont les usages courants des jeux de cartes. Je n'ai trouvé aucun règlement de tournoi officiel de Kayou : annonce tes règles avant de commencer. Le <a href="competition.html">guide de la compétition</a> propose un modèle.</p>
+<script src="outil-tournoi.js?v=1947c0e7" defer></script>
+</main>
+<footer>Mis à jour le 22/12/2026 · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
+Visuels affichés depuis <a href="https://ponyrec.net/">PonyRec</a>, textes vérifiés sur le
+<a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="mentions.html">Mentions légales</a></footer>
+</body></html>

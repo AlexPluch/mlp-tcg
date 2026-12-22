@@ -8,7 +8,13 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Mini-site : `python3 -I site.py --dry-run`, puis sans `--dry-run`. Il lit `assets/deck-*.json`, les listes wanted / trade et `files/*.md`, complète le cache `assets/ponyrec-images.json` (adresses og:image, aucune image téléchargée) et écrit `docs/` (servi par GitHub Pages). Aperçu local : `python3 -m http.server 8765 --directory docs`.
 - Aide de jeu : modifier `assets/aide-de-jeu.html` (fragment HTML + SVG, styles `.feuille` dans `site.py`), relancer `site.py`, puis le PDF : `google-chrome --headless --user-data-dir=$(mktemp -d) --no-pdf-header-footer --print-to-pdf=output/aide-de-jeu.pdf file://$PWD/docs/aide-de-jeu.html`. Vérifier qu'elle tient en 2 pages.
 
+- Mini-vidéos verticales : `python3 -I mini_videos.py --dry-run`, puis sans (1 min 45 ; `--seulement mini-meta` pour une seule). Scènes et textes de publication dans `assets/mini-videos.json` ; écrit `docs/mini-*.mp4`, `docs/mini-*.svg` et `output/publications.md`. Relancer `site.py` ensuite. Regarder le rendu avant de publier.
+
 ## Règles
+- Outils interactifs : `assets/outil-<slug>.html` et `.js` (liste `OUTILS`), données dans `localStorage` seulement. Toute nouvelle donnée gardée ou tout nouveau service externe se déclare dans `page_mentions`.
+- Vidéos (`assets/videos.json`) : lecteur YouTube chargé au clic, jamais de fichier ni d'extrait copié. Un minutage se vérifie dans la vidéo ou ses sous-titres. Ne pas dévoiler le gagnant.
+- Mini-vidéos : uniquement nos textes et nos chiffres. Pas de visuel Kayou, pas d'extrait d'une autre chaîne ; citer la chaîne et la minute.
+- Aucun règlement de tournoi officiel connu : sur `competition.md`, séparer la règle (numéro) de la proposition du site.
 - Une règle du jeu se vérifie dans le règlement officiel v1.3.0 (lien dans `files/regles.md`, lisible avec `pdftotext -layout`), pas de mémoire ni dans un guide seul.
 - Une fiche par deck : `files/deck-<poney>.md` (version montée, banc, version visée, liste d'achats). Les conseils de jeu sont dans `files/guide-<poney>.md`, et leur résumé d'une page dans `files/antiseche.md`.
 - Vérifier le texte d'une carte sur le wiki fan ou PonyRec avant de la conseiller ; le lien PonyRec d'une carte est sur sa page du wiki ; s'il y manque, lire l'`og:image` des fiches PonyRec voisines, qui contient le numéro de la carte. Ne jamais deviner un identifiant PonyRec.

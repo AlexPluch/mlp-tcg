@@ -1,0 +1,15 @@
+<p class="sous">Colle ta liste : légalité, courbe de coût, chances exactes, comparaison avec une liste de tournoi, et feuille de deck à imprimer.</p>
+<noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+<div id="analyse" hidden>
+<div class="ecran"><div class="reglages"><label>Partir d'un deck <select name="modele"><option value="">ma liste</option></select></label></div>
+<p><label for="liste">Ta liste, une carte par ligne avec sa quantité et son numéro :</label></p>
+<textarea id="liste" rows="10" spellcheck="false" placeholder="4x Twilight Sparkle (BP01-U01)&#10;2x Wire Accident (BP01-SPR10)"></textarea>
+<div class="reglages"><button type="button" data-a="analyser">Analyser</button><button type="button" data-a="lien" class="discret">Copier un lien vers ce deck</button></div>
+<p class="etat-analyse" aria-live="polite"></p></div>
+<div class="resultat"></div></div>
+<h2>D'où viennent les chiffres</h2>
+<ul><li>Les chances sont des calculs exacts (loi hypergéométrique), pas des simulations.</li>
+<li><strong>Main jouable :</strong> au moins 2 personnages de coût 3 ou moins, dont un à 1 ou 2. C'est le repère de ce site, expliqué dans la <a href="ecole.html#5-mulligan-et-probabilites">leçon 5</a>.</li>
+<li><strong>Dans tes Plans :</strong> 4 cartes du deck partent face cachée sur ton histoire. Une carte unique y est 8 fois sur 100.</li>
+<li>Le site connaît toutes les cartes du chapitre 1 et celles des listes de tournoi publiées ici. Pour une autre carte, la quantité compte, mais pas le coût.</li></ul>
+<p>Ta liste reste dans ton navigateur. Le lien partagé contient la liste elle-même.</p>
