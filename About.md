@@ -15,7 +15,11 @@
 | `assets/cartes/<numéro>.webp` | Visuels des cartes, téléchargés depuis PonyRec |
 | `assets/deck-<poney>.json` | Decklists structurées (numéro, ID PonyRec, coût/Insp., effet), entrées de `site.py` |
 | `assets/aide-de-jeu.html`, `output/aide-de-jeu.pdf` | Aide de jeu A4 recto verso : source (fragment HTML + SVG) et PDF à imprimer |
-| `site.py`, `docs/` | Mini-site statique pour les copains (GitHub Pages), généré depuis les JSON et les fiches |
+| `files/meta.md`, `assets/meta.json` | Page Méta : textes, et chiffres des schémas (estimation France, décembre, saisons) |
+| `files/poney-<slug>.md`, `assets/listes-tournoi.json`, `assets/decks-chapitre1.json` | Les 7 guides de deck : texte, liste de tournoi, version chapitre 1 |
+| `files/{lexique,starters,acheter,raretes,stories-scenes}.md` | Pages de référence |
+| `assets/{cartes-chapitre1,starters,stories}.json` | Les 257 cartes du chapitre 1 avec leur effet en français, le contenu des 6 starters, les 12 histoires |
+| `site.py`, `docs/` | Site statique « MLP TCG » (GitHub Pages), généré depuis les JSON et les fiches |
 | `wanted.py` | Génère l'image « WANTED » pour Discord (HTML puis PNG via Chrome headless) |
 | `output/wanted-twilight.png`, `output/wanted-pinkie-pie.png`, `output/trade.png`, `output/trade-communes.png` | Images à poster sur les groupes Discord d'échange |
 | `Roadmap.md` | Achats en cours, montage du deck Pinkie, démos |
@@ -64,7 +68,10 @@
   - Deck Pinkie Pie v2 refaite d'après 7 listes de tournoi, 15 cartes à trouver (au lieu de 16), image régénérée. Erreur corrigée dans Ressources : son dernier bon résultat est une victoire le 15 août 2026, pas une 2e place en juillet.
   - Site axé sur la stratégie : guides des 2 decks, face-à-face, 6 fiches de poneys avec une liste de tournoi, école (6 leçons, exercices), main d'essai, antisèches A4 (`output/antiseches.pdf`). Nouveau menu : Accueil, Decks, Stratégie, Apprendre, Échanges, Ressources.
   - Critère de mulligan revu par simulation (200 000 tirages par deck) : 2 personnages à 3 ou moins, dont un à 1 ou 2. L'ancien critère Twilight (un Owlowiscious et 2 personnages à 1-2) n'arrivait que 36 fois sur 100.
-- **Prochaine étape :** faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
+  - **Site de référence en 5 lots** (publié) : nouveau nom « MLP TCG », rubrique « Le coin d'Alexandre », page Méta avec 3 schémas, 7 guides de deck complets (le 7e : deck à Presents) avec une version chapitre 1, 257 cartes traduites avec recherche, lexique, comparatif des starters, guide d'achat, raretés, histoires et Scènes, SEO (titres, canoniques, sitemap, données structurées), mentions légales. 33 pages.
+  - Prix relevés le 22/12 : starter 19,90 €, booster 3 €, display 59,90 € (Playin, Les Gentlemen du Jeu), souvent en rupture.
+  - Constat : 5 listes de tournoi sur 71 ont au moins 40 cartes du chapitre 1, dont 4 Twilight. Aucun tournoi français trouvé.
+- **Prochaine étape :** choisir un nom de domaine, puis déclarer le site dans la Search Console ; faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
 
@@ -93,5 +100,11 @@
 - **Pinkie Pie v2 : Party Cannon et BP02-U05** (2026-12-22), validé par Alexandre, sur le modèle des listes de tournoi. Abandonnés : Flying Device, BP01-GR03, BP01-U05, BP01-GR09, BP01-CR09 et le 3e Gummy BP01-SR09. Remis à une v3 : BP02-GR03 et BP02-CR03, plus rares. À tester avant d'acheter.
 - **Site : la stratégie d'abord** (2026-12-22), demandé par Alexandre, sur le modèle de `lorcana-site`. Les conseils quittent les fiches de deck pour des guides ; une seule page pour l'école et une seule pour les antisèches, plus simples à tenir à jour. Le face-à-face est écrit avant les premières parties, donc à corriger ensuite.
 - **Cartes des nouvelles extensions : des pistes, hors listes d'achats** (2026-12-22), tant que je n'ai ni joué ni décidé d'acheter. PR07 Twilight, jouée en tournoi, n'est pas citée : je ne l'ai trouvée qu'en promo chinoise.
+- **Site public « MLP TCG », avec un coin perso** (2026-12-22), demandé par Alexandre : le but est de devenir une référence en français. Les pages publiques parlent à tous ; « mes decks » et « mes échanges » sont dans la dernière rubrique (prénom seulement).
+- **Méta France présentée comme une estimation**, en rangs et sans pourcentages : je n'ai trouvé aucun résultat français. Rejeté : inventer des parts de deck.
+- **Pas de version chapitre 1 pour le deck à Presents** : ses cartes n'existent que dans BP04.
+- **Cartes traduites en texte, sans visuel** sur la page Cartes : page légère (42 Ko), rien demandé à PonyRec. Les effets sont résumés, pas traduits mot à mot.
+- **SEO comme sur `lorcana-site`** : canoniques, sitemap, adresse unique (`SITE`). Pas de données structurées FAQ (Google ne les affiche plus), pas de `robots.txt` (lu seulement à la racine du domaine).
+- **Domaine : pas encore choisi** (2026-12-22). Un site utilisateur par compte GitHub, mais chaque dépôt peut avoir son propre domaine : Lorcana ne bloque donc pas MLP. Conseil : un nom sans « MLP » ni « My Little Pony », marques de Hasbro.
 - **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

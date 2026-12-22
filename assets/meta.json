@@ -1,0 +1,88 @@
+{
+ "france": [
+  {
+   "rang": "À battre",
+   "texte": "Le deck à savoir battre en premier",
+   "poneys": [
+    [
+     "twilight-sparkle",
+     "Pioche, retraits, et presque rien à changer pour la suite"
+    ]
+   ]
+  },
+  {
+   "rang": "Solides",
+   "texte": "Ils peuvent gagner contre tous les autres",
+   "poneys": [
+    [
+     "rainbow-dash",
+     "Vite posée, 9 petits retraits"
+    ],
+    [
+     "fluttershy",
+     "La meilleure défense, de gros personnages"
+    ],
+    [
+     "applejack",
+     "Beaucoup d'Inspiration, si une Scène reste debout"
+    ]
+   ]
+  },
+  {
+   "rang": "Outsiders",
+   "texte": "Jouables, avec leurs meilleures cartes au chapitre 2",
+   "poneys": [
+    [
+     "rarity",
+     "Pièges et effets en partant"
+    ],
+    [
+     "pinkie-pie",
+     "Des Objets qui restent, peu de retraits"
+    ]
+   ]
+  }
+ ],
+ "decembre": {
+  "rainbow-dash": 11,
+  "applejack": 9,
+  "twilight-sparkle": 8,
+  "fluttershy": 5,
+  "rarity": 1,
+  "pinkie-pie": 0
+ },
+ "saisons": [
+  {
+   "nom": "Discord!!!",
+   "dates": "juillet à septembre",
+   "decks": {
+    "applejack": 15,
+    "pinkie-pie": 10,
+    "rarity": 5,
+    "rainbow-dash": 4,
+    "twilight-sparkle": 4,
+    "fluttershy": 1
+   }
+  },
+  {
+   "nom": "Nightmare Night",
+   "dates": "octobre",
+   "decks": {
+    "rainbow-dash": 4,
+    "applejack": 2,
+    "twilight-sparkle": 2,
+    "rarity": 1
+   }
+  },
+  {
+   "nom": "Hearth's Warming Eve",
+   "dates": "novembre et décembre",
+   "decks": {
+    "applejack": 8,
+    "rainbow-dash": 6,
+    "twilight-sparkle": 5,
+    "fluttershy": 4
+   }
+  }
+ ]
+}

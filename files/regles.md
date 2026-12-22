@@ -74,4 +74,4 @@ Ordre : gauche, milieu, droite **du premier joueur**, quel que soit le joueur do
 
 ## À venir : règles v2.0
 
-Au 22 décembre 2026, la v1.3.0 est toujours la dernière version anglaise que j'ai trouvée. Une version 2.0, encore en test en chinois, est annoncée par le wiki fan avec les extensions SD02 et BP05 ([page du wiki](https://kayoumylittleponycardgame.miraheze.org/wiki/Rules_v2.0.0)). Elle permettrait notamment de remplacer un personnage déjà posé. Nos decks se jouent avec la v1.3.0.
+Au 22 décembre 2026, la v1.3.0 est toujours la dernière version anglaise que j'ai trouvée. Une version 2.0, encore en test en chinois, est annoncée par le wiki fan avec les extensions SD02 et BP05 ([page du wiki](https://kayoumylittleponycardgame.miraheze.org/wiki/Rules_v2.0.0)). Elle permettrait notamment de remplacer un personnage déjà posé. Les decks de ce site se jouent avec la v1.3.0.

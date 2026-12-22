@@ -1,6 +1,6 @@
 # Extensions
 
-Le jeu avance vite : quatre extensions existent maintenant en anglais. Voici où on en est au 22 décembre 2026, et les cartes qui iraient dans mes 2 decks.
+Le jeu avance vite : quatre extensions existent maintenant en anglais. Voici où on en est au 22 décembre 2026, et ce que chacune apporte.
 
 ## Les sorties en anglais
 
@@ -14,7 +14,9 @@ Le jeu avance vite : quatre extensions existent maintenant en anglais. Voici où
 
 Sources : [Kayou](https://www.kayouofficial.com/en-US/series/series-27z4pa09) (Nightmare Night), [Vimini Toys](https://viminitoys.com/en/my-little-pony-tcg-fantasy-wonderland-kayou/) (Fantasy Wonderland et Hearth's Warming Eve), [Collector's Edge](https://collectorsedge.co.uk/pages/how-to-play-my-little-pony-tcg) (Royaume-Uni), [ICv2](https://icv2.com/articles/news/view/63860/new-mylp-tcg-booster-set-gallops-toward-retail) (The Coronation).
 
-**Et en France ?** Je n'ai trouvé que Fantasy Wonderland dans les boutiques en ligne. Demande à ta boutique si elle peut commander les suivantes.
+**Et en France ?** Je n'ai trouvé que les starters et Fantasy Wonderland dans les boutiques en ligne : prix et conseils dans [Acheter en France](acheter.html). Pour The Coronation, aucune date française n'est annoncée ([Palais des Goodies](https://www.palais-des-goodies.fr/blog/jeux-de-societe/my-little-pony-tcg-the-coronation.html)).
+
+Selon cette même source, Fantasy Wonderland est arrivé aux États-Unis le 18 avril 2026, et non le 1er mai : les dates varient d'un vendeur à l'autre.
 
 ## Treat et Present en bref
 
@@ -22,9 +24,9 @@ Sources : [Kayou](https://www.kayouofficial.com/en-US/series/series-27z4pa09) (N
 - **Present :** un cadeau posé sur un personnage. Au début de chaque tour, on peut le déballer : son effet s'applique, puis il disparaît.
 - Les deux jetons partent si le personnage quitte la table. Ils sont déjà dans le règlement v1.3.0 (207.2).
 
-Mes 2 decks n'utilisent ni l'un ni l'autre : tu n'as besoin de cette règle que si l'adversaire en joue.
+Un deck du chapitre 1 n'utilise ni l'un ni l'autre : tu n'as besoin de cette règle que si l'adversaire en joue. Pour voir les cadeaux en action, lis le guide du [deck à Presents](poney-presents.html).
 
 ## Avant d'acheter
 
-- Mes decks actuels restent jouables tels quels : aucune rotation ni carte bannie n'est annoncée en anglais.
-- Les cartes ci-dessous sont **des pistes, pas une liste d'achats**. Je ne les ai pas encore testées. Deux autres cartes de Discord!!!, Party Cannon et Pinkie BP02-U05, sont déjà dans ma [v2 Pinkie Pie](pinkie-pie.html#v2) depuis le 22 décembre.
+- Un deck du chapitre 1 reste jouable tel quel : aucune rotation ni carte bannie n'est annoncée en anglais.
+- Les cartes ci-dessous sont **des pistes, pas une liste d'achats**. Je ne les ai pas encore testées. Deux autres cartes de Discord!!!, Party Cannon et Pinkie BP02-U05, sont déjà dans la [v2 Pinkie Pie](pinkie-pie.html#v2) du coin d'Alexandre.

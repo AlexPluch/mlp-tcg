@@ -54,7 +54,7 @@ Le total ne change pas selon l'ordre, mais l'ordre compte :
 - **Chaque Scène face visible sert une seule fois.** Une fois retournée, elle paie encore, mais ne donne plus de bonus. Le second joueur en a un de plus au départ, car sa première Scène est face visible (103.4.3).
 - **Le joueur dont c'est le tour s'engage le premier.** L'autre répond en connaissant le total, et le premier ne peut plus en rajouter (404.3.1 et 404.3.2). En défense, tu dépenses donc juste ce qu'il faut.
 - **Avant d'attaquer, compte les Scènes visibles en face.** Si l'adversaire peut répondre, ton avance d'un point ne suffit pas.
-- **Vérifie le nom.** Nos Scènes aident une Twilight ou une Pinkie, pas Spike, Owlowiscious, Gummy ou Mrs. Cake.
+- **Vérifie le nom.** Les Scènes du chapitre 1 aident un seul poney : Twilight ou Pinkie, par exemple, mais pas Spike, Owlowiscious, Gummy ou Mrs. Cake.
 
 **Quand dépenser ?** Quand le combat décide d'une action : garder un personnage qui agira au tour suivant, ou empêcher la victoire adverse. Pas pour gagner un couloir que tu perdras au tour d'après.
 
@@ -65,7 +65,7 @@ Le total ne change pas selon l'ordre, mais l'ordre compte :
 
 **Le mulligan ne coûte pas de carte.** Tu renvoies toute ta main sous le deck et tu en repioches 5, une seule fois (103.4.1). Tu ne choisis pas les cartes à garder.
 
-**Une main jouable**, pour nos decks : au moins 2 personnages de coût 3 ou moins, dont un à 1 ou 2.
+**Une main jouable**, pour les decks de ce site : au moins 2 personnages de coût 3 ou moins, dont un à 1 ou 2.
 
 | Deck | Dès la première main | En comptant le mulligan |
 |---|---|---|
@@ -91,7 +91,7 @@ Résultats de 200 000 tirages simulés par deck. Tu peux t'entraîner avec la [m
 > Oui. Un seul personnage à 3 ou moins, donc deux couloirs offerts pendant les premiers tours. Avec Twilight v1.1, la main suivante est jouable environ 3 fois sur 4.
 
 ?> Tu veux un effet dans ta main de départ plus d'une fois sur deux. 4 copies suffisent-elles ?
-> Non : 35 %. Il faut environ 8 cartes qui font le même travail (60 %). C'est pour ça que nos decks ont plusieurs cartes proches, comme les 8 Objets à 1 de Pinkie Pie.
+> Non : 35 %. Il faut environ 8 cartes qui font le même travail (60 %). C'est pour ça qu'un bon deck a plusieurs cartes proches, comme les 8 Objets à 1 de Pinkie Pie.
 
 ## 6. Construire son deck
 

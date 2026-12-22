@@ -21,7 +21,7 @@ Pour une partie à distance, le [wiki fan](https://kayoumylittleponycardgame.mir
 Pour un débutant, dans cet ordre (vidéos repérées le 2026-12-16, pas encore regardées) :
 
 1. [Aide de jeu du site](https://alexpluch.github.io/mlp-tcg/aide-de-jeu.html) : 2 pages à imprimer, en français, avec des schémas.
-2. [Learn to Play the My Little Pony TCG with Twilight Sparkle & Pinkie Pie!](https://www.youtube.com/watch?v=F1PQVxPw8BI) : vidéo **officielle Kayou**, avec les deux poneys de mes decks.
+2. [Learn to Play the My Little Pony TCG with Twilight Sparkle & Pinkie Pie!](https://www.youtube.com/watch?v=F1PQVxPw8BI) : vidéo **officielle Kayou**, avec les deux poneys du [face-à-face](face-a-face.html).
 3. [How to PLAY My Little Pony TCG as a New Player](https://www.youtube.com/watch?v=yZtv2rJrdC8) (Flutterguy) et [Beginners guide to the My Little Pony card game](https://www.youtube.com/watch?v=vnlZPhM7E74) (Pony Plays Card Games).
 4. [All Keywords Explained](https://cardgamer.com/games/my-little-pony-card-game-keywords/) (Card Gamer) : un exemple de carte par mot-clé.
 5. En cas de litige : [règlement officiel v1.3.0 (PDF)](https://cdn.shopify.com/s/files/1/0957/9574/0955/files/MLP_TCG_Comprehensive_Regulation_v1.3.0.pdf?v=1779849947), ou son [résumé sur le wiki](https://kayoumylittleponycardgame.miraheze.org/wiki/Current_rules), plus facile à lire.
@@ -44,28 +44,6 @@ Pour un débutant, dans cet ordre (vidéos repérées le 2026-12-16, pas encore 
 - [Tier4 Club – présentation du jeu](https://tier4.club/kayou/move-over-pokemon-the-my-little-pony-card-game-just-raised-the-bar/) (décrit Pinkie comme un deck qui empile des Objets)
 - [Collector's Edge – règles](https://collectorsedge.co.uk/pages/how-to-play-my-little-pony-tcg)
 
-## Ce que disent les listes de tournoi (DreamTCG)
+## Ce que disent les listes de tournoi
 
-Relevé le 2026-12-22 sur les 34 decks de décembre publiés par [DreamTCG](https://dreamtcg.vercel.app/meta/), tournois et communauté confondus. C'est un petit échantillon, surtout thaïlandais : il donne une tendance, pas une vérité.
-
-| Main Character | Part des 34 decks |
-|---|---|
-| Rainbow Dash | 32 % |
-| Applejack | 26 % |
-| Twilight Sparkle | 24 % |
-| Fluttershy | 15 % |
-| Rarity | 3 % |
-| Pinkie Pie | aucun deck |
-
-**Twilight** marche bien : Acare finit 2e le 27 novembre, puis encore 2e le 13 décembre au KK Card Battle.
-- Le cœur du deck, présent dans 7 decks Twilight sur 8 : **4 BP01-CR01**, **4 BP01-U01**, **4 SD01A-U01**, **3-4 BP01-CR07**, **3-4 Found Scroll BP01-SPR21**, **2-3 Deliver letters BP01-SPR03**. Ce sont toutes des cartes des starters ou de Fantasy Wonderland.
-- La Story la plus jouée est The Ticket Master, comme dans mon deck.
-- Les retraits : Time for Clean-up! BP01-SPR02, Wire Accident BP01-SPR10 et Crisis Incoming BP04-SPR20.
-- Trixie BP01-SR14, que j'avais notée le 12 décembre, n'est plus dans les 2 listes récentes d'Acare. Elle n'est donc plus une priorité.
-
-**Pinkie Pie** n'est pas à la mode en ce moment. Ses derniers bons résultats que j'ai relevés datent de l'été : 1re le 15 août (Kim_Seokice, KK Card Battle), 3e le 21 août et 6e le 4 septembre (Paradoz). Entre amis, ça ne change rien.
-
-**Pistes pour mes decks** (à tester, rien d'acheté) :
-- Twilight : la [v2 visée](twilight.html#v2) reprend ce cœur de deck depuis le 22 décembre.
-- Pinkie Pie : la [v2 visée](pinkie-pie.html#v2) suit la liste gagnante du 15 août depuis le 22 décembre.
-- Les cartes des nouvelles extensions sont sur la page [Extensions](extensions.html).
+Tout est sur la page [Méta](meta.html) : les decks les plus joués, leur évolution à chaque extension, et ce qu'on peut en attendre en France. Chaque deck a son [guide](strategie.html), avec une liste de tournoi complète.

@@ -54,6 +54,11 @@
 - [x] Page Extensions, ressources et FAQ mises à jour (2026-12-22)
 - [ ] À la sortie de The Coronation (2027-02-19) : mettre à jour la page Extensions et vérifier si les règles v2.0 passent en anglais
 - [x] Partie stratégie : guides, 6 poneys, école, face-à-face, main d'essai, antisèches (2026-12-22)
+- [x] Site de référence : nom « MLP TCG », coin d'Alexandre, méta, 7 guides, pages de référence, SEO (2026-12-22)
+- [ ] Choisir un nom de domaine (sans marque Hasbro), changer `SITE` dans `site.py`, le déclarer dans GitHub Pages
+- [ ] Déclarer le site et `sitemap.xml` dans la Google Search Console (compte Google d'Alexandre)
+- [ ] Demander à PonyRec son accord pour afficher les visuels
+- [ ] Mettre à jour la page Méta chaque mois (chiffres DreamTCG) et dès qu'un tournoi français est connu ; revoir les prix de `files/acheter.md`
 - [ ] Après les premières vraies parties : corriger les guides et le face-à-face, écrire une partie commentée tour par tour
 - [ ] Lire les cartes en anglais : les tournures fréquentes traduites
 - [ ] Compléter `files/faq.md` avec les questions posées pendant les démos

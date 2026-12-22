@@ -1,6 +1,6 @@
 [
  {"ancre": "pistes-twilight", "titre": "Pistes pour Twilight",
-  "intro": "Mon deck met des Événements en défausse, et ces cartes en profitent. Elles sont dans les listes Twilight de tournoi de novembre et décembre, avec au moins un exemplaire.",
+  "intro": "Le deck met des Événements en défausse, et ces cartes en profitent. Elles sont dans les listes Twilight de tournoi de novembre et décembre, avec au moins un exemplaire.",
   "cartes": [
    {"nom": "Twilight Sparkle", "num": "BP02-GR07", "ponyrec": 476, "rarete": "Gold Rare", "cout_insp": "3/4", "effet": "Appear : avec 2 Événements ou plus en défausse, reprends-en un en main"},
    {"nom": "Twilight Sparkle", "num": "BP02-SR01", "ponyrec": 516, "rarete": "Silver Rare", "cout_insp": "5/5", "effet": "Appear : +1 par Événement en défausse, jusqu'à la fin du tour"},
@@ -8,7 +8,7 @@
    {"nom": "Twilight Sparkle", "num": "BP04-GR01", "ponyrec": 754, "rarete": "Gold Rare", "cout_insp": "5/4", "effet": "Tap, en envoyant un de tes Plans en défausse : retire un personnage adverse"}
   ]},
  {"ancre": "pistes-pinkie", "titre": "Pistes pour Pinkie Pie",
-  "intro": "Des cartes qui vont avec mon plan Objets. C'est mon avis d'après leur texte : aucun deck Pinkie Pie n'apparaît dans les 34 listes de décembre sur DreamTCG.",
+  "intro": "Des cartes qui vont avec le plan Objets. C'est un avis d'après leur texte : aucun deck Pinkie Pie n'apparaît dans les 34 listes de décembre sur DreamTCG.",
   "cartes": [
    {"nom": "A Sip of Coffee", "num": "BP02-SPR12", "ponyrec": 499, "rarete": "Sapphire Rare", "cout_insp": "Événement, 2", "effet": "Révèle les 5 cartes du dessus, prends un Objet, le reste va sous le deck"},
    {"nom": "Pinkie Pie", "num": "BP02-SR03", "ponyrec": 518, "rarete": "Silver Rare", "cout_insp": "4/5", "effet": "Appear : révèle les 2 cartes du dessus, prends un Objet, le reste va sous le deck"},

@@ -1,0 +1,860 @@
+{
+ "rainbow-dash": {
+  "titre": "Deck Rainbow Dash",
+  "version": "chapitre 1",
+  "main_character": {
+   "nom": "Rainbow Dash",
+   "num": "SD01-RR05",
+   "ponyrec": null
+  },
+  "scene": {
+   "qte": 15,
+   "nom": "Cloudominium",
+   "num": "SD01-ER05",
+   "ponyrec": 240
+  },
+  "story": {
+   "nom": "The Best Young Flyer",
+   "cartes": [
+    {
+     "nom": "Étape I",
+     "num": "SD01E-C06",
+     "ponyrec": 345,
+     "effet": "Pioche 1"
+    },
+    {
+     "nom": "Étape II",
+     "num": "SD01E-C07",
+     "ponyrec": 346,
+     "effet": "Retire un adversaire d'Insp. 2 ou moins"
+    },
+    {
+     "nom": "Étape III",
+     "num": "SD01E-C08",
+     "ponyrec": 347,
+     "effet": "Récupère une Rainbow Dash"
+    },
+    {
+     "nom": "Étape IV",
+     "num": "SD01E-C09",
+     "ponyrec": 348,
+     "effet": "Victoire"
+    }
+   ]
+  },
+  "sections": [
+   {
+    "titre": "Personnages",
+    "cartes": [
+     {
+      "qte": 4,
+      "num": "SD01E-C03",
+      "nom": "Rainbow Dash",
+      "cout_insp": "2/4",
+      "effet": "",
+      "ponyrec": 342
+     },
+     {
+      "qte": 4,
+      "num": "BP01-U10",
+      "nom": "Rainbow Dash",
+      "cout_insp": "2/4",
+      "effet": "",
+      "ponyrec": 58
+     },
+     {
+      "qte": 2,
+      "num": "BP01-CR05",
+      "nom": "Rainbow Dash",
+      "cout_insp": "2/3",
+      "effet": "Farewell : retire un adversaire d'Insp. 2 ou moins",
+      "ponyrec": 131
+     },
+     {
+      "qte": 2,
+      "num": "BP01-GR11",
+      "nom": "Rainbow Dash",
+      "cout_insp": "2/3",
+      "effet": "Coûte 1 de moins si l'adversaire a un personnage en jeu et toi aucun",
+      "ponyrec": 125
+     },
+     {
+      "qte": 2,
+      "num": "SD01E-SR02",
+      "nom": "Tank",
+      "cout_insp": "2/3",
+      "effet": "Tap : une Rainbow Dash +1",
+      "ponyrec": 354
+     },
+     {
+      "qte": 3,
+      "num": "SD01E-U04",
+      "nom": "Tank",
+      "cout_insp": "3/4",
+      "effet": "Appear : une Rainbow Dash +2",
+      "ponyrec": 352
+     },
+     {
+      "qte": 3,
+      "num": "SD01E-U02",
+      "nom": "Rainbow Dash",
+      "cout_insp": "3/5",
+      "effet": "",
+      "ponyrec": 350
+     },
+     {
+      "qte": 4,
+      "num": "SD01-U05",
+      "nom": "Rainbow Dash",
+      "cout_insp": "3/4",
+      "effet": "Pre-plan : pioche 2",
+      "ponyrec": 205
+     },
+     {
+      "qte": 2,
+      "num": "BP01-CR11",
+      "nom": "Rainbow Dash",
+      "cout_insp": "4/5",
+      "effet": "Tap : un autre Pégase +2",
+      "ponyrec": 137
+     },
+     {
+      "qte": 2,
+      "num": "SD01E-SR01",
+      "nom": "Rainbow Dash",
+      "cout_insp": "4/5",
+      "effet": "Appear : retire un adversaire d'Insp. 4 ou moins si un Tank est en jeu",
+      "ponyrec": 353
+     },
+     {
+      "qte": 4,
+      "num": "BP01-C10",
+      "nom": "Rainbow Dash",
+      "cout_insp": "4/5",
+      "effet": "+2 tant que tes 3 emplacements sont remplis",
+      "ponyrec": 10
+     },
+     {
+      "qte": 3,
+      "num": "SD01E-C02",
+      "nom": "Rainbow Dash",
+      "cout_insp": "4/6",
+      "effet": "",
+      "ponyrec": 341
+     },
+     {
+      "qte": 2,
+      "num": "BP01-GR05",
+      "nom": "Rainbow Dash",
+      "cout_insp": "7/9",
+      "effet": "Coûte 1 de moins si tu n'as aucun personnage en jeu",
+      "ponyrec": 119
+     }
+    ]
+   },
+   {
+    "titre": "Événements",
+    "cartes": [
+     {
+      "qte": 3,
+      "num": "SD01E-SPR03",
+      "nom": "Training Accident",
+      "cout_insp": "2",
+      "effet": "Retire un adversaire d'Insp. 3 ou moins",
+      "ponyrec": 357
+     },
+     {
+      "qte": 2,
+      "num": "SD01E-SPR01",
+      "nom": "Hoofshake Buzzer!",
+      "cout_insp": "2",
+      "effet": "Une Rainbow Dash +2",
+      "ponyrec": 355
+     },
+     {
+      "qte": 3,
+      "num": "SD01E-SPR02",
+      "nom": "Rushing Rescue",
+      "cout_insp": "2",
+      "effet": "Pioche 1, une Rainbow Dash +1",
+      "ponyrec": 356
+     },
+     {
+      "qte": 3,
+      "num": "BP01-SPR01",
+      "nom": "Sunlight in the Rain",
+      "cout_insp": "2",
+      "effet": "Avec une Rainbow Dash de coût 3 ou moins en jeu : pioche 2",
+      "ponyrec": 87
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SPR10",
+      "nom": "Wire Accident",
+      "cout_insp": "2",
+      "effet": "Si l'adversaire a plus de Plans que toi : retire un des siens de coût 3 ou moins",
+      "ponyrec": 96
+     }
+    ]
+   }
+  ]
+ },
+ "applejack": {
+  "titre": "Deck Applejack",
+  "version": "chapitre 1",
+  "main_character": {
+   "nom": "Applejack",
+   "num": "SD01-RR04",
+   "ponyrec": null
+  },
+  "scene": {
+   "qte": 15,
+   "nom": "Sweet Apple Acres",
+   "num": "SD01-ER04",
+   "ponyrec": 239
+  },
+  "story": {
+   "nom": "Over a Barrel",
+   "cartes": [
+    {
+     "nom": "Étape I",
+     "num": "BP01-C37",
+     "ponyrec": 37,
+     "effet": "Pioche 1"
+    },
+    {
+     "nom": "Étape II",
+     "num": "BP01-C38",
+     "ponyrec": 38,
+     "effet": "Tous les adversaires -1"
+    },
+    {
+     "nom": "Étape III",
+     "num": "BP01-C39",
+     "ponyrec": 39,
+     "effet": "Une Applejack +4"
+    },
+    {
+     "nom": "Étape IV",
+     "num": "BP01-C40",
+     "ponyrec": 40,
+     "effet": "Victoire"
+    }
+   ]
+  },
+  "sections": [
+   {
+    "titre": "Personnages",
+    "cartes": [
+     {
+      "qte": 2,
+      "num": "SD01D-SR01",
+      "nom": "Applejack",
+      "cout_insp": "1/1",
+      "effet": "Farewell : révèle 2 cartes, prends une Applejack ou une Apple Bloom, le reste va en défausse",
+      "ponyrec": 333
+     },
+     {
+      "qte": 4,
+      "num": "BP01-U08",
+      "nom": "Applejack",
+      "cout_insp": "2/4",
+      "effet": "",
+      "ponyrec": 56
+     },
+     {
+      "qte": 4,
+      "num": "SD01D-C01",
+      "nom": "Applejack",
+      "cout_insp": "2/2",
+      "effet": "Farewell : pioche 2 si une de tes Scènes n'est pas inclinée",
+      "ponyrec": 320
+     },
+     {
+      "qte": 1,
+      "num": "SD01-SR04",
+      "nom": "Applejack",
+      "cout_insp": "2/3",
+      "effet": "Pre-plan : récupère une Applejack",
+      "ponyrec": 211
+     },
+     {
+      "qte": 3,
+      "num": "SD01D-U01",
+      "nom": "Applejack",
+      "cout_insp": "3/4",
+      "effet": "+2 tant qu'une de tes Scènes n'est pas inclinée",
+      "ponyrec": 329
+     },
+     {
+      "qte": 1,
+      "num": "BP01-SR04",
+      "nom": "Applejack",
+      "cout_insp": "4/5",
+      "effet": "+2 tant qu'une de tes Scènes n'est pas inclinée",
+      "ponyrec": 76
+     },
+     {
+      "qte": 2,
+      "num": "BP01-CR04",
+      "nom": "Applejack",
+      "cout_insp": "3/4",
+      "effet": "Farewell : si une de tes Scènes n'est pas inclinée, retire un adversaire d'Insp. 4 ou moins",
+      "ponyrec": 130
+     },
+     {
+      "qte": 3,
+      "num": "SD01-C04",
+      "nom": "Applejack",
+      "cout_insp": "3/5",
+      "effet": "",
+      "ponyrec": 195
+     },
+     {
+      "qte": 3,
+      "num": "SD01D-U04",
+      "nom": "Winona",
+      "cout_insp": "3/4",
+      "effet": "Tap : redresse 1 Scène",
+      "ponyrec": 332
+     },
+     {
+      "qte": 2,
+      "num": "BP01-GR10",
+      "nom": "Applejack",
+      "cout_insp": "4/5",
+      "effet": "Tap : redresse 1 Scène",
+      "ponyrec": 124
+     },
+     {
+      "qte": 2,
+      "num": "BP01-GR04",
+      "nom": "Applejack",
+      "cout_insp": "4/6",
+      "effet": "Pre-plan : pioche 1",
+      "ponyrec": 118
+     },
+     {
+      "qte": 2,
+      "num": "SD01-CR04",
+      "nom": "Applejack",
+      "cout_insp": "4/6",
+      "effet": "Appear : redresse 1 Scène si une Winona est en jeu",
+      "ponyrec": 233
+     },
+     {
+      "qte": 3,
+      "num": "SD01D-U02",
+      "nom": "Applejack",
+      "cout_insp": "4/6",
+      "effet": "",
+      "ponyrec": 330
+     },
+     {
+      "qte": 2,
+      "num": "BP01-C19",
+      "nom": "Granny Smith",
+      "cout_insp": "5/6",
+      "effet": "Appear : un autre Earth Pony +2",
+      "ponyrec": 19
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SR10",
+      "nom": "Winona",
+      "cout_insp": "7/9",
+      "effet": "Coûte 1 de moins si une Applejack est en défausse",
+      "ponyrec": 82
+     }
+    ]
+   },
+   {
+    "titre": "Événements",
+    "cartes": [
+     {
+      "qte": 4,
+      "num": "SD01D-SPR01",
+      "nom": "Dye Advertisement",
+      "cout_insp": "2",
+      "effet": "Une Applejack +2",
+      "ponyrec": 335
+     },
+     {
+      "qte": 3,
+      "num": "SD01D-SPR03",
+      "nom": "Lullaby for Apple Tree",
+      "cout_insp": "2",
+      "effet": "Avec 5 Scènes ou plus : pioche 2",
+      "ponyrec": 337
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SPR12",
+      "nom": "Hoof Power Test",
+      "cout_insp": "3",
+      "effet": "Une Applejack +3",
+      "ponyrec": 98
+     },
+     {
+      "qte": 3,
+      "num": "BP01-SPR19",
+      "nom": "Cycling for Friends",
+      "cout_insp": "2",
+      "effet": "Avec une Applejack en jeu : 2 personnages +1",
+      "ponyrec": 105
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SPR10",
+      "nom": "Wire Accident",
+      "cout_insp": "2",
+      "effet": "Si l'adversaire a plus de Plans que toi : retire un des siens de coût 3 ou moins",
+      "ponyrec": 96
+     }
+    ]
+   }
+  ]
+ },
+ "fluttershy": {
+  "titre": "Deck Fluttershy",
+  "version": "chapitre 1",
+  "main_character": {
+   "nom": "Fluttershy",
+   "num": "SD01-RR02",
+   "ponyrec": null
+  },
+  "scene": {
+   "qte": 15,
+   "nom": "Fluttershy's Cottage",
+   "num": "SD01-ER02",
+   "ponyrec": 237
+  },
+  "story": {
+   "nom": "Curing Philomena",
+   "cartes": [
+    {
+     "nom": "Étape I",
+     "num": "BP01-C29",
+     "ponyrec": 29,
+     "effet": "Pioche 1"
+    },
+    {
+     "nom": "Étape II",
+     "num": "BP01-C30",
+     "ponyrec": 30,
+     "effet": "Une Fluttershy +2"
+    },
+    {
+     "nom": "Étape III",
+     "num": "BP01-C31",
+     "ponyrec": 31,
+     "effet": "Avec un Pet en jeu : révèle 3 cartes, prends 2 personnages, le reste va en défausse"
+    },
+    {
+     "nom": "Étape IV",
+     "num": "BP01-C32",
+     "ponyrec": 32,
+     "effet": "Victoire"
+    }
+   ]
+  },
+  "sections": [
+   {
+    "titre": "Personnages",
+    "cartes": [
+     {
+      "qte": 2,
+      "num": "SD01B-SR02",
+      "nom": "Angel",
+      "cout_insp": "1/1",
+      "effet": "+2 pendant ton tour si une Fluttershy est en jeu",
+      "ponyrec": 294
+     },
+     {
+      "qte": 4,
+      "num": "SD01B-C03",
+      "nom": "Fluttershy",
+      "cout_insp": "2/4",
+      "effet": "",
+      "ponyrec": 282
+     },
+     {
+      "qte": 2,
+      "num": "SD01B-C04",
+      "nom": "Turtle",
+      "cout_insp": "2/4",
+      "effet": "",
+      "ponyrec": 283
+     },
+     {
+      "qte": 3,
+      "num": "SD01B-U04",
+      "nom": "Angel",
+      "cout_insp": "2/3",
+      "effet": "+2 pendant le tour adverse si une Fluttershy est en jeu",
+      "ponyrec": 292
+     },
+     {
+      "qte": 1,
+      "num": "BP01-GR02",
+      "nom": "Fluttershy",
+      "cout_insp": "4/6",
+      "effet": "Pre-plan : pioche 2 si tu as un Pet en jeu",
+      "ponyrec": 116
+     },
+     {
+      "qte": 4,
+      "num": "SD01B-C01",
+      "nom": "Fluttershy",
+      "cout_insp": "3/4",
+      "effet": "+2 pendant le tour adverse",
+      "ponyrec": 280
+     },
+     {
+      "qte": 2,
+      "num": "SD01B-SR01",
+      "nom": "Fluttershy",
+      "cout_insp": "3/4",
+      "effet": "Appear : pioche 1 si un Angel est en jeu",
+      "ponyrec": 293
+     },
+     {
+      "qte": 3,
+      "num": "SD01B-U02",
+      "nom": "Fluttershy",
+      "cout_insp": "3/5",
+      "effet": "",
+      "ponyrec": 290
+     },
+     {
+      "qte": 2,
+      "num": "BP01-CR02",
+      "nom": "Fluttershy",
+      "cout_insp": "3/4",
+      "effet": "Appear : un Pet +2",
+      "ponyrec": 128
+     },
+     {
+      "qte": 3,
+      "num": "SD01B-U01",
+      "nom": "Fluttershy",
+      "cout_insp": "4/5",
+      "effet": "Appear : retire un adversaire d'Insp. 2 ou moins",
+      "ponyrec": 289
+     },
+     {
+      "qte": 3,
+      "num": "SD01B-U03",
+      "nom": "Philomena",
+      "cout_insp": "4/6",
+      "effet": "",
+      "ponyrec": 291
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SR08",
+      "nom": "Angel",
+      "cout_insp": "4/5",
+      "effet": "Pre-plan : une Fluttershy +2",
+      "ponyrec": 80
+     },
+     {
+      "qte": 1,
+      "num": "SD01-CR02",
+      "nom": "Fluttershy",
+      "cout_insp": "5/6",
+      "effet": "Appear : ramène en jeu un personnage de coût 2 ou moins de la défausse",
+      "ponyrec": 231
+     },
+     {
+      "qte": 2,
+      "num": "BP01-U04",
+      "nom": "Fluttershy",
+      "cout_insp": "5/7",
+      "effet": "",
+      "ponyrec": 52
+     },
+     {
+      "qte": 3,
+      "num": "BP01-U03",
+      "nom": "Fluttershy",
+      "cout_insp": "7/9",
+      "effet": "Coûte 1 de moins si un Pet est en jeu",
+      "ponyrec": 51
+     }
+    ]
+   },
+   {
+    "titre": "Objets",
+    "cartes": [
+     {
+      "qte": 2,
+      "num": "BP01-SPR27",
+      "nom": "Fluttershy's Bell",
+      "cout_insp": "2",
+      "effet": "Sur une Fluttershy de coût 4 ou plus : +2",
+      "ponyrec": 113
+     }
+    ]
+   },
+   {
+    "titre": "Événements",
+    "cartes": [
+     {
+      "qte": 3,
+      "num": "SD01-SPR01",
+      "nom": "Friends from other Side",
+      "cout_insp": "1",
+      "effet": "Révèle 2 cartes, prends une Fluttershy ou un Pet, le reste va en défausse",
+      "ponyrec": 214
+     },
+     {
+      "qte": 4,
+      "num": "SD01B-SPR01",
+      "nom": "Aid for Moving Frogs Out",
+      "cout_insp": "2",
+      "effet": "Une Fluttershy +2",
+      "ponyrec": 295
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SPR06",
+      "nom": "Overspeed Warning!",
+      "cout_insp": "2",
+      "effet": "Avec un Pet en jeu : pioche 2",
+      "ponyrec": 92
+     },
+     {
+      "qte": 2,
+      "num": "SD01B-SPR02",
+      "nom": "Flower Picking Day",
+      "cout_insp": "1",
+      "effet": "Retire un adversaire d'Insp. 2 ou moins",
+      "ponyrec": 296
+     }
+    ]
+   }
+  ]
+ },
+ "rarity": {
+  "titre": "Deck Rarity",
+  "version": "chapitre 1",
+  "main_character": {
+   "nom": "Rarity",
+   "num": "SD01-RR06",
+   "ponyrec": null
+  },
+  "scene": {
+   "qte": 15,
+   "nom": "Carousel Boutique",
+   "num": "SD01-ER06",
+   "ponyrec": 241
+  },
+  "story": {
+   "nom": "Suited for Success",
+   "cartes": [
+    {
+     "nom": "Étape I",
+     "num": "BP01-C45",
+     "ponyrec": 45,
+     "effet": "Pioche 1"
+    },
+    {
+     "nom": "Étape II",
+     "num": "BP01-C46",
+     "ponyrec": 46,
+     "effet": "Récupère une Rarity"
+    },
+    {
+     "nom": "Étape III",
+     "num": "BP01-C47",
+     "ponyrec": 47,
+     "effet": "Retire un adversaire d'Insp. 4 ou moins"
+    },
+    {
+     "nom": "Étape IV",
+     "num": "BP01-C48",
+     "ponyrec": 48,
+     "effet": "Victoire"
+    }
+   ]
+  },
+  "sections": [
+   {
+    "titre": "Personnages",
+    "cartes": [
+     {
+      "qte": 3,
+      "num": "SD01F-U01",
+      "nom": "Rarity",
+      "cout_insp": "2/3",
+      "effet": "Farewell : pioche 1",
+      "ponyrec": 369
+     },
+     {
+      "qte": 2,
+      "num": "SD01-U06",
+      "nom": "Rarity",
+      "cout_insp": "2/3",
+      "effet": "Farewell : récupère un Événement de coût 2 ou moins",
+      "ponyrec": 206
+     },
+     {
+      "qte": 2,
+      "num": "BP01-CR12",
+      "nom": "Rarity",
+      "cout_insp": "2/4",
+      "effet": "Appear : avec une autre Rarity en jeu, un adversaire -1",
+      "ponyrec": 138
+     },
+     {
+      "qte": 4,
+      "num": "SD01F-C05",
+      "nom": "Opal",
+      "cout_insp": "2/4",
+      "effet": "",
+      "ponyrec": 364
+     },
+     {
+      "qte": 3,
+      "num": "SD01F-U04",
+      "nom": "Opal",
+      "cout_insp": "2/3",
+      "effet": "Appear : une Rarity +2",
+      "ponyrec": 372
+     },
+     {
+      "qte": 3,
+      "num": "BP01-SR14",
+      "nom": "Trixie",
+      "cout_insp": "2/3",
+      "effet": "Pre-plan : retire un adversaire de coût 3 ou moins",
+      "ponyrec": 86
+     },
+     {
+      "qte": 2,
+      "num": "SD01F-SR01",
+      "nom": "Rarity",
+      "cout_insp": "3/4",
+      "effet": "Farewell : récupère un Événement",
+      "ponyrec": 373
+     },
+     {
+      "qte": 2,
+      "num": "SD01F-SR02",
+      "nom": "Opal",
+      "cout_insp": "3/4",
+      "effet": "Appear : une Rarity +2",
+      "ponyrec": 374
+     },
+     {
+      "qte": 3,
+      "num": "SD01F-U02",
+      "nom": "Rarity",
+      "cout_insp": "4/6",
+      "effet": "",
+      "ponyrec": 370
+     },
+     {
+      "qte": 4,
+      "num": "SD01F-C01",
+      "nom": "Rarity",
+      "cout_insp": "4/5",
+      "effet": "Farewell : retire un adversaire d'Insp. 2 ou moins",
+      "ponyrec": 360
+     },
+     {
+      "qte": 2,
+      "num": "BP01-CR06",
+      "nom": "Rarity",
+      "cout_insp": "4/5",
+      "effet": "Farewell : récupère une Rarity de coût 3 ou moins",
+      "ponyrec": 132
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SR12",
+      "nom": "Opal",
+      "cout_insp": "5/5",
+      "effet": "Avec une Rarity en jeu : tous les adversaires -1 pendant le tour adverse",
+      "ponyrec": 84
+     },
+     {
+      "qte": 1,
+      "num": "BP01-GR12",
+      "nom": "Rarity",
+      "cout_insp": "5/6",
+      "effet": "Pre-plan : un personnage +2",
+      "ponyrec": 126
+     },
+     {
+      "qte": 3,
+      "num": "SD01F-C02",
+      "nom": "Rarity",
+      "cout_insp": "5/7",
+      "effet": "",
+      "ponyrec": 361
+     },
+     {
+      "qte": 2,
+      "num": "BP01-C13",
+      "nom": "Rarity",
+      "cout_insp": "6/8",
+      "effet": "",
+      "ponyrec": 13
+     }
+    ]
+   },
+   {
+    "titre": "Objets",
+    "cartes": [
+     {
+      "qte": 2,
+      "num": "BP01-SPR26",
+      "nom": "Thimble Pack",
+      "cout_insp": "3",
+      "effet": "Sur Rarity : +2",
+      "ponyrec": 112
+     }
+    ]
+   },
+   {
+    "titre": "Événements",
+    "cartes": [
+     {
+      "qte": 4,
+      "num": "BP01-SPR16",
+      "nom": "Dig for Gems",
+      "cout_insp": "2",
+      "effet": "Avec une Rarity en jeu : pioche 2",
+      "ponyrec": 102
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SPR10",
+      "nom": "Wire Accident",
+      "cout_insp": "2",
+      "effet": "Si l'adversaire a plus de Plans que toi : retire un des siens de coût 3 ou moins",
+      "ponyrec": 96
+     },
+     {
+      "qte": 2,
+      "num": "BP01-SPR02",
+      "nom": "Time for Clean-up!",
+      "cout_insp": "3",
+      "effet": "Retire un adversaire d'Insp. 4 ou moins",
+      "ponyrec": 88
+     },
+     {
+      "qte": 2,
+      "num": "SD01F-SPR01",
+      "nom": "Tailor-made",
+      "cout_insp": "2",
+      "effet": "Une Rarity d'Insp. 3 ou moins ne peut pas être retirée pendant le Contact",
+      "ponyrec": 375
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -17,8 +17,12 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Une decklist modifiée dans `files/deck-<poney>.md` doit l'être aussi dans `assets/deck-<poney>.json` (le site affiche le JSON), et la version visée dans `assets/deck-<poney>-v2.json` (page Main d'essai). Quand une v2 est montée, revoir aussi `ESSAIS` dans `site.py`, le guide et l'antisèche.
 - `site.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
 - FAQ (`files/faq.md`) : `## ` = thème (repris dans le sommaire), `### ` = question ; chaque réponse cite le numéro de la règle officielle quand elle existe.
-- Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `DESCRIPTIONS` et `MENU` de `site.py` (2e ligne comprise).
-- Fiche d'un poney : `files/poney-<slug>.md` (un paragraphe d'intro, repris sur la page Stratégie, puis « Comment elle gagne » et « Comment la battre ») et sa liste de tournoi dans `assets/listes-tournoi.json` (relevée sur DreamTCG : joueur, place, tournoi, date ; `cles` = cartes clés). `site.py` refuse une liste qui n'a pas 50 cartes.
+- Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `TITRES` (titre Google, 60 caractères environ), `DESCRIPTIONS` et `MENU` de `site.py` (2e ligne comprise). Le sitemap suit tout seul.
+- Les pages publiques s'adressent à tous : pas de « mes decks » hors de la rubrique « Le coin d'Alexandre » (`decks.html` et ses sous-pages).
+- Une ligne `{{nom}}` dans une page Markdown est remplacée par un schéma ou un tableau calculé (`blocs_meta`, `blocs_cartes`). Les chiffres de la méta sont dans `assets/meta.json`.
+- La méta France est une **estimation** : le dire sur la page tant qu'il n'y a pas de résultats français, et ne jamais inventer de pourcentages.
+- Effets en français : `assets/cartes-chapitre1.json` (toutes les cartes SD01, BP01, PR). Une carte corrigée là doit l'être aussi dans les decklists qui la citent.
+- Guide d'un deck : `files/poney-<slug>.md` (un paragraphe d'intro, repris sur la page Guides de deck, puis « Comment elle gagne », main de départ, partie, erreurs, « Comment la battre » et « Version chapitre 1 », titre qui fait afficher la liste de `CHAPITRE_1`) et sa liste de tournoi dans `assets/listes-tournoi.json` (relevée sur DreamTCG : joueur, place, tournoi, date ; `cles` = cartes clés). `site.py` refuse une liste qui n'a pas 50 cartes.
 - Exercice dans une page Markdown : une ligne `?> question`, puis des lignes `> réponse` (repliée sur le site).
 - Stratégie : séparer ce qui est sourcé (textes, règles, listes) de l'analyse, et dire quand elle n'est pas testée en partie.
 - Page Extensions : texte dans `files/extensions.md`, cartes dans `assets/extensions.json` (numéro, ID PonyRec et effet vérifiés sur la carte).

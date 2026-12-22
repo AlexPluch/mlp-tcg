@@ -56,6 +56,23 @@ for (const bouton of document.querySelectorAll('.imprimer')) {
   bouton.addEventListener('click', () => print());
 }
 
+// Page « Cartes en français » : filtre les lignes par nom, numéro ou effet, sans tenir compte des accents
+const recherche = document.querySelector('.recherche');
+if (recherche) {
+  const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const lignes = [...document.querySelectorAll('.cartes-texte tbody tr')].map(tr => [tr, simple(tr.textContent)]);
+  const champ = recherche.querySelector('input'), compte = recherche.querySelector('output');
+  recherche.hidden = false;
+  recherche.addEventListener('submit', ev => ev.preventDefault());
+  champ.addEventListener('input', () => {
+    const mots = simple(champ.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const [tr, texte] of lignes) { tr.hidden = !mots.every(m => texte.includes(m)); n += !tr.hidden; }
+    for (const s of document.querySelectorAll('.groupe-cartes')) s.hidden = !s.querySelector('tbody tr:not([hidden])');
+    compte.textContent = mots.length ? `${n} carte${n > 1 ? 's' : ''}` : '';
+  });
+}
+
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
   const cible = document.getElementById(location.hash.slice(1));
