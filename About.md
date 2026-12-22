@@ -60,7 +60,7 @@
 - **2026-12-22 :** passe complète sur le site (225 liens externes contrôlés, tous valides).
   - Page Extensions : BP02 Discord!!!, BP03 Nightmare Night et BP04 Hearth's Warming Eve existent en anglais (l'ancienne page Ressources disait le contraire) ; The Coronation annoncée pour le 2027-02-19. En France, seul Fantasy Wonderland trouvé en boutique en ligne.
   - Ressources : statistiques DreamTCG de décembre (34 decks), 2 vidéos récentes, jeu en ligne. FAQ : Treat / Present et mélange des extensions.
-  - Constat : 7 decks Twilight sur 8 jouent 4 BP01-U01 et 4 SD01A-U01, que la v2 visée retire. Signalé dans la fiche, v2 et listes d'achats non modifiées : à décider.
+  - Constat : 7 decks Twilight sur 8 jouent 4 BP01-U01 et 4 SD01A-U01, que la v2 visée retire. La v2 a été refaite dans ce sens (voir Décisions) ; liste d'achats Twilight ramenée de 20 à 15 cartes et image régénérée.
 - **Prochaine étape :** faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
@@ -86,6 +86,7 @@
 - **Git : le projet passe sous git** (2026-12-12), alors qu'il n'en avait pas, parce que GitHub Pages en a besoin. Dépôt public (Pages gratuit l'exige), donc visuels exclus par le `.gitignore` et affichés depuis PonyRec.
 - **Aide de jeu : page HTML imprimable avec schémas SVG** (2026-12-16), plutôt que des captures de cartes : publiable sans visuel Kayou, nette à l'impression, et le même fichier sert au site et au PDF.
 - **Écartés pour le site** (2026-12-16) : courbe de coût et filtres (peu utiles avec 2 decks), PWA (le site s'affiche déjà bien sur mobile), « Nos parties » tant qu'on ne joue pas régulièrement.
+- **Twilight v2 : le plan « Événements en défausse » sans Owlowiscious** (2026-12-22), validé par Alexandre, sur le modèle des listes de tournoi (DreamTCG). Remplace l'ancienne v2 (4 Owlowiscious SR07, 4 SD01A-SR01, 2 Super Spicy Sauce…, dans l'historique git), qui demandait 20 cartes. 3 CR01 et 3 CR07 au lieu de 4, pour limiter les achats. À tester avant d'acheter.
 - **Cartes des nouvelles extensions : des pistes, hors listes d'achats** (2026-12-22), tant que je n'ai ni joué ni décidé d'acheter. PR07 Twilight, jouée en tournoi, n'est pas citée : je ne l'ai trouvée qu'en promo chinoise.
 - **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

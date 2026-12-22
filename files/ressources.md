@@ -66,6 +66,6 @@ Relevé le 2026-12-22 sur les 34 decks de décembre publiés par [DreamTCG](http
 **Pinkie Pie** n'est pas à la mode en ce moment. Ses derniers bons résultats que j'ai relevés datent de juillet (TanakaTerm, 2e), avec Party of One et 15 Sugarcube Corner comme mon deck. Entre amis, ça ne change rien.
 
 **Pistes pour mes decks** (à tester, rien d'acheté) :
-- Twilight : remettre mes BP01-U01, et passer SD01A-U01 à 4.
+- Twilight : la [v2 visée](twilight.html#v2) reprend ce cœur de deck depuis le 22 décembre.
 - Pinkie Pie : 4 SD01C-SR01 si j'en trouve 2 de plus.
 - Les cartes des nouvelles extensions sont sur la page [Extensions](extensions.html).

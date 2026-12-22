@@ -3,21 +3,17 @@
 ## Deck Twilight : cartes à obtenir (voir `files/deck-twilight.md`)
 
 - [ ] 4 Found Scroll BP01-SPR21
-- [ ] 2 Twilight Sparkle SD01A-SR01
-- [ ] 2 Super Spicy Sauce BP01-SPR22
+- [ ] 2 Deliver letters BP01-SPR03
 - [ ] 2 Twilight Sparkle BP01-CR07
-- [ ] 1 Twilight Sparkle BP01-CR01
-- [ ] 2 Twilight Sparkle BP01-C02
-- [ ] 2 Spike BP01-C14
-- [ ] 1 Owlowiscious BP01-SR07
-- [ ] 2 Owlowiscious SD01A-SR02
-- [ ] 1 Search the Library SD01A-SPR02 (bonus)
-- [ ] 1 Experience Report SD01A-SPR03 (bonus)
-- [ ] Ou bien un 2e starter Twilight, qui couvre SR01, SR02 et les 2 bonus
+- [ ] 2 Twilight Sparkle BP01-CR01
+- [ ] 1 Twilight Sparkle BP01-U01
+- [ ] 1 Twilight Sparkle SD01A-U01
+- [ ] 2 Time for Clean-up! BP01-SPR02
+- [ ] 1 Wire Accident BP01-SPR10
+- [ ] Tester la v2 avec des papiers dans des pochettes avant d'acheter
 - [x] Passer en v1.1 (2026-12-16) : +Deliver letters, +Head Up to the Night Sky, +Accidentally Burnt Book, -3 Twilight BP01-U01
 - [ ] Une fois les cartes reçues : passer au deck v2, puis mettre à jour `assets/wanted-twilight.json` et relancer `wanted.py`
-
-- [ ] Revoir la v2 avant d'acheter : garder 4 BP01-U01 et 4 SD01A-U01 comme les listes de tournoi ? (`files/ressources.md`)
+- [x] Revoir la v2 d'après les listes de tournoi (2026-12-22)
 
 ## Deck Pinkie Pie
 
@@ -38,7 +34,6 @@
 - [x] Monter les 2 decks (2026-12-16)
 - [x] Aide de jeu à imprimer : `output/aide-de-jeu.pdf` et page du site
 - [ ] Faire une première démo et noter ce qui n'était pas clair dans l'aide de jeu
-- [ ] Tester les pistes des listes de tournoi (`files/ressources.md`) : 4 BP01-U01 dans Twilight, Wire Accident BP01-SPR10
 
 ## Mini-site
 
