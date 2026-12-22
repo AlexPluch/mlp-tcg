@@ -100,6 +100,16 @@ if (filtres) {
   });
 }
 
+// Hors ligne (sw.js) : une copie du site est gardée après la première visite
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// Bouton « Installer » de l'accueil : visible seulement si le navigateur propose l'installation (Chrome, Edge)
+const installer = document.querySelector('.installer');
+if (installer) addEventListener('beforeinstallprompt', ev => {
+  ev.preventDefault();
+  installer.hidden = false;
+  installer.onclick = () => { installer.hidden = true; ev.prompt(); };
+});
+
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
   const cible = document.getElementById(location.hash.slice(1));

@@ -61,7 +61,7 @@
 - [x] Rubrique Compétition : guide, vidéos, 4 outils, 5 mini-vidéos (2026-12-22)
 - [ ] Publier les mini-vidéos (textes dans `output/publications.md`)
 - [ ] Demander à Flutterguy et Kidzncardz l'accord pour monter de courts extraits
-- [ ] Après l'achat du domaine : changer `SITE` dans `mini_videos.py` et `site.py`, refaire les vidéos
+- [ ] Après l'achat du domaine : prévenir les joueurs de sauvegarder leur carnet, puis changer `SITE` dans `mini_videos.py` et `site.py`, refaire les vidéos
 - [ ] Demander à PonyRec son accord pour afficher les visuels
 - [ ] Mettre à jour la page Méta chaque mois (chiffres DreamTCG) et dès qu'un tournoi français est connu ; revoir les prix de `files/acheter.md`
 - [ ] Après les premières vraies parties : corriger les guides et le face-à-face, écrire une partie commentée tour par tour

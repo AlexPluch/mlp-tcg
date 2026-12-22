@@ -15,7 +15,7 @@
 
   function terminer(gagnant) {
     s.p.fini = gagnant;
-    s.carnet.unshift({ date: new Date().toLocaleDateString('fr-FR'), moi: s.moi, lui: s.lui, premier: s.premier === 'moi', gagne: gagnant === 'moi', tours: Math.ceil(s.p.tour / 2) });
+    s.carnet.unshift({ id: Date.now(), date: new Date().toLocaleDateString('fr-FR'), moi: s.moi, lui: s.lui, premier: s.premier === 'moi', gagne: gagnant === 'moi', tours: Math.ceil(s.p.tour / 2) });
   }
 
   function dessiner(avis = '') {
@@ -62,6 +62,37 @@
       table(['Date', 'Duel', 'Résultat', 'Tours'], s.carnet.slice(0, 10).map(x => [x.date, `${x.moi} contre ${x.lui}`, x.gagne ? 'gagnée' : 'perdue', x.tours])));
   }
 
+  // Sauvegarde : seuls les champs attendus sont repris, un fichier abîmé ou étranger est refusé
+  const jour = d => d.split('/').reverse().join('');
+  function lireSauvegarde(texte) {
+    const x = JSON.parse(texte);
+    if (x?.format !== 'mlp-carnet' || !Array.isArray(x.parties) || x.parties.length > 5000) throw new Error('format');
+    return x.parties.map(p => {
+      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(p?.date) || !DECKS.includes(p.moi) || !DECKS.includes(p.lui) || typeof p.premier !== 'boolean'
+        || typeof p.gagne !== 'boolean' || !Number.isInteger(p.tours) || p.tours < 1 || p.tours > 999) throw new Error('partie');
+      const q = { date: p.date, moi: p.moi, lui: p.lui, premier: p.premier, gagne: p.gagne, tours: p.tours };
+      return Number.isSafeInteger(p.id) ? { id: p.id, ...q } : q;
+    });
+  }
+  // Une partie déjà notée n'est pas ajoutée. Deux parties identiques sans numéro restent deux parties.
+  function fusionner(parties) {
+    const cle = p => p.id ?? [p.date, p.moi, p.lui, p.premier, p.gagne, p.tours].join('|'), deja = new Map();
+    for (const p of s.carnet) deja.set(cle(p), (deja.get(cle(p)) || 0) + 1);
+    const neuves = parties.filter(p => { const n = deja.get(cle(p)) || 0; if (n) deja.set(cle(p), n - 1); return !n; });
+    s.carnet = [...s.carnet, ...neuves].sort((a, b) => jour(b.date).localeCompare(jour(a.date)) || (b.id || 0) - (a.id || 0));
+    if (s.p.fini) s.passe = [];                                  // « Annuler » retirerait sinon la mauvaise partie
+    return neuves.length;
+  }
+  const dire = t => { $('.avis-carnet').textContent = t; };
+  $('.fichier-carnet').addEventListener('change', async ev => {
+    const f = ev.target.files[0]; ev.target.value = '';
+    if (!f) return;
+    try {
+      const n = fusionner(lireSauvegarde(await f.text())); dessiner();
+      dire(n ? `${n} partie${n > 1 ? 's' : ''} ajoutée${n > 1 ? 's' : ''} au carnet.` : 'Rien à ajouter : ces parties sont déjà dans ton carnet.');
+    } catch { dire('Ce fichier n\'est pas une sauvegarde du carnet. Ton carnet n\'a pas changé.'); }
+  });
+
   const actions = {
     nouvelle() { if (!s.p.fini && s.p.tour > 1 && !confirm('Abandonner la partie en cours ? Elle ne sera pas notée.')) return; s.p = neuve(); s.passe = []; dessiner(); },
     des() {
@@ -80,7 +111,16 @@
       const texte = s.carnet.map(x => [x.date, x.moi, x.lui, x.premier ? 'premier' : 'second', x.gagne ? 'gagnée' : 'perdue', `${x.tours} tours`].join(' ; ')).join('\n');
       try { await navigator.clipboard.writeText(texte); dessiner('Carnet copié.'); } catch { dessiner('Copie refusée par le navigateur.'); }
     },
-    vider() { if (confirm('Effacer toutes les parties du carnet ?')) { s.carnet = []; dessiner(); } },
+    exporter() {
+      if (!s.carnet.length) { dire('Ton carnet est vide : rien à sauvegarder.'); return; }
+      const adresse = URL.createObjectURL(new Blob([JSON.stringify({ format: 'mlp-carnet', version: 1, parties: s.carnet }, null, 1)], { type: 'application/json' }));
+      const d = new Date(), nom = `carnet-mlp-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+      el('a', { href: adresse, download: nom }).click();
+      setTimeout(() => URL.revokeObjectURL(adresse), 10000);
+      dire(`Fichier ${nom} créé (${s.carnet.length} partie${s.carnet.length > 1 ? 's' : ''}). Garde-le hors de ce téléphone.`);
+    },
+    importer() { $('.fichier-carnet').click(); },
+    vider() { if (confirm("Effacer toutes les parties du carnet ?")) { s.carnet = []; if (s.p.fini) s.passe = []; dessiner(); } },
   };
   zone.addEventListener('click', ev => { const b = ev.target.closest('[data-p]'); if (b) actions[b.dataset.p](b.closest('[data-camp]')?.dataset.camp); });
   for (const n of ['moi', 'lui']) $(`[name=${n}]`).append(...DECKS.map(d => el('option', { textContent: d })));

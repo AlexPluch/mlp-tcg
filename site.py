@@ -349,6 +349,12 @@ def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
 ICONE = "data:image/svg+xml," + urllib.parse.quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text y="26" font-size="26">🦄</text></svg>')
 
 
+ICONES = ["icone-192.png", "icone-512.png"]                      # l'emoji licorne de la police libre Noto, pas un visuel du jeu
+MANIFESTE = {"name": f"{NOM_SITE} : règles, decks et outils", "short_name": NOM_SITE, "lang": "fr", "start_url": "index.html", "scope": "./", "id": "./",
+             "display": "standalone", "background_color": "#2b1f3d", "theme_color": "#1e1530",
+             "icons": [{"src": f, "sizes": f"{t}x{t}", "type": "image/png", "purpose": u} for f, t in zip(ICONES, (192, 512)) for u in ("any", "maskable")],
+             "shortcuts": [{"name": n, "url": f} for f, n in (("partie.html", "Compagnon de partie"), ("tournoi.html", "Organiser un tournoi"), ("defi.html", "Défi du jour"))]}
+
 # Le navigateur récupère une page du site dès qu'on survole ou touche son lien (Chrome, Edge ; ignoré ailleurs)
 PRECHARGE = json.dumps({"prefetch": [{"where": {"href_matches": "/*.html*"}, "eagerness": "moderate"}]})
 
@@ -379,7 +385,9 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{adresse}">
-<meta name="theme-color" content="#ff4081">
+<meta name="theme-color" content="#1e1530">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
 <link rel="icon" href="{ICONE}">
 {avance}<link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
 <script src="site.js?v={empreinte(JS)}" defer></script>
@@ -403,7 +411,7 @@ header { background: #1e1530; padding: 12px 20px; display: flex; flex-wrap: wrap
 .marque { font-weight: bold; font-size: 20px; color: #f3c4ff; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
 nav a { color: #d9cbe6; text-decoration: none; padding: 4px 10px; border-radius: 14px; }
-nav a:hover, nav a.actif { background: #ff4081; color: #fff; }
+nav a:hover, nav a.actif { background: #d81b60; color: #fff; }
 main { max-width: 1200px; margin: 0 auto; padding: 20px; overflow-wrap: anywhere; }
 table { overflow-wrap: normal; }
 h1 { color: #f3c4ff; margin: 10px 0 4px; }
@@ -426,7 +434,7 @@ th { background: #3a2a55; }
                align-items: center; justify-content: center; text-align: center; padding: 8px; gap: 4px; }
 .sans-visuel span { font-weight: bold; }
 .sans-visuel small { color: #d9cbe6; font-size: 12px; }
-.qte { position: absolute; top: -8px; right: -8px; background: #ff4081; color: #fff; font-weight: bold; font-size: 17px;
+.qte { position: absolute; top: -8px; right: -8px; background: #d81b60; color: #fff; font-weight: bold; font-size: 17px;
        padding: 2px 9px; border-radius: 14px; border: 3px solid #2b1f3d; }
 .nom { font-weight: bold; margin-top: 6px; font-size: 15px; }
 .num { font-size: 13px; color: #d9cbe6; }
@@ -508,7 +516,7 @@ input[type=search] { font: inherit; color: #f4eefa; background: #3a2a55; border:
 .sous-menu { border-bottom: 2px solid #4a3866; padding-bottom: 10px; margin-bottom: 16px; }
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .sommaire a { background: #3a2a55; color: #f4eefa; text-decoration: none; padding: 5px 12px; border-radius: 14px; font-size: 14px; }
-.sommaire a:hover { background: #ff4081; }
+.sommaire a:hover { background: #d81b60; }
 h2, h3, details { scroll-margin-top: 80px; }
 a, button, select, summary, input { touch-action: manipulation; }   /* pas d'attente du double appui */
 @media (prefers-reduced-motion: no-preference) {
@@ -672,6 +680,16 @@ if (filtres) {
     for (const g of document.querySelectorAll('.groupe-videos')) g.hidden = !g.querySelector('.video:not([hidden])');
   });
 }
+
+// Hors ligne (sw.js) : une copie du site est gardée après la première visite
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// Bouton « Installer » de l'accueil : visible seulement si le navigateur propose l'installation (Chrome, Edge)
+const installer = document.querySelector('.installer');
+if (installer) addEventListener('beforeinstallprompt', ev => {
+  ev.preventDefault();
+  installer.hidden = false;
+  installer.onclick = () => { installer.hidden = true; ev.prompt(); };
+});
 
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
@@ -982,6 +1000,7 @@ def page_mentions() -> str:
 <li><strong>PonyRec</strong> fournit les images des cartes.</li>
 <li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a>. Le lecteur est en mode « nocookie », et YouTube sait alors que tu viens de ce site.</li></ul>
 <h2>Ce qui reste sur ton appareil</h2>
+<p>Après ta première visite, ton navigateur garde une copie des pages, pour que le site marche sans réseau. Elle ne contient rien sur toi.</p>
 <p>L'organisateur de tournoi, le compagnon de partie et le défi du jour gardent leurs données dans ton navigateur, pour que tu les retrouves. Rien n'est envoyé. Les boutons « Effacer ce tournoi » et « Vider le carnet » les suppriment, comme l'effacement des données du site dans ton navigateur.</p>
 <p>Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. </p>
 <h2>Droits et marques</h2>
@@ -1116,6 +1135,9 @@ def page_accueil(maj: str) -> str:
 {cadre("acheter.html", "Acheter en France", "Prix relevés, et le piège des cartes de collection.")}
 {cadre("ressources.html", "Ressources", "Vidéos, outils et guides ailleurs sur le web.")}
 </div>
+<h2>Sans réseau, en boutique</h2>
+<p>Après une première visite, les règles, les guides et les outils s'ouvrent aussi sans réseau. Seuls les visuels des cartes et les vidéos en ont besoin.</p>
+<p>Pour l'avoir comme une appli : sur Android, menu ⋮ puis « Ajouter à l'écran d'accueil » ; sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». <button type="button" class="installer" hidden>Installer MLP TCG</button></p>
 <h2>Le coin d'Alexandre</h2>
 <p>Je m'appelle Alexandre, je joue Twilight Sparkle et Pinkie Pie. <a href="decks.html">Mes decks, mes guides et mes cartes à échanger</a> ont leur rubrique.</p>
 <p>Dernière mise à jour : {maj}.</p>"""
@@ -1141,7 +1163,8 @@ def main() -> None:
     fichiers = ["index.html", "decks.html", *[f"{s}.html" for s, _ in decks], "strategie.html", *[f"poney-{s}.html" for s in poneys],
                 "essai.html", "antiseche.html", "essai.js", "echanges.html", "aide-de-jeu.html", "cartes.html", "mentions.html", "videos.html",
                 *[f"{s}.html" for s, _ in OUTILS], *[f"outil-{s}.js" for s, _ in OUTILS],
-                *[f"{s}.html" for s, _, _ in PAGES_MD], "sitemap.xml", "style.css", "site.js"]
+                *[f"{s}.html" for s, _, _ in PAGES_MD], "sitemap.xml", "style.css", "site.js",
+                "manifest.webmanifest", *ICONES, "sw.js"]
     for i in manquants:
         print(f"adresse d'image à lire : https://ponyrec.net/cards/{i}")
     print(f"écriture : {', '.join('docs/' + f for f in fichiers)}" + (", assets/ponyrec-images.json" if manquants else ""))
@@ -1192,6 +1215,14 @@ def main() -> None:
             ajout = "\n" + cartes_extensions(extensions, images)
         corps = f"<h1>{e(titre)}</h1>\n" + (sommaire(liens) if liens else "") + re.sub(r"<p>\{\{([\w-]+)\}\}</p>", remplir, markdown(md)) + ajout
         (DOCS / f"{slug}.html").write_text(page(titre, f"{slug}.html", corps, maj), encoding="utf-8")
+    for f in ICONES:
+        (DOCS / f).write_bytes((ASSETS / f).read_bytes())
+    (DOCS / "manifest.webmanifest").write_text(json.dumps(MANIFESTE, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # En dernier : la liste des fichiers gardés hors ligne, avec leur empreinte (tout sauf les vidéos et le plan du site)
+    gardes = {f: hashlib.sha256((DOCS / f).read_bytes()).hexdigest()[:8] for f in fichiers if f not in ("sitemap.xml", "sw.js")}
+    modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
+    liste = json.dumps(gardes, separators=(",", ":"))
+    (DOCS / "sw.js").write_text(modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste)), encoding="utf-8")
     print(f"ok : {DOCS}/index.html")
 
 

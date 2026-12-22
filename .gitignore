@@ -15,3 +15,6 @@
 *.webp
 *.png
 *.jpg
+# Sauf l'icône du site (emoji de la police libre Noto, pas un visuel du jeu)
+!/assets/icone-*.png
+!/docs/icone-*.png

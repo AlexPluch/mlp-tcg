@@ -117,5 +117,10 @@
 - **Fluidité** (2026-12-22, téléphone moyen simulé) : le site affichait déjà en 0,5 à 0,8 s sans saccade. Gardé : préchargement de la page au survol ou à l'appui (Chrome, Edge ; premier affichage 212 → 124 ms), connexion anticipée au serveur des visuels, cartes voisines chargées dans l'aperçu, cadre de couleur avant l'arrivée des images.
   - Rejeté après mesure : fondu entre les pages (`@view-transition`, + 60 ms) et prérendu complet (pas plus rapide que le préchargement).
   - Rejeté : miniatures hébergées ici (les visuels ne nous appartiennent pas). Les images PonyRec font 75 Ko en moyenne.
+- **Hors ligne et installation** (2026-12-22) : les pages, les outils et les règles marchent sans réseau après une première visite (testé serveur coupé, 39 pages). Pages en « réseau d'abord », copie après 2,5 s sans réponse.
+  - Rejeté : « copie d'abord », plus rapide, mais une page corrigée resterait masquée et les visiteurs seraient bloqués sur l'ancienne adresse au passage à `poneytcg.fr`.
+  - Le carnet et le tournoi en cours sont liés à l'adresse du site : **sauvegarder le carnet avant le changement de domaine**, puis le reprendre sur le nouveau.
+- **Sauvegarde du carnet par fichier**, sans compte ni serveur. Une reprise complète le carnet sans doublon ; un fichier non conforme est refusé.
+- **Rose du menu foncé** (`#ff4081` → `#d81b60` sous le texte blanc) : contraste 3,3 → 5.
 - **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

@@ -12,6 +12,8 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 
 ## Règles
 - Outils interactifs : `assets/outil-<slug>.html` et `.js` (liste `OUTILS`), données dans `localStorage` seulement. Toute nouvelle donnée gardée ou tout nouveau service externe se déclare dans `page_mentions`.
+- Hors ligne : `assets/sw.js` (modèle rempli par `site.py`, copié dans `docs/sw.js`). Pages : réseau d'abord, copie en secours ; ne pas passer en « copie d'abord », qui bloquerait les visiteurs sur l'ancien domaine. Tout nouveau fichier du site doit être dans `fichiers` (`main`), sinon il n'est pas gardé.
+- Carnet du compagnon : format de sauvegarde `mlp-carnet` version 1. Un champ ajouté se valide dans `lireSauvegarde`, et les anciens fichiers doivent rester lisibles.
 - Vidéos (`assets/videos.json`) : lecteur YouTube chargé au clic, jamais de fichier ni d'extrait copié. Un minutage se vérifie dans la vidéo ou ses sous-titres. Ne pas dévoiler le gagnant.
 - Mini-vidéos : uniquement nos textes et nos chiffres. Pas de visuel Kayou, pas d'extrait d'une autre chaîne ; citer la chaîne et la minute.
 - Aucun règlement de tournoi officiel connu : sur `competition.md`, séparer la règle (numéro) de la proposition du site.
@@ -33,7 +35,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Stratégie : séparer ce qui est sourcé (textes, règles, listes) de l'analyse, et dire quand elle n'est pas testée en partie.
 - Page Extensions : texte dans `files/extensions.md`, cartes dans `assets/extensions.json` (numéro, ID PonyRec et effet vérifiés sur la carte).
 - `docs/` est généré : ne pas le modifier à la main, relancer `site.py`.
-- Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git.
+- Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git. Seule exception : `icone-*.png`, l'icône du site (emoji de la police libre Noto).
 
 ## Interdits
 - Jamais de secret dans un fichier (variables d'environnement). Ne pas lire les fichiers `.env*`.
