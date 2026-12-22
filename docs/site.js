@@ -19,6 +19,8 @@ function montrer(i) {
   for (const classe of ['nom', 'num', 'effet'])
     apercu.querySelector('.' + classe).textContent = carte.querySelector('.' + classe)?.textContent ?? '';
   apercu.querySelector('a').href = carte.querySelector('.visuel a').href;
+  // les deux voisines sont chargées d'avance : les flèches répondent tout de suite
+  for (const pas of [1, -1]) new Image().src = cartes[(position + pas + cartes.length) % cartes.length].querySelector('img').src;
 }
 
 cartes.forEach((carte, i) => carte.querySelector('.visuel a').addEventListener('click', ev => {

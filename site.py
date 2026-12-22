@@ -284,7 +284,7 @@ def tuile(c: dict, images: dict, details: bool = False) -> str:
     pid = c.get("ponyrec")
     qte = f'<span class="qte">×{c["qte"]}</span>' if c.get("qte", 1) > 1 or (details and "qte" in c) else ""
     if pid and str(pid) in images:
-        visuel = f'<img src="{e(images[str(pid)])}" alt="{e(c["nom"])} {e(c["num"])}" loading="lazy">'
+        visuel = f'<img src="{e(images[str(pid)])}" alt="{e(c["nom"])} {e(c["num"])}" loading="lazy" decoding="async">'
         visuel = f'<a href="https://ponyrec.net/cards/{pid}" title="Agrandir la carte">{visuel}</a>'
     else:
         visuel = f'<div class="sans-visuel"><span>{e(c["nom"])}</span><small>{e(c["num"])}</small><small>pas de visuel PonyRec</small></div>'
@@ -349,6 +349,10 @@ def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
 ICONE = "data:image/svg+xml," + urllib.parse.quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text y="26" font-size="26">🦄</text></svg>')
 
 
+# Le navigateur récupère une page du site dès qu'on survole ou touche son lien (Chrome, Edge ; ignoré ailleurs)
+PRECHARGE = json.dumps({"prefetch": [{"where": {"href_matches": "/*.html*"}, "eagerness": "moderate"}]})
+
+
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
     onglet = "strategie.html" if actif.startswith("poney-") else actif
@@ -359,6 +363,9 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
     titre_google = titre_google or TITRES.get(actif) or f"{titre} – My Little Pony TCG"
     adresse = SITE + ("" if actif == "index.html" else actif)
     rubrique = ("Guides de deck", "strategie.html") if actif.startswith("poney-") else (nom, entree) if entree else ()
+    # Connexion ouverte d'avance vers le serveur des visuels, seulement sur les pages qui en affichent
+    hote = re.search(r"https://[\w.-]+\.laravel\.cloud", corps)
+    avance = f'<link rel="preconnect" href="{hote[0]}">\n' if hote else ""
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -374,8 +381,9 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <meta property="og:url" content="{adresse}">
 <meta name="theme-color" content="#ff4081">
 <link rel="icon" href="{ICONE}">
-<link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
+{avance}<link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
 <script src="site.js?v={empreinte(JS)}" defer></script>
+<script type="speculationrules">{PRECHARGE}</script>
 {json_ld(titre, actif, description, rubrique)}
 </head><body>
 <header><a class="marque" href="index.html">🦄 {NOM_SITE}</a><nav aria-label="Menu principal">{menu}</nav></header>
@@ -413,7 +421,7 @@ th { background: #3a2a55; }
 .visuel { position: relative; aspect-ratio: 780 / 1075; }
 .paysage { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }   /* les cartes Story sont en paysage */
 .paysage .visuel { aspect-ratio: 1075 / 780; }
-.visuel img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; box-shadow: 0 4px 12px #0008; }
+.visuel img { background: #3a2a55; width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; box-shadow: 0 4px 12px #0008; }
 .sans-visuel { height: 100%; border-radius: 8px; border: 2px dashed #8a6fb0; background: #3a2a55; display: flex; flex-direction: column;
                align-items: center; justify-content: center; text-align: center; padding: 8px; gap: 4px; }
 .sans-visuel span { font-weight: bold; }
@@ -502,6 +510,11 @@ input[type=search] { font: inherit; color: #f4eefa; background: #3a2a55; border:
 .sommaire a { background: #3a2a55; color: #f4eefa; text-decoration: none; padding: 5px 12px; border-radius: 14px; font-size: 14px; }
 .sommaire a:hover { background: #ff4081; }
 h2, h3, details { scroll-margin-top: 80px; }
+a, button, select, summary, input { touch-action: manipulation; }   /* pas d'attente du double appui */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
 button { font: inherit; color: #fff; background: #c2185b; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
 button:hover { background: #ad1457; }
 button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #8fd3ff; outline-offset: 2px; }
@@ -579,6 +592,8 @@ function montrer(i) {
   for (const classe of ['nom', 'num', 'effet'])
     apercu.querySelector('.' + classe).textContent = carte.querySelector('.' + classe)?.textContent ?? '';
   apercu.querySelector('a').href = carte.querySelector('.visuel a').href;
+  // les deux voisines sont chargées d'avance : les flèches répondent tout de suite
+  for (const pas of [1, -1]) new Image().src = cartes[(position + pas + cartes.length) % cartes.length].querySelector('img').src;
 }
 
 cartes.forEach((carte, i) => carte.querySelector('.visuel a').addEventListener('click', ev => {

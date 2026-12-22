@@ -114,5 +114,8 @@
 - **Pas de best of monté à partir des vidéos des autres** (2026-12-22) : elles appartiennent à leurs auteurs, et les plateformes les retirent. À la place, des mini-vidéos originales qui citent la chaîne et la minute. Un vrai montage reste possible avec l'accord écrit d'une chaîne.
 - **Pas de simulateur de partie ni de deck builder** : DreamTCG, PonyRec et MLPTCG (nickllages) le font déjà. Le site mise sur le français, l'arbitrage, l'organisation de tournois et l'entraînement au Contact.
 - **Outils sans compte ni serveur** : tout reste dans le navigateur, donc gratuit et sans donnée personnelle à gérer.
+- **Fluidité** (2026-12-22, téléphone moyen simulé) : le site affichait déjà en 0,5 à 0,8 s sans saccade. Gardé : préchargement de la page au survol ou à l'appui (Chrome, Edge ; premier affichage 212 → 124 ms), connexion anticipée au serveur des visuels, cartes voisines chargées dans l'aperçu, cadre de couleur avant l'arrivée des images.
+  - Rejeté après mesure : fondu entre les pages (`@view-transition`, + 60 ms) et prérendu complet (pas plus rapide que le préchargement).
+  - Rejeté : miniatures hébergées ici (les visuels ne nous appartiennent pas). Les images PonyRec font 75 Ko en moyenne.
 - **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.
