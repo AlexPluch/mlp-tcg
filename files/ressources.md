@@ -63,9 +63,9 @@ Relevé le 2026-12-22 sur les 34 decks de décembre publiés par [DreamTCG](http
 - Les retraits : Time for Clean-up! BP01-SPR02, Wire Accident BP01-SPR10 et Crisis Incoming BP04-SPR20.
 - Trixie BP01-SR14, que j'avais notée le 12 décembre, n'est plus dans les 2 listes récentes d'Acare. Elle n'est donc plus une priorité.
 
-**Pinkie Pie** n'est pas à la mode en ce moment. Ses derniers bons résultats que j'ai relevés datent de juillet (TanakaTerm, 2e), avec Party of One et 15 Sugarcube Corner comme mon deck. Entre amis, ça ne change rien.
+**Pinkie Pie** n'est pas à la mode en ce moment. Ses derniers bons résultats que j'ai relevés datent de l'été : 1re le 15 août (Kim_Seokice, KK Card Battle), 3e le 21 août et 6e le 4 septembre (Paradoz). Entre amis, ça ne change rien.
 
 **Pistes pour mes decks** (à tester, rien d'acheté) :
 - Twilight : la [v2 visée](twilight.html#v2) reprend ce cœur de deck depuis le 22 décembre.
-- Pinkie Pie : 4 SD01C-SR01 si j'en trouve 2 de plus.
+- Pinkie Pie : la [v2 visée](pinkie-pie.html#v2) suit la liste gagnante du 15 août depuis le 22 décembre.
 - Les cartes des nouvelles extensions sont sur la page [Extensions](extensions.html).

@@ -61,6 +61,9 @@
   - Page Extensions : BP02 Discord!!!, BP03 Nightmare Night et BP04 Hearth's Warming Eve existent en anglais (l'ancienne page Ressources disait le contraire) ; The Coronation annoncée pour le 2027-02-19. En France, seul Fantasy Wonderland trouvé en boutique en ligne.
   - Ressources : statistiques DreamTCG de décembre (34 decks), 2 vidéos récentes, jeu en ligne. FAQ : Treat / Present et mélange des extensions.
   - Constat : 7 decks Twilight sur 8 jouent 4 BP01-U01 et 4 SD01A-U01, que la v2 visée retire. La v2 a été refaite dans ce sens (voir Décisions) ; liste d'achats Twilight ramenée de 20 à 15 cartes et image régénérée.
+  - Deck Pinkie Pie v2 refaite d'après 7 listes de tournoi, 15 cartes à trouver (au lieu de 16), image régénérée. Erreur corrigée dans Ressources : son dernier bon résultat est une victoire le 15 août 2026, pas une 2e place en juillet.
+  - Site axé sur la stratégie : guides des 2 decks, face-à-face, 6 fiches de poneys avec une liste de tournoi, école (6 leçons, exercices), main d'essai, antisèches A4 (`output/antiseches.pdf`). Nouveau menu : Accueil, Decks, Stratégie, Apprendre, Échanges, Ressources.
+  - Critère de mulligan revu par simulation (200 000 tirages par deck) : 2 personnages à 3 ou moins, dont un à 1 ou 2. L'ancien critère Twilight (un Owlowiscious et 2 personnages à 1-2) n'arrivait que 36 fois sur 100.
 - **Prochaine étape :** faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
@@ -87,6 +90,8 @@
 - **Aide de jeu : page HTML imprimable avec schémas SVG** (2026-12-16), plutôt que des captures de cartes : publiable sans visuel Kayou, nette à l'impression, et le même fichier sert au site et au PDF.
 - **Écartés pour le site** (2026-12-16) : courbe de coût et filtres (peu utiles avec 2 decks), PWA (le site s'affiche déjà bien sur mobile), « Nos parties » tant qu'on ne joue pas régulièrement.
 - **Twilight v2 : le plan « Événements en défausse » sans Owlowiscious** (2026-12-22), validé par Alexandre, sur le modèle des listes de tournoi (DreamTCG). Remplace l'ancienne v2 (4 Owlowiscious SR07, 4 SD01A-SR01, 2 Super Spicy Sauce…, dans l'historique git), qui demandait 20 cartes. 3 CR01 et 3 CR07 au lieu de 4, pour limiter les achats. À tester avant d'acheter.
+- **Pinkie Pie v2 : Party Cannon et BP02-U05** (2026-12-22), validé par Alexandre, sur le modèle des listes de tournoi. Abandonnés : Flying Device, BP01-GR03, BP01-U05, BP01-GR09, BP01-CR09 et le 3e Gummy BP01-SR09. Remis à une v3 : BP02-GR03 et BP02-CR03, plus rares. À tester avant d'acheter.
+- **Site : la stratégie d'abord** (2026-12-22), demandé par Alexandre, sur le modèle de `lorcana-site`. Les conseils quittent les fiches de deck pour des guides ; une seule page pour l'école et une seule pour les antisèches, plus simples à tenir à jour. Le face-à-face est écrit avant les premières parties, donc à corriger ensuite.
 - **Cartes des nouvelles extensions : des pistes, hors listes d'achats** (2026-12-22), tant que je n'ai ni joué ni décidé d'acheter. PR07 Twilight, jouée en tournoi, n'est pas citée : je ne l'ai trouvée qu'en promo chinoise.
 - **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

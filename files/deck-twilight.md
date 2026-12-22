@@ -128,36 +128,7 @@ Les visuels sont sur PonyRec. L'image pour Discord est dans `output/wanted-twili
 
 Total : 15 cartes.
 
-- **Time for Clean-up! :** mon exemplaire actuel est dans le deck Pinkie Pie, qui en cherche aussi 2. Il en faut donc 4 en tout pour les deux decks.
+- **Time for Clean-up! :** mon exemplaire actuel est dans le deck Pinkie Pie, qui en cherche aussi 1. Il en faut donc 3 en tout pour les deux decks.
 - **Où acheter ou échanger :** eBay (.fr / .de), annonces « pick your card » ; Vinted ; Whatnot ; ta boutique de jeux locale ; les groupes Discord. Cardmarket n'était pas confirmé au 2026-12-11. Vérifie toujours le numéro exact (BP01-… / SD01A-…).
 
-## Conseils de jeu
-
-**Mulligan**
-- Garde la main si elle contient au moins un Owlowiscious et 2 personnages de coût 1-2. Sinon, mulligan.
-
-**Tours 1-3**
-- Remplis les 3 emplacements en priorité : un emplacement vide donne une action gratuite à l'adversaire.
-- Joue tôt un Événement pas cher (Field Reference, Found Scroll). Une fois dans la Retirement Area, il active CR01, CR07 et BP01-C02 pour toute la partie.
-- Owlowiscious SD01A-C05 : laisse dessus la carte du dessus si elle est utile, sinon envoie-la dessous.
-
-**Milieu de partie**
-- Twilight SD01A-SR01 : pose-la seulement avec un Owlowiscious en jeu. Vise le personnage adverse le plus fort parmi ceux à 5 ou moins, ou celui qui bloque le couloir où tu veux passer.
-- Twilight CR01 (-3) : garde-la pour un combat perdu de peu.
-- Concentre les bonus (Field Reference, Owlowiscious SR02) sur le couloir que tu veux gagner. Le vainqueur ne fait pas d'action ce tour-ci ; il pourra faire Promote ou Intervene à ton prochain tour si l'adversaire n'a pas rempli l'emplacement et si ton personnage est toujours là.
-- Experience Report : protège ta Twilight SR dans un combat à égalité ou perdu.
-- Guiding Tome : sur la Twilight du milieu, pour donner +1 aux deux voisins.
-
-**La Retirement Area**
-- Une égalité n'est pas grave : Spike U03 pioche 2 en partant, et une Twilight retirée fait passer les Spike BP01-C14 à 5 pendant ton tour.
-- Twilight GR07 : reprends Spike U03 (pioche 2 / défausse 1) ou Spike U04 (défausse 1 / pioche 1).
-- Quand tu défausses, jette d'abord les gros personnages inutiles ou un Événement en double : un Événement défaussé active quand même tes conditions.
-
-**L'histoire (The Ticket Master)**
-- Étape II (+2 à une Twilight) : le bonus vaut pour les couloirs résolus **après** dans le même tour. Donne-le à une Twilight dont le couloir n'est pas encore passé.
-- Étape III (+1 Scène) : elle arrive pendant le Contact. Elle sert tout de suite pour un Inspo Boost, et pour payer à partir de ton prochain tour.
-- **Promote ou Intervene ?** Les Plans adverses bloquent **ton** histoire : s'il y a un Plan adverse sur ta prochaine étape, fais Intervene ; sinon, fais Promote. Intervene ne ralentit pas l'adversaire. Pour le ralentir, garde un personnage dans chaque couloir.
-
-**Pièges**
-- Le deck pioche beaucoup : surveille ton Main Deck, tu perds si tu dois piocher dans un deck vide. En fin de partie, saute les pioches « gratuites » dont tu n'as pas besoin.
-- Limite de main : au-delà de 10 cartes en fin de tour, tu défausses jusqu'à 10.
+Les conseils de jeu sont dans `files/guide-twilight.md`.

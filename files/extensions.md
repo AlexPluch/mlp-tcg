@@ -27,4 +27,4 @@ Mes 2 decks n'utilisent ni l'un ni l'autre : tu n'as besoin de cette règle que 
 ## Avant d'acheter
 
 - Mes decks actuels restent jouables tels quels : aucune rotation ni carte bannie n'est annoncée en anglais.
-- Les cartes ci-dessous sont **des pistes, pas une liste d'achats**. Je ne les ai pas encore testées.
+- Les cartes ci-dessous sont **des pistes, pas une liste d'achats**. Je ne les ai pas encore testées. Deux autres cartes de Discord!!!, Party Cannon et Pinkie BP02-U05, sont déjà dans ma [v2 Pinkie Pie](pinkie-pie.html#v2) depuis le 22 décembre.

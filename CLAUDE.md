@@ -10,14 +10,17 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 
 ## Règles
 - Une règle du jeu se vérifie dans le règlement officiel v1.3.0 (lien dans `files/regles.md`, lisible avec `pdftotext -layout`), pas de mémoire ni dans un guide seul.
-- Une fiche par deck : `files/deck-<poney>.md` (version montée, banc, version visée, liste d'achats, conseils).
+- Une fiche par deck : `files/deck-<poney>.md` (version montée, banc, version visée, liste d'achats). Les conseils de jeu sont dans `files/guide-<poney>.md`, et leur résumé d'une page dans `files/antiseche.md`.
 - Vérifier le texte d'une carte sur le wiki fan ou PonyRec avant de la conseiller ; le lien PonyRec d'une carte est sur sa page du wiki ; s'il y manque, lire l'`og:image` des fiches PonyRec voisines, qui contient le numéro de la carte. Ne jamais deviner un identifiant PonyRec.
 - Visuels nommés par numéro de carte (`BP01-SPR21.webp`).
 - Tout script qui modifie quelque chose propose `--dry-run`.
-- Une decklist modifiée dans `files/deck-<poney>.md` doit l'être aussi dans `assets/deck-<poney>.json` (le site affiche le JSON).
-- `site.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Conseils de jeu », « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
+- Une decklist modifiée dans `files/deck-<poney>.md` doit l'être aussi dans `assets/deck-<poney>.json` (le site affiche le JSON), et la version visée dans `assets/deck-<poney>-v2.json` (page Main d'essai). Quand une v2 est montée, revoir aussi `ESSAIS` dans `site.py`, le guide et l'antisèche.
+- `site.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
 - FAQ (`files/faq.md`) : `## ` = thème (repris dans le sommaire), `### ` = question ; chaque réponse cite le numéro de la règle officielle quand elle existe.
-- Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `DESCRIPTIONS` et `MENU` ou `APPRENDRE` de `site.py`.
+- Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `DESCRIPTIONS` et `MENU` de `site.py` (2e ligne comprise).
+- Fiche d'un poney : `files/poney-<slug>.md` (un paragraphe d'intro, repris sur la page Stratégie, puis « Comment elle gagne » et « Comment la battre ») et sa liste de tournoi dans `assets/listes-tournoi.json` (relevée sur DreamTCG : joueur, place, tournoi, date ; `cles` = cartes clés). `site.py` refuse une liste qui n'a pas 50 cartes.
+- Exercice dans une page Markdown : une ligne `?> question`, puis des lignes `> réponse` (repliée sur le site).
+- Stratégie : séparer ce qui est sourcé (textes, règles, listes) de l'analyse, et dire quand elle n'est pas testée en partie.
 - Page Extensions : texte dans `files/extensions.md`, cartes dans `assets/extensions.json` (numéro, ID PonyRec et effet vérifiés sur la carte).
 - `docs/` est généré : ne pas le modifier à la main, relancer `site.py`.
 - Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git.

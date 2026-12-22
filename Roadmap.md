@@ -22,7 +22,15 @@
 - [x] Faire la liste d'achats, `assets/wanted-pinkie-pie.json` et l'image `output/wanted-pinkie-pie.png`
 - [x] Monter le deck v1 (2026-12-16)
 - [x] Relever le numéro de la Pinkie holo sombre (SD01-GR03), compter les Gummy SD01C-SR02 (2)
-- [ ] Cartes à obtenir pour la v2 : 3 Flying Device BP01-SPR25, 2 Time for Clean-up! BP01-SPR02, 3 Pinkie BP01-GR03, 2 Pinkie BP01-U05, 2 Pinkie BP01-SR03, 1 Pinkie BP01-CR03, 1 Gummy BP01-SR09, 1 Pinkie BP01-GR09, 1 Pinkie BP01-CR09
+- [x] Revoir la v2 d'après les listes de tournoi (2026-12-22)
+- [ ] 4 Party Cannon BP02-SPR24
+- [ ] 4 Pinkie BP02-U05
+- [ ] 2 Pinkie SD01C-SR01
+- [ ] 2 Pinkie BP01-SR03
+- [ ] 1 Pinkie BP01-CR03
+- [ ] 1 Time for Clean-up! BP01-SPR02
+- [ ] 1 Wire Accident BP01-SPR10
+- [ ] Tester la v2 avec des papiers avant d'acheter
 
 ## Échanges
 
@@ -45,7 +53,8 @@
 - [x] FAQ, page Débuter, menu « Apprendre », sommaire des Règles, aperçu des liens dans Discord
 - [x] Page Extensions, ressources et FAQ mises à jour (2026-12-22)
 - [ ] À la sortie de The Coronation (2027-02-19) : mettre à jour la page Extensions et vérifier si les règles v2.0 passent en anglais
-- [ ] Après la première vraie partie : partie commentée tour par tour, et face-à-face Twilight contre Pinkie Pie
+- [x] Partie stratégie : guides, 6 poneys, école, face-à-face, main d'essai, antisèches (2026-12-22)
+- [ ] Après les premières vraies parties : corriger les guides et le face-à-face, écrire une partie commentée tour par tour
 - [ ] Lire les cartes en anglais : les tournures fréquentes traduites
 - [ ] Compléter `files/faq.md` avec les questions posées pendant les démos
 - [ ] Autres idées : decks des copains, « nos parties » (Google Form lu par `site.py`), appli téléphone (PWA)

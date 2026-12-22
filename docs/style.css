@@ -40,6 +40,19 @@ th { background: #3a2a55; }
 main > h3 { font-size: 20px; }
 main > h4 { font-size: 16px; margin: 20px 0 0; }
 main > h4 + p { margin-top: 4px; max-width: 75ch; }
+.exercice { border-left: 4px solid #8fd3ff; }
+.exercice summary { font-size: 16px; font-weight: normal; color: #f4eefa; }
+.exercice summary::before { content: "À toi : "; font-weight: bold; color: #8fd3ff; }
+.exercice p { margin-bottom: 0; }
+.main-essai { list-style: none; padding: 0; }
+.main-essai .visuel { display: block; }
+.reglages { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+select { font: inherit; color: #f4eefa; background: #3a2a55; border: 1px solid #8a6fb0; border-radius: 8px; padding: 8px 10px; }
+button:disabled { background: #4a3866; color: #b9a9cc; cursor: default; }
+.avis-essai { min-height: 1.5em; font-weight: bold; color: #8fd3ff; }
+.feuille.antiseche h3 { border-bottom: 1px solid #8e1450; }
+.feuille.antiseche .colonnes { display: block; columns: 2; column-gap: 24px; }
+.feuille.antiseche section { break-inside: avoid; margin-bottom: 14px; }
 .sous-menu { border-bottom: 2px solid #4a3866; padding-bottom: 10px; margin-bottom: 16px; }
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .sommaire a { background: #3a2a55; color: #f4eefa; text-decoration: none; padding: 5px 12px; border-radius: 14px; font-size: 14px; }
@@ -87,13 +100,14 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 .feuille circle.num { fill: #111; } .feuille .pion { fill: #8e1450; }
 .feuille .trait { stroke: #555; } .feuille .fort { stroke: #111; stroke-width: 3; } .feuille .fleche { stroke: #111; stroke-width: 2.5; }
 .feuille .croix { stroke: #c00; stroke-opacity: .45; stroke-width: 3; fill: none; }
-@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille.antiseche .colonnes { columns: 1; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
 @page { size: A4; margin: 10mm; }
 @media print {
   header, footer, .sous-menu, h1, .sous, p:has(> button) { display: none !important; }
   body { background: #fff; color: #111; } main { padding: 0; max-width: none; }
   .feuille { padding: 0; margin: 0; max-width: none; border-radius: 0; padding-right: 2px; font-size: 12px; line-height: 1.35; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .feuille:last-child { break-after: auto; }
+  .feuille.antiseche { font-size: 13.5px; } .feuille.antiseche .colonnes { columns: 2; }
   .colonnes { grid-template-columns: 1fr 1fr; } .feuille .phases { grid-template-columns: repeat(4, 1fr); }
 }
 footer { text-align: center; color: #a898bd; font-size: 13px; padding: 30px 20px; }

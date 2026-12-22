@@ -35,7 +35,7 @@ Les cartes sont en anglais. Avec ces mots, tu peux déjà jouer.
 | [Twilight Sparkle](twilight.html) | Pioche, bonus d'un tour, retrait d'un personnage adverse | tu aimes choisir le bon moment pour jouer une carte |
 | [Pinkie Pie](pinkie-pie.html) | Objets posés sur les personnages, pioche avec Gummy | tu préfères des bonus qui restent visibles sur la table |
 
-Les conseils de jeu de chaque deck sont en haut de sa page.
+Chaque deck a son guide : [Twilight](guide-twilight.html), [Pinkie Pie](guide-pinkie-pie.html). Quand tu connais les règles, passe à l'[école de stratégie](ecole.html).
 
 ## Avoir ton propre deck
 

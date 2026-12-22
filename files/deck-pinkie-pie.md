@@ -1,6 +1,6 @@
 # Deck Pinkie Pie
 
-Construit le 2026-12-11 avec le starter Pinkie Pie (*Friendships Begin*, SD01C) et les cartes de mon display *Fantasy Wonderland* (BP01). Les textes ont été vérifiés sur le wiki fan. Le deck n'est pas encore monté.
+Construit le 2026-12-11 avec le starter Pinkie Pie (*Friendships Begin*, SD01C) et les cartes de mon display *Fantasy Wonderland* (BP01). Les textes ont été vérifiés sur le wiki fan. Le deck est monté en **v1** (confirmé le 2026-12-16).
 
 **Plan de jeu : les Objets.** Le deck pose des Objets à coût 1 sans ralentir sa courbe, compte sur des cartes qui deviennent plus fortes avec un Objet (porté ou en défausse) et recycle ses Objets. Gummy fait piocher.
 1. **Objets à coût 1** : Pinkie's Flying Balloon (+1, sur Pinkie seulement) et Instrument Set (+1 pendant ton tour).
@@ -82,96 +82,55 @@ Total : 30 personnages + 12 Objets + 8 Événements = 50.
 
 ## Version visée (v2, après achats)
 
-| Qté | Carte | Changement par rapport à v1 |
+Revue le 2026-12-22 d'après 7 listes Pinkie Pie de tournoi (juillet à septembre 2026), dont celle qui a gagné le KK Card Battle du 15 août. Elle suppose que la liste d'achats ci-dessous est complète. **Pas encore testée en partie :** joue-la d'abord avec des papiers dans des pochettes à la place des cartes manquantes.
+
+**L'idée :** le même plan Objets, avec Party Cannon comme gros bonus et Pinkie BP02-U05 pour priver l'adversaire d'Inspo Boost.
+
+| Qté | Carte | Changement par rapport à la v1 |
 |---|---|---|
 | 2 | Gummy SD01C-SR02 (1/1) | = |
 | 3 | Pinkie SD01C-C01 (2/3) | -1 |
-| 2 | Pinkie SD01C-SR01 (2/3) | = |
-| 1 | Pinkie SD01-GR03 (2/3) | = |
-| 2 | **Pinkie BP01-U05** (2/3) | nouveau |
-| 2 | **Pinkie BP01-SR03** (2/3) | nouveau |
-| 1 | **Pinkie BP01-CR03** (2/3) | nouveau |
-| 1 | **Pinkie BP01-GR09** (2/3) | nouveau |
+| 4 | Pinkie SD01C-SR01 (2/3) | +2 |
+| 3 | Pinkie SD01C-U01 (2/4) | = |
+| 2 | **Pinkie** BP01-SR03 (2/3) | nouveau |
+| 1 | **Pinkie** BP01-CR03 (2/3) | nouveau |
 | 3 | Gummy SD01C-U04 (3/4) | = |
 | 3 | Pinkie SD01C-U02 (3/4) | = |
-| 3 | **Pinkie BP01-GR03** (3/4) | nouveau |
+| 4 | **Pinkie** BP02-U05 (3/4) | nouveau |
 | 2 | Mrs. Cake SD01C-U03 (4/5) | -1 |
-| 3 | Gummy BP01-SR09 (4/5) | +1 |
-| 1 | Zecora BP01-SR13 (5/6) | = |
-| 1 | **Pinkie BP01-CR09** (5/6) | nouveau |
-| 3 | **Pinkie Pie's Flying Device** BP01-SPR25 (Objet, 2) | nouveau |
-| 4 | Pinkie's Flying Balloon (Objet, 1) | = |
-| 3 | Instrument Set (Objet, 1) | -1 |
-| 2 | Funny Glasses (Objet, 3) | = |
-| 3 | Blue Curse (Événement, 2) | = |
-| 2 | Meteor Shower (Événement, 2) | = |
-| 3 | Time for Clean-up! (Événement, 3) | +2 |
+| 2 | Gummy BP01-SR09 (4/5) | = |
+| 2 | Pinkie SD01C-C02 (6/8) | = |
+| 4 | Pinkie's Flying Balloon SD01C-SPR04 (Objet, 1) | = |
+| 4 | Instrument Set SD01C-SPR02 (Objet, 1) | = |
+| 4 | **Party Cannon** BP02-SPR24 (Objet, 4) | nouveau |
+| 3 | Blue Curse SD01C-SPR01 (Événement, 2) | = |
+| 1 | Meteor Shower SD01-SPR06 (Événement, 2) | -1 |
+| 1 | **Wire Accident** BP01-SPR10 (Événement, 2) | nouveau |
+| 2 | Time for Clean-up! BP01-SPR02 (Événement, 3) | +1 |
 
-Total : 30 personnages + 12 Objets + 8 Événements = 50.
+Total : 31 personnages + 12 Objets + 7 Événements = 50.
 
-**Sortent du deck :** les 2 Gummy C05, les 3 Pinkie SD01C-U01, Pinkie BP01-C06, Mrs. Cake C03, les 2 Pinkie C02, les 2 Head Umbrella et les 2 Make a Cake. Le deck v2 a une courbe plus basse (17 personnages à 1-2), plus de pioche et 3 retraits.
+**Sortent du deck :** les 2 Gummy C05, Pinkie SD01-GR03 et BP01-C06, Mrs. Cake C03, Zecora, les 2 Head Umbrella, les 2 Funny Glasses et les 2 Make a Cake.
+
+**Plus tard (v3) :** les 7 listes jouent aussi 4 Pinkie BP02-GR03 et 4 Pinkie BP02-CR03, plus rares.
 
 ## Liste d'achats
 
 L'image pour Discord est `output/wanted-pinkie-pie.png`, générée à partir de `assets/wanted-pinkie-pie.json`.
 
-| Priorité | Qté | Carte | Effet | Visuel |
-|---|---|---|---|---|
-| 1 | 3 | Pinkie Pie's Flying Device BP01-SPR25 | Objet sur Pinkie : tous tes autres personnages +1 | https://ponyrec.net/cards/111 |
-| 2 | 2 | Time for Clean-up! BP01-SPR02 | Retire un personnage adverse d'Insp. 4 ou moins | https://ponyrec.net/cards/88 |
-| 3 | 3 | Pinkie BP01-GR03 (3/4) | Pioche 1 si un Objet est dans la Retirement Area | https://ponyrec.net/cards/117 |
-| 4 | 2 | Pinkie BP01-U05 (2/3) | +2 pendant le tour adverse avec 2 Objets ou plus en défausse | https://ponyrec.net/cards/53 |
-| 5 | 2 | Pinkie BP01-SR03 (2/3) | Appear : pioche 1, défausse 1 | https://ponyrec.net/cards/75 |
-| 6 | 1 | Pinkie BP01-CR03 (2/3) | Appear : regarde les 3 cartes du dessus, prends un Objet | https://ponyrec.net/cards/129 |
-| 7 | 1 | Gummy BP01-SR09 (4/5) | Farewell : pioche 2, défausse 1 | https://ponyrec.net/cards/81 |
-| 8 | 1 | Pinkie BP01-GR09 (2/3) | Tous tes personnages +1 pendant ton tour si elle porte un Objet | https://ponyrec.net/cards/123 |
-| 9 | 1 | Pinkie BP01-CR09 (5/6) | Tap : récupère un Objet de coût 2 ou moins de la Retirement Area | https://ponyrec.net/cards/135 |
+| Priorité | Qté | Carte | Rareté | Pourquoi | Visuel |
+|---|---|---|---|---|---|
+| 1 | 4 | Party Cannon BP02-SPR24 | Sapphire Rare | L'Objet le plus fort du deck : +1 par personnage en jeu | https://ponyrec.net/cards/511 |
+| 2 | 4 | Pinkie Pie BP02-U05 | Uncommon | 3/4 qui retire un Inspo Boost à l'adversaire | https://ponyrec.net/cards/534 |
+| 3 | 2 | Pinkie Pie SD01C-SR01 | Silver Rare | 5 d'Inspiration pour 2 dès qu'un Objet est porté | https://ponyrec.net/cards/313 |
+| 4 | 2 | Pinkie Pie BP01-SR03 | Silver Rare | Pioche 1, défausse 1 | https://ponyrec.net/cards/75 |
+| 5 | 1 | Pinkie Pie BP01-CR03 | Colorful Rare | Va chercher un Objet | https://ponyrec.net/cards/129 |
+| 6 | 1 | Time for Clean-up! BP01-SPR02 | Sapphire Rare | Retire un personnage d'Inspiration 4 ou moins | https://ponyrec.net/cards/88 |
+| 7 | 1 | Wire Accident BP01-SPR10 | Sapphire Rare | Retire un personnage de coût 3 ou moins si l'adversaire a plus de Plans | https://ponyrec.net/cards/96 |
 
-Total : 16 cartes. Les quantités correspondent exactement à la v2 ci-dessus.
+Total : 15 cartes.
 
-## Conseils de jeu
+- **Party Cannon et BP02-U05** viennent de Discord!!!, une extension que je n'ai pas trouvée en boutique en France : cherche-les à l'échange ou à l'unité.
+- **Time for Clean-up! :** le deck Twilight v2 en cherche aussi 2. Il en faut donc 3 en tout pour les deux decks.
 
-Ces conseils valent pour la v1 (cartes que j'ai) et pour la v2 ; les cartes propres à la v2 sont signalées.
-
-**Mulligan**
-- Garde la main si elle contient **2 personnages de coût 1-2 et un Objet à coût 1**, ou **un Gummy et une Pinkie C01**.
-- Sinon, mulligan : une main sans carte à 1-2 te laisse des emplacements vides, et chaque emplacement vide donne une action gratuite à l'adversaire.
-
-**Tours 1-3 : poser les bases**
-- **Remplis tes 3 emplacements** en priorité : Gummy (1), Pinkie C01, SR01, U01 (2).
-- **Un Gummy à côté d'une Pinkie C01**, c'est une carte piochée à chaque fin de tour. Protège ce duo : c'est ton moteur de pioche.
-- **Pose tôt un Objet à coût 1** (Balloon sur une Pinkie, ou Instrument Set) : il active Pinkie SR01 (+2) tant qu'un de tes personnages le porte.
-
-**Milieu de partie : gagner les couloirs**
-- **Pinkie SD01-GR03** : jouée de la main, c'est une 2/3 sans effet, donc pose-la tôt pour remplir un emplacement ou porter un Objet. Son Pre-plan (tous tes personnages +1) ne marche que si elle est un de tes 4 Plans et que l'adversaire la retire.
-- **Gummy U04** frappe à 6 pendant ton tour : c'est ton meilleur attaquant à coût 3.
-- **Mrs. Cake U03** (-2) : sur le personnage adverse qui bloque le couloir que tu veux gagner, pour le gagner. Le vainqueur ne fait pas d'action ce tour-ci ; il en fera une à ton prochain tour si l'adversaire n'a pas rempli l'emplacement et si ton personnage est toujours là.
-- **Time for Clean-up!** : retire un personnage d'Insp. 4 ou moins. Vise de préférence celui qui porte un Objet adverse : l'Objet part avec lui.
-- **Zecora** : son retrait ne marche que si l'adversaire a **plus de Plans** que toi. Garde-la pour quand tu es en retard sur l'histoire.
-
-**Les Objets**
-- **Pinkie's Flying Balloon** (+1) : seulement sur une Pinkie.
-- **Instrument Set** (+1 pendant ton tour) : sur un personnage qui attaque.
-- **Head Umbrella** (+2 pendant le tour adverse, v1) : sur le personnage qui doit tenir le couloir en défense.
-- **Funny Glasses** : sur ta meilleure Pinkie. Si elle devait être retirée en Contact, ce sont les lunettes qui partent : elle survit, et l'Objet en défausse active Pinkie U02.
-- **Flying Device** (v2) : sur une Pinkie au milieu ; tous tes autres personnages gagnent +1.
-- **Un Objet en défausse n'est pas perdu** : Pinkie U02 gagne +2, Meteor Shower le reprend en main, et en v2 Pinkie GR03 pioche et CR09 le récupère.
-- **Ne mets pas tous tes Objets sur le même personnage** : s'il est retiré, tout part avec lui (sauf avec Funny Glasses).
-
-**La Retirement Area**
-- Les **Gummy SR** piochent en partant : SR02 pioche 1 et défausse 1, SR09 pioche 2 et défausse 1. Une égalité qui les retire n'est pas grave.
-- **Make a Cake** (v1) : reprends un Gummy SR02 ou une Pinkie C01, pour relancer ton moteur de pioche.
-- **Meteor Shower** : reprends Balloon ou Instrument Set (coût 1), que tu peux reposer tout de suite.
-- **Quand tu défausses** (Blue Curse, Gummy SR), jette de préférence un Objet en double : il active Pinkie U02 et reste récupérable.
-
-**L'histoire (Party of One)**
-- **Étape I** : pioche 1.
-- **Étape II** : regarde les 3 cartes du dessus, prends un Objet, le reste va en défausse. Elle remplit ta Retirement Area : Pinkie U02 s'active et Meteor Shower et Make a Cake ont des cibles.
-- **Étape III** : -2 à un personnage adverse. Le bonus vaut pour les couloirs résolus **après** dans le même tour : vise un personnage dont le couloir n'est pas encore passé.
-- **Promote ou Intervene ?** Les Plans adverses bloquent **ton** histoire : s'il y a un Plan adverse sur ta prochaine étape, fais Intervene ; sinon, fais Promote. Intervene ne ralentit pas l'adversaire. Pour le ralentir, garde un personnage dans chaque couloir.
-- **Zecora** compte les Plans : chaque Intervene que tu fais enlève un Plan adverse et rend sa condition plus difficile à remplir.
-
-**Pièges**
-- **Head Umbrella et Funny Glasses coûtent 3** : ne les pose pas avant d'avoir rempli tes emplacements.
-- **L'étape II de Party of One envoie 2 cartes en défausse** : surveille ton Main Deck en fin de partie, tu perds si tu dois piocher dans un deck vide.
-- **Limite de main** : au-delà de 10 cartes en fin de tour, tu défausses jusqu'à 10. Avec Gummy + Pinkie C01, ça arrive vite : joue tes Objets à coût 1 plutôt que de les garder.
+Les conseils de jeu sont dans `files/guide-pinkie-pie.md`.

@@ -6,7 +6,8 @@ Usage : python3 -I site.py [--dry-run]
 Étapes :
   1. lit les decklists (assets/deck-*.json), les listes wanted / trade (assets/*.json)
      les fiches Markdown (files/*.md), l'aide de jeu (assets/aide-de-jeu.html)
-     et les cartes repérées dans les extensions (assets/extensions.json) ;
+     les cartes repérées dans les extensions (assets/extensions.json),
+     les listes de tournoi des 6 poneys (assets/listes-tournoi.json) et la main d'essai (assets/essai.js) ;
   2. complète le cache assets/ponyrec-images.json : pour chaque ID PonyRec sans adresse d'image,
      lit la balise og:image de https://ponyrec.net/cards/<id> (aucune image n'est téléchargée) ;
   3. écrit docs/*.html, docs/style.css et docs/site.js (aperçu des cartes en grand, copie des listes).
@@ -24,6 +25,7 @@ import re
 import sys
 import unicodedata
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
@@ -45,14 +47,26 @@ REPLIS = [("Banc", "banc", "Banc (cartes en réserve)"),
           ("Mise à jour possible", "maj", "Ce qui change entre la v1 et la v1.1"),
           ("Version visée", "v2", "Version visée (v2, après achats)"),
           ("Liste d'achats", "achats", "Liste d'achats")]
+# Decks de la page « Main d'essai » : (clé, libellé, fichier)
+ESSAIS = [("twilight", "Twilight v1.1", "deck-twilight.json"), ("twilight-v2", "Twilight v2", "deck-twilight-v2.json"),
+          ("pinkie-pie", "Pinkie Pie v1", "deck-pinkie-pie.json"), ("pinkie-pie-v2", "Pinkie Pie v2", "deck-pinkie-pie-v2.json")]
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions fréquentes"),
             ("regles", "regles.md", "Règles"), ("extensions", "extensions.md", "Extensions"),
-            ("ressources", "ressources.md", "Ressources")]
-SOMMAIRES = {"faq", "regles", "extensions", "ressources"}                    # pages longues : sommaire des sections « ## »
-MENU = [("index.html", "Accueil"), ("twilight.html", "Twilight"), ("pinkie-pie.html", "Pinkie Pie"),
-        ("echanges.html", "Échanges"), ("extensions.html", "Extensions"), ("debuter.html", "Apprendre"), ("ressources.html", "Ressources")]
-# Pages regroupées sous « Apprendre » (2e ligne de menu)
-APPRENDRE = [("debuter.html", "Débuter"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"), ("faq.html", "FAQ")]
+            ("ressources", "ressources.md", "Ressources"), ("ecole", "ecole.md", "École de stratégie"),
+            ("face-a-face", "face-a-face.md", "Twilight contre Pinkie Pie"),
+            ("guide-twilight", "guide-twilight.md", "Guide : jouer Twilight Sparkle"),
+            ("guide-pinkie-pie", "guide-pinkie-pie.md", "Guide : jouer Pinkie Pie")]
+# pages longues : sommaire des sections « ## »
+SOMMAIRES = {"faq", "regles", "extensions", "ressources", "ecole", "face-a-face", "guide-twilight", "guide-pinkie-pie"}
+# Menu : (page d'entrée, nom, pages de la 2e ligne). La page d'entrée est aussi la première du sous-menu.
+MENU = [("index.html", "Accueil", []),
+        ("decks.html", "Decks", [("decks.html", "Nos decks"), ("twilight.html", "Twilight"), ("guide-twilight.html", "Guide Twilight"),
+                                 ("pinkie-pie.html", "Pinkie Pie"), ("guide-pinkie-pie.html", "Guide Pinkie Pie"),
+                                 ("essai.html", "Main d'essai"), ("antiseche.html", "Antisèches")]),
+        ("strategie.html", "Stratégie", [("strategie.html", "Les 6 poneys"), ("ecole.html", "École"), ("face-a-face.html", "Twilight contre Pinkie")]),
+        ("debuter.html", "Apprendre", [("debuter.html", "Débuter"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"), ("faq.html", "FAQ")]),
+        ("echanges.html", "Échanges", []),
+        ("ressources.html", "Ressources", [("ressources.html", "Ressources"), ("extensions.html", "Extensions")])]
 
 SITE = "https://alexpluch.github.io/mlp-tcg/"
 # Texte de l'aperçu quand on colle un lien dans Discord (balises og:)
@@ -64,6 +78,14 @@ DESCRIPTIONS = {
     "regles.html": "Les règles détaillées en français, avec les numéros du règlement officiel.",
     "faq.html": "Les réponses aux questions qu'on se pose en jouant, vérifiées dans le règlement officiel.",
     "extensions.html": "Les extensions sorties en anglais, et les cartes à viser pour nos decks.",
+    "decks.html": "Nos decks Twilight et Pinkie Pie : listes, guides, main d'essai et antisèches à imprimer.",
+    "guide-twilight.html": "Main de départ, premiers tours, erreurs fréquentes : comment jouer le deck Twilight.",
+    "guide-pinkie-pie.html": "Main de départ, premiers tours, Objets, erreurs fréquentes : comment jouer le deck Pinkie Pie.",
+    "essai.html": "Tire 5 cartes, garde-les ou fais un mulligan, et vois si ta main est jouable.",
+    "antiseche.html": "Une page A4 par deck, à garder à côté de soi pendant la partie.",
+    "strategie.html": "Les 6 poneys : comment chacun gagne, une liste de tournoi, et comment le battre.",
+    "ecole.html": "Six leçons courtes avec exercices : couloirs, Promote ou Intervene, Inspo Boost, mulligan, construction.",
+    "face-a-face.html": "Le duel de nos deux decks : ce que chacun doit viser et éviter.",
     "ressources.html": "Vidéos, guides, outils et decklists de tournoi.",
 }
 
@@ -88,12 +110,14 @@ def url_image(ponyrec_id: int) -> str:
     return html.unescape(m.group(1))
 
 
+def cartes_deck(d: dict) -> list:
+    return [c for s in d["sections"] for c in s["cartes"]]
+
+
 def ids_utilises(decks: list, listes: list) -> set:
     ids = set()
     for d in decks:
-        for c in [d["main_character"], d["scene"], *d["story"]["cartes"]] + [x for s in d["sections"] for x in s["cartes"]]:
-            if c.get("ponyrec"):
-                ids.add(c["ponyrec"])
+        ids |= {c["ponyrec"] for c in [d["main_character"], d["scene"], *d["story"]["cartes"]] if c.get("ponyrec")}
     for l in listes:
         ids |= {c["ponyrec"] for c in l["cartes"] if c.get("ponyrec")}
     return ids
@@ -131,6 +155,16 @@ def markdown(md: str, sauter_h1: bool = True) -> str:
                 out.append(f"<h{n + 1}{ident}>{inline(m.group(2))}</h{n + 1}>")
             i += 1
             continue
+        if l.startswith("?> "):                                # exercice : « ?> question », puis « > réponse », repliée
+            i += 1
+            reponse = []
+            while i < len(lignes) and lignes[i].startswith("> "):
+                reponse.append(lignes[i][2:].strip())
+                i += 1
+            if not reponse:
+                sys.exit(f"Exercice sans réponse : {l}")
+            out.append(f'<details class="exercice"><summary>{inline(l[3:])}</summary><p>{inline(" ".join(reponse))}</p></details>')
+            continue
         if l.lstrip().startswith("|"):
             bloc = []
             while i < len(lignes) and lignes[i].lstrip().startswith("|"):
@@ -159,7 +193,7 @@ def markdown(md: str, sauter_h1: bool = True) -> str:
             out.append("".join(html_liste))
             continue
         para = []
-        while i < len(lignes) and lignes[i].strip() and not re.match(r"(#{1,4} |\s*\||\s*(-|\d+\.) )", lignes[i]):
+        while i < len(lignes) and lignes[i].strip() and not re.match(r"(#{1,4} |\?> |\s*\||\s*(-|\d+\.) )", lignes[i]):
             para.append(lignes[i].strip())
             i += 1
         out.append(f"<p>{inline(' '.join(para))}</p>")
@@ -235,9 +269,11 @@ def liens_menu(entrees: list, actif: str) -> str:
 
 
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "") -> str:
-    apprendre = actif in dict(APPRENDRE)
-    menu = liens_menu(MENU, "debuter.html" if apprendre else actif)
-    sous_menu = f'<nav class="sous-menu" aria-label="Apprendre à jouer">{liens_menu(APPRENDRE, actif)}</nav>\n' if apprendre else ""
+    # Une fiche de poney se range sous « Les 6 poneys »
+    onglet = "strategie.html" if actif.startswith("poney-") else actif
+    entree, nom, sous_pages = next(m for m in MENU if onglet == m[0] or onglet in dict(m[2]))
+    menu = liens_menu([m[:2] for m in MENU], entree)
+    sous_menu = f'<nav class="sous-menu" aria-label="{e(nom)}">{liens_menu(sous_pages, onglet)}</nav>\n' if sous_pages else ""
     description = e(description or DESCRIPTIONS[actif])
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
@@ -307,6 +343,19 @@ th { background: #3a2a55; }
 main > h3 { font-size: 20px; }
 main > h4 { font-size: 16px; margin: 20px 0 0; }
 main > h4 + p { margin-top: 4px; max-width: 75ch; }
+.exercice { border-left: 4px solid #8fd3ff; }
+.exercice summary { font-size: 16px; font-weight: normal; color: #f4eefa; }
+.exercice summary::before { content: "À toi : "; font-weight: bold; color: #8fd3ff; }
+.exercice p { margin-bottom: 0; }
+.main-essai { list-style: none; padding: 0; }
+.main-essai .visuel { display: block; }
+.reglages { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+select { font: inherit; color: #f4eefa; background: #3a2a55; border: 1px solid #8a6fb0; border-radius: 8px; padding: 8px 10px; }
+button:disabled { background: #4a3866; color: #b9a9cc; cursor: default; }
+.avis-essai { min-height: 1.5em; font-weight: bold; color: #8fd3ff; }
+.feuille.antiseche h3 { border-bottom: 1px solid #8e1450; }
+.feuille.antiseche .colonnes { display: block; columns: 2; column-gap: 24px; }
+.feuille.antiseche section { break-inside: avoid; margin-bottom: 14px; }
 .sous-menu { border-bottom: 2px solid #4a3866; padding-bottom: 10px; margin-bottom: 16px; }
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .sommaire a { background: #3a2a55; color: #f4eefa; text-decoration: none; padding: 5px 12px; border-radius: 14px; font-size: 14px; }
@@ -354,13 +403,14 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 .feuille circle.num { fill: #111; } .feuille .pion { fill: #8e1450; }
 .feuille .trait { stroke: #555; } .feuille .fort { stroke: #111; stroke-width: 3; } .feuille .fleche { stroke: #111; stroke-width: 2.5; }
 .feuille .croix { stroke: #c00; stroke-opacity: .45; stroke-width: 3; fill: none; }
-@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille.antiseche .colonnes { columns: 1; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
 @page { size: A4; margin: 10mm; }
 @media print {
   header, footer, .sous-menu, h1, .sous, p:has(> button) { display: none !important; }
   body { background: #fff; color: #111; } main { padding: 0; max-width: none; }
   .feuille { padding: 0; margin: 0; max-width: none; border-radius: 0; padding-right: 2px; font-size: 12px; line-height: 1.35; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .feuille:last-child { break-after: auto; }
+  .feuille.antiseche { font-size: 13.5px; } .feuille.antiseche .colonnes { columns: 2; }
   .colonnes { grid-template-columns: 1fr 1fr; } .feuille .phases { grid-template-columns: repeat(4, 1fr); }
 }
 footer { text-align: center; color: #a898bd; font-size: 13px; padding: 30px 20px; }
@@ -435,20 +485,20 @@ deplier();
 """
 
 
-def page_deck(d: dict, images: dict) -> str:
+def page_deck(slug: str, d: dict, images: dict) -> str:
     md = (RACINE / d["fiche"]).read_text(encoding="utf-8")
-    conseils = section(md, "Conseils de jeu")
     plan = md[md.find("**Plan de jeu"):md.find("\n## ")]
-    if not conseils or not plan.startswith("**Plan de jeu"):
-        sys.exit(f'{d["fiche"]} : il manque « **Plan de jeu » ou la section « Conseils de jeu »')
+    if not plan.startswith("**Plan de jeu"):
+        sys.exit(f'{d["fiche"]} : il manque « **Plan de jeu »')
     # « **Plan de jeu :** une courbe… » → « Une courbe… » : le titre de la page le dit déjà
     sans_etiquette = re.sub(r"^\*\*Plan de jeu : ?(\*\* )?(\w)", lambda m: ("" if m.group(1) else "**") + m.group(2).upper(), plan)
     replis = [(ancre, titre, texte) for debut, ancre, titre in REPLIS if (texte := section(md, debut))]
     total = sum(c["qte"] for s in d["sections"] for c in s["cartes"])
     corps = [f'<h1>{e(d["titre"])} <small>({e(d["version"])})</small></h1>', f'<p class="sous">{e(d["resume"])}</p>',
-             sommaire([("plan", "Plan de jeu"), ("conseils", "Conseils"), ("decklist", "Decklist"), *[(a, t) for a, t, _ in replis]]),
+             sommaire([("plan", "Plan de jeu"), ("decklist", "Decklist"), *[(a, t) for a, t, _ in replis]]),
              '<h2 id="plan">Plan de jeu</h2>', markdown(sans_etiquette),
-             '<h2 id="conseils">Conseils de jeu</h2>', markdown(conseils),
+             f'<p class="bandeau"><strong>Comment le jouer ?</strong> Main de départ, premiers tours, erreurs fréquentes : tout est dans le '
+             f'<a href="guide-{slug}.html">guide du deck</a>. À garder sur la table : l\'<a href="antiseche.html">antisèche</a>.</p>',
              f'<h2 id="decklist">Decklist {e(d["version"])} ({total} cartes)</h2>', bouton_copier(texte_deck(d)),
              '<h3>Main Character et Scènes</h3>', grille([d["main_character"], d["scene"]], images),
              f'<h3>Story : {e(d["story"]["nom"])}</h3>',
@@ -482,23 +532,139 @@ def page_aide() -> str:
             + (ASSETS / "aide-de-jeu.html").read_text(encoding="utf-8"))
 
 
+def cadre(lien: str, titre: str, texte: str) -> str:
+    return f'<div class="cadre"><h3><a href="{lien}">{e(titre)}</a></h3><p>{e(texte)}</p></div>'
+
+
+def page_decks(decks: list) -> str:
+    corps = ["<h1>Nos decks</h1>", '<p class="sous">Les deux decks montés, avec un guide pour chacun.</p>', '<div class="cadres">']
+    for slug, d in decks:
+        corps.append(f'<div class="cadre"><h3><a href="{slug}.html">{e(d["titre"])}</a> ({e(d["version"])})</h3><p>{e(d["resume"])}</p>'
+                     f'<p>Story : {e(d["story"]["nom"])}</p><p><a href="guide-{slug}.html">Guide du deck</a></p></div>')
+    corps += ["</div>", "<h2>S'entraîner et jouer</h2>", '<div class="cadres">',
+              cadre("essai.html", "Main d'essai", "Tire 5 cartes : tu les gardes ou tu les renvoies ?"),
+              cadre("antiseche.html", "Antisèches", "Une page A4 par deck, à garder à côté de soi."),
+              cadre("face-a-face.html", "Twilight contre Pinkie Pie", "Le duel de nos deux decks."), "</div>"]
+    return "\n".join(corps)
+
+
+def page_strategie(poneys: dict) -> str:
+    fiches = "".join(cadre(f"poney-{slug}.html", v["nom"], markdown_intro(slug)) for slug, v in poneys.items())
+    lignes = "".join(f'<tr><td><a href="poney-{slug}.html">{e(v["nom"])}</a></td><td>{e(v["part"])}</td></tr>' for slug, v in poneys.items())
+    return f"""<h1>Stratégie</h1>
+<p class="sous">Apprendre à mieux jouer, et connaître les decks qu'on aura en face.</p>
+<div class="cadres">{cadre("ecole.html", "École de stratégie", "Six leçons courtes, avec des exercices.")}
+{cadre("face-a-face.html", "Twilight contre Pinkie Pie", "Ce que chacun doit viser dans nos parties.")}
+{cadre("essai.html", "Main d'essai", "S'entraîner au mulligan.")}</div>
+<h2 id="poneys">Les 6 poneys</h2>
+<p>Pour chacun : comment il gagne, comment le battre avec Twilight ou Pinkie Pie, et une liste de tournoi.</p>
+<div class="cadres">{fiches}</div>
+<h2>Lesquels voit-on en tournoi ?</h2>
+<div class="tableau"><table><thead><tr><th>Poney</th><th>Part des decks</th></tr></thead><tbody>{lignes}</tbody></table></div>
+<p>34 decks relevés en décembre 2026 par <a href="https://dreamtcg.vercel.app/topdecks/">DreamTCG</a>, surtout en Thaïlande.
+Ces decks jouent des extensions que nous n'avons pas encore.</p>"""
+
+
+def fiche_poney(slug: str) -> str:
+    return (FICHES / f"poney-{slug}.md").read_text(encoding="utf-8")
+
+
+def markdown_intro(slug: str) -> str:
+    """Premier paragraphe de la fiche, sans gras ni lien."""
+    intro = fiche_poney(slug).split("\n\n")[1].replace("**", "")
+    return re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", intro).strip()
+
+
+def page_poney(slug: str, v: dict, images: dict) -> str:
+    md = fiche_poney(slug)
+    intro, suite = md.split("\n## ", 1)
+    cartes = {c["num"]: c for c in v["cartes"]}
+    de_type = lambda t: [c for c in v["cartes"] if c["type"] == t]
+    total = sum(c["qte"] for t in ("personnage", "evenement", "objet") for c in de_type(t))
+    if total != 50:
+        sys.exit(f"listes-tournoi.json : {slug} a {total} cartes au lieu de 50")
+    texte = f'{v["nom"]} – {v["joueur"]}, {v["place"]}, {v["tournoi"]}, {v["date"]}\n' + "\n".join(map(ligne, v["cartes"]))
+    liens = [(identifiant(x), x) for x in re.findall(r"^## (.*)", md, re.M)]
+    corps = [f'<h1>{e(v["nom"])}</h1>', markdown(intro), sommaire([liens[0], ("cles", "Cartes clés"), *liens[1:], ("liste", "Liste de tournoi")]),
+             '<p class="sous">La liste, les résultats et les textes des cartes sont sourcés. « Comment gagner » et « comment battre » sont une analyse '
+             "à partir de ces textes et des règles, pas encore testée en partie.</p>"]
+    gagne, *autres = ("## " + suite).split("\n## ")
+    corps += [markdown(gagne), '<h2 id="cles">Cartes clés</h2>', grille([{k: x for k, x in cartes[n].items() if k != "qte"} for n in v["cles"]], images, details=True),
+              *[markdown("## " + a) for a in autres],
+              '<h2 id="liste">Une liste de tournoi</h2>',
+              f'<p>{e(v["joueur"])}, {e(v["place"])} au {e(v["tournoi"])}, {e(v["date"])}. Source : <a href="https://dreamtcg.vercel.app/topdecks/">DreamTCG</a>. '
+              f'Story : {e(v["story"])}.</p>', bouton_copier(texte)]
+    for t, titre in (("personnage", "Personnages"), ("objet", "Objets"), ("evenement", "Événements")):
+        if cs := de_type(t):
+            corps.append(f'<details><summary>{titre} ({sum(c["qte"] for c in cs)})</summary>{grille(cs, images, details=True)}</details>')
+    corps.append(f'<details><summary>Main Character, Scènes et Story</summary>{grille(de_type("mc") + de_type("scene"), images, details=True)}'
+                 f'{grille([{k: x for k, x in c.items() if k != "qte"} for c in de_type("story")], images, details=True, classe="grille paysage")}</details>')
+    return "\n".join(corps)
+
+
+def page_essai(essais: list, images: dict) -> str:
+    """Tirage de mains au hasard : assets/essai.js lit les decks dans la balise #donnees."""
+    donnees = {}
+    for cle, _, d in essais:
+        donnees[cle] = [{"nom": c["nom"], "num": c["num"], "qte": c["qte"], "cout": int(re.match(r"\d+", str(c["cout_insp"])).group()), "perso": "/" in str(c["cout_insp"]),
+                         "valeurs": str(c["cout_insp"]), "effet": c.get("effet", ""), "image": images.get(str(c["ponyrec"]), ""), "lien": f'https://ponyrec.net/cards/{c["ponyrec"]}'}
+                        for c in cartes_deck(d)]
+        if (total := sum(c["qte"] for c in donnees[cle])) != 50:
+            sys.exit(f"Main d'essai : {cle} a {total} cartes au lieu de 50")
+    options = "".join(f'<option value="{cle}">{e(nom)}</option>' for cle, nom, _ in essais)
+    js = (ASSETS / "essai.js").read_text(encoding="utf-8")
+    return f"""<h1>Main d'essai</h1>
+<p class="sous">Tire 5 cartes et décide : garder ou mulligan ? Le mulligan renvoie <strong>toute</strong> la main sous le deck, une seule fois.</p>
+<p>Repère : une main est jouable avec au moins 2 personnages de coût 3 ou moins, dont un à 1 ou 2. Le pourquoi est dans la <a href="ecole.html#5-mulligan-et-probabilites">leçon 5</a>.</p>
+<noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+<div id="essai" hidden>
+<div class="reglages"><label>Deck : <select>{options}</select></label>
+<button type="button" data-essai="nouvelle">Nouvelle main</button>
+<button type="button" data-essai="garder">Garder</button>
+<button type="button" data-essai="mulligan">Mulligan</button>
+<button type="button" data-essai="piocher">Piocher</button></div>
+<p class="etat-essai" aria-live="polite"></p><p class="avis-essai" aria-live="polite"></p>
+<ul class="grille main-essai"></ul></div>
+<script type="application/json" id="donnees">{json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="essai.js?v={empreinte(js)}" defer></script>"""
+
+
+def page_antiseche() -> str:
+    """Une feuille A4 par section « ## » de files/antiseche.md ; chaque « ### » est un bloc."""
+    feuilles = []
+    for bloc in (FICHES / "antiseche.md").read_text(encoding="utf-8").split("\n## ")[1:]:
+        titre, *parties = bloc.split("\n### ")
+        sections = "".join(f"<section><h3>{inline(x.splitlines()[0])}</h3>{markdown(x.split(chr(10), 1)[1])}</section>" for x in parties)
+        feuilles.append(f'<article class="feuille antiseche"><h2>{inline(titre.strip())} <small>antisèche</small></h2><div class="colonnes">{sections}</div></article>')
+    return ('<h1>Antisèches</h1><p class="sous">Une page A4 par deck. Le détail est dans les guides : <a href="guide-twilight.html">Twilight</a>, '
+            '<a href="guide-pinkie-pie.html">Pinkie Pie</a>.</p><p><button type="button" class="imprimer" hidden>🖨️ Imprimer ou enregistrer en PDF</button></p>\n'
+            + "\n".join(feuilles))
+
+
 def page_accueil(decks: list, maj: str) -> str:
-    cadres = "".join(f'<div class="cadre"><h3><a href="{slug}.html">{e(d["titre"])}</a></h3><p>{e(d["resume"])}</p>'
-                     f'<p>Version {e(d["version"])} · Story {e(d["story"]["nom"])}</p></div>' for slug, d in decks)
+    cadres = "".join(cadre(f"{slug}.html", d["titre"], f'{d["resume"]} Version {d["version"]}.') for slug, d in decks)
     return f"""<h1>MLP TCG entre amis</h1>
-<p class="sous">Nos decks, nos échanges et ce qu'on apprend sur le My Little Pony Card Game de Kayou (VO anglaise).</p>
+<p class="sous">Nos decks, nos échanges et comment mieux jouer au My Little Pony Card Game de Kayou (VO anglaise).</p>
 <p class="bandeau"><strong>Jamais joué ?</strong> Commence par <a href="debuter.html">Débuter</a> : le jeu en 3 phrases et ta première partie pas à pas.</p>
-<h2>Apprendre à jouer</h2>
+<h2>Mieux jouer</h2>
 <div class="cadres">
-<div class="cadre"><h3><a href="aide-de-jeu.html">Aide de jeu</a></h3><p>2 pages à imprimer, avec des schémas.</p></div>
-<div class="cadre"><h3><a href="faq.html">Questions fréquentes</a></h3><p>Les réponses aux doutes qu'on a en pleine partie.</p></div>
-<div class="cadre"><h3><a href="regles.html">Règles</a></h3><p>Le détail, avec le vocabulaire et les numéros du règlement officiel.</p></div>
+{cadre("ecole.html", "École de stratégie", "Six leçons courtes, avec des exercices.")}
+{cadre("strategie.html", "Les 6 poneys", "Comment chacun gagne, et comment le battre.")}
+{cadre("face-a-face.html", "Twilight contre Pinkie Pie", "Le duel de nos deux decks.")}
+{cadre("essai.html", "Main d'essai", "Tire 5 cartes : garder ou mulligan ?")}
 </div>
 <h2>Nos decks et nos cartes</h2>
 <div class="cadres">{cadres}
-<div class="cadre"><h3><a href="echanges.html">Échanges</a></h3><p>Cartes recherchées et cartes à échanger, avec les visuels.</p></div>
-<div class="cadre"><h3><a href="extensions.html">Extensions</a></h3><p>Ce qui est sorti en anglais, et les cartes à viser pour nos decks.</p></div>
-<div class="cadre"><h3><a href="ressources.html">Ressources</a></h3><p>Outils, vidéos, guides et ce que disent les listes de tournoi.</p></div>
+{cadre("antiseche.html", "Antisèches", "Une page A4 par deck, à imprimer.")}
+{cadre("echanges.html", "Échanges", "Cartes recherchées et cartes à échanger, avec les visuels.")}
+</div>
+<h2>Apprendre les règles</h2>
+<div class="cadres">
+{cadre("aide-de-jeu.html", "Aide de jeu", "2 pages à imprimer, avec des schémas.")}
+{cadre("faq.html", "Questions fréquentes", "Les réponses aux doutes qu'on a en pleine partie.")}
+{cadre("regles.html", "Règles", "Le détail, avec les numéros du règlement officiel.")}
+{cadre("extensions.html", "Extensions", "Ce qui est sorti en anglais, et les cartes à viser.")}
+{cadre("ressources.html", "Ressources", "Outils, vidéos, guides et decklists de tournoi.")}
 </div>
 <p>Dernière mise à jour : {maj}.</p>"""
 
@@ -511,10 +677,14 @@ def main() -> None:
     decks = [(slug, json.loads((ASSETS / f).read_text(encoding="utf-8"))) for slug, f in DECKS]
     listes = [(ancre, titre, json.loads((ASSETS / f).read_text(encoding="utf-8"))) for f, ancre, titre in ECHANGES]
     extensions = json.loads((ASSETS / "extensions.json").read_text(encoding="utf-8"))
+    poneys = json.loads((ASSETS / "listes-tournoi.json").read_text(encoding="utf-8"))
+    essais = [(cle, nom, json.loads((ASSETS / f).read_text(encoding="utf-8"))) for cle, nom, f in ESSAIS]
     images = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
-    manquants = sorted(i for i in ids_utilises([d for _, d in decks], [l for _, _, l in listes] + extensions) if str(i) not in images)
+    manquants = sorted(i for i in ids_utilises([d for _, d in decks], [l for _, _, l in listes] + extensions
+                                                      + list(poneys.values()) + [{"cartes": cartes_deck(d)} for d in [*(x for _, x in decks), *(x for _, _, x in essais)]]) if str(i) not in images)
 
-    fichiers = ["index.html", *[f"{s}.html" for s, _ in decks], "echanges.html", "aide-de-jeu.html", *[f"{s}.html" for s, _, _ in PAGES_MD], "style.css", "site.js"]
+    fichiers = ["index.html", "decks.html", *[f"{s}.html" for s, _ in decks], "strategie.html", *[f"poney-{s}.html" for s in poneys],
+                "essai.html", "antiseche.html", "essai.js", "echanges.html", "aide-de-jeu.html", *[f"{s}.html" for s, _, _ in PAGES_MD], "style.css", "site.js"]
     for i in manquants:
         print(f"adresse d'image à lire : https://ponyrec.net/cards/{i}")
     print(f"écriture : {', '.join('docs/' + f for f in fichiers)}" + (", assets/ponyrec-images.json" if manquants else ""))
@@ -522,8 +692,8 @@ def main() -> None:
         print("(simulation : rien n'a été demandé à PonyRec ni écrit)")
         return
 
-    for i in manquants:
-        images[str(i)] = url_image(i)
+    with ThreadPoolExecutor(6) as pool:                          # quelques fiches à la fois, pour ne pas charger PonyRec
+        images.update(zip(map(str, manquants), pool.map(url_image, manquants)))
     if manquants:
         CACHE.write_text(json.dumps(dict(sorted(images.items(), key=lambda x: int(x[0]))), indent=1) + "\n", encoding="utf-8")
 
@@ -534,7 +704,14 @@ def main() -> None:
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")       # GitHub Pages sert les fichiers tels quels
     (DOCS / "index.html").write_text(page("Accueil", "index.html", page_accueil(decks, maj), maj), encoding="utf-8")
     for slug, d in decks:
-        (DOCS / f"{slug}.html").write_text(page(d["titre"], f"{slug}.html", page_deck(d, images), maj, d["resume"]), encoding="utf-8")
+        (DOCS / f"{slug}.html").write_text(page(d["titre"], f"{slug}.html", page_deck(slug, d, images), maj, d["resume"]), encoding="utf-8")
+    (DOCS / "essai.js").write_text((ASSETS / "essai.js").read_text(encoding="utf-8"), encoding="utf-8")
+    for f, titre, corps in [("decks.html", "Nos decks", page_decks(decks)), ("strategie.html", "Stratégie", page_strategie(poneys)),
+                            ("essai.html", "Main d'essai", page_essai(essais, images)), ("antiseche.html", "Antisèches", page_antiseche())]:
+        (DOCS / f).write_text(page(titre, f, corps, maj), encoding="utf-8")
+    for slug, v in poneys.items():
+        (DOCS / f"poney-{slug}.html").write_text(page(v["nom"], f"poney-{slug}.html", page_poney(slug, v, images), maj,
+                                                      f'{v["nom"]} : comment elle gagne, comment la battre, et une liste de tournoi.'), encoding="utf-8")
     (DOCS / "echanges.html").write_text(page("Échanges", "echanges.html", page_echanges(listes, images), maj), encoding="utf-8")
     (DOCS / "aide-de-jeu.html").write_text(page("Aide de jeu", "aide-de-jeu.html", page_aide(), maj), encoding="utf-8")
     for slug, f, titre in PAGES_MD:
