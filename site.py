@@ -5,7 +5,8 @@ Usage : python3 -I site.py [--dry-run]
 
 Étapes :
   1. lit les decklists (assets/deck-*.json), les listes wanted / trade (assets/*.json)
-     les fiches Markdown (files/*.md) et l'aide de jeu (assets/aide-de-jeu.html) ;
+     les fiches Markdown (files/*.md), l'aide de jeu (assets/aide-de-jeu.html)
+     et les cartes repérées dans les extensions (assets/extensions.json) ;
   2. complète le cache assets/ponyrec-images.json : pour chaque ID PonyRec sans adresse d'image,
      lit la balise og:image de https://ponyrec.net/cards/<id> (aucune image n'est téléchargée) ;
   3. écrit docs/*.html, docs/style.css et docs/site.js (aperçu des cartes en grand, copie des listes).
@@ -45,10 +46,11 @@ REPLIS = [("Banc", "banc", "Banc (cartes en réserve)"),
           ("Version visée", "v2", "Version visée (v2, après achats)"),
           ("Liste d'achats", "achats", "Liste d'achats")]
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions fréquentes"),
-            ("regles", "regles.md", "Règles"), ("ressources", "ressources.md", "Ressources")]
-SOMMAIRES = {"faq", "regles"}                    # pages longues : sommaire des sections « ## »
+            ("regles", "regles.md", "Règles"), ("extensions", "extensions.md", "Extensions"),
+            ("ressources", "ressources.md", "Ressources")]
+SOMMAIRES = {"faq", "regles", "extensions", "ressources"}                    # pages longues : sommaire des sections « ## »
 MENU = [("index.html", "Accueil"), ("twilight.html", "Twilight"), ("pinkie-pie.html", "Pinkie Pie"),
-        ("echanges.html", "Échanges"), ("debuter.html", "Apprendre"), ("ressources.html", "Ressources")]
+        ("echanges.html", "Échanges"), ("extensions.html", "Extensions"), ("debuter.html", "Apprendre"), ("ressources.html", "Ressources")]
 # Pages regroupées sous « Apprendre » (2e ligne de menu)
 APPRENDRE = [("debuter.html", "Débuter"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"), ("faq.html", "FAQ")]
 
@@ -61,6 +63,7 @@ DESCRIPTIONS = {
     "aide-de-jeu.html": "Les règles en 2 pages A4 avec des schémas, à imprimer ou à lire sur téléphone.",
     "regles.html": "Les règles détaillées en français, avec les numéros du règlement officiel.",
     "faq.html": "Les réponses aux questions qu'on se pose en jouant, vérifiées dans le règlement officiel.",
+    "extensions.html": "Les extensions sorties en anglais, et les cartes à viser pour nos decks.",
     "ressources.html": "Vidéos, guides, outils et decklists de tournoi.",
 }
 
@@ -179,7 +182,7 @@ def section(md: str, debut: str) -> str:
 
 def tuile(c: dict, images: dict, details: bool = False) -> str:
     pid = c.get("ponyrec")
-    qte = f'<span class="qte">×{c["qte"]}</span>' if c.get("qte", 1) > 1 or details else ""
+    qte = f'<span class="qte">×{c["qte"]}</span>' if c.get("qte", 1) > 1 or (details and "qte" in c) else ""
     if pid and str(pid) in images:
         visuel = f'<img src="{e(images[str(pid)])}" alt="{e(c["nom"])} {e(c["num"])}" loading="lazy">'
         visuel = f'<a href="https://ponyrec.net/cards/{pid}" title="Agrandir la carte">{visuel}</a>'
@@ -320,7 +323,7 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 #apercu img { display: block; max-width: 100%; max-height: 68vh; margin: 0 auto 10px; border-radius: 12px; }
 #apercu p { margin: 4px 0; }
 .commandes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 12px; }
-@media (max-width: 700px) { header { position: static; } h2, h3, details { scroll-margin-top: 12px; } }
+@media (max-width: 700px) { header { position: static; padding: 12px 14px; } header nav { gap: 4px 0; } header nav a { padding: 4px 9px; font-size: .94em; } h2, h3, details { scroll-margin-top: 12px; } }
 .feuille { background: #fff; color: #111; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 900px; font-size: 14px; line-height: 1.4; }
 .feuille h2, .feuille h3 { color: #8e1450; margin: 0 0 6px; }
 .feuille h2 { border-color: #8e1450; margin-bottom: 8px; }
@@ -467,6 +470,11 @@ def page_echanges(listes: list, images: dict) -> str:
     return "\n".join(corps)
 
 
+def cartes_extensions(groupes: list, images: dict) -> str:
+    """Grilles de cartes ajoutées sous le texte de files/extensions.md."""
+    return "\n".join(f'<h2 id="{g["ancre"]}">{e(g["titre"])}</h2><p>{e(g["intro"])}</p>{grille(g["cartes"], images, details=True)}' for g in groupes)
+
+
 def page_aide() -> str:
     """Feuille A4 recto verso : le fragment assets/aide-de-jeu.html, avec ses schémas SVG."""
     return ('<h1>Aide de jeu</h1><p class="sous">Les règles essentielles en 2 pages A4, à imprimer recto verso. Le détail est dans '
@@ -489,6 +497,7 @@ def page_accueil(decks: list, maj: str) -> str:
 <h2>Nos decks et nos cartes</h2>
 <div class="cadres">{cadres}
 <div class="cadre"><h3><a href="echanges.html">Échanges</a></h3><p>Cartes recherchées et cartes à échanger, avec les visuels.</p></div>
+<div class="cadre"><h3><a href="extensions.html">Extensions</a></h3><p>Ce qui est sorti en anglais, et les cartes à viser pour nos decks.</p></div>
 <div class="cadre"><h3><a href="ressources.html">Ressources</a></h3><p>Outils, vidéos, guides et ce que disent les listes de tournoi.</p></div>
 </div>
 <p>Dernière mise à jour : {maj}.</p>"""
@@ -501,8 +510,9 @@ def main() -> None:
 
     decks = [(slug, json.loads((ASSETS / f).read_text(encoding="utf-8"))) for slug, f in DECKS]
     listes = [(ancre, titre, json.loads((ASSETS / f).read_text(encoding="utf-8"))) for f, ancre, titre in ECHANGES]
+    extensions = json.loads((ASSETS / "extensions.json").read_text(encoding="utf-8"))
     images = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
-    manquants = sorted(i for i in ids_utilises([d for _, d in decks], [l for _, _, l in listes]) if str(i) not in images)
+    manquants = sorted(i for i in ids_utilises([d for _, d in decks], [l for _, _, l in listes] + extensions) if str(i) not in images)
 
     fichiers = ["index.html", *[f"{s}.html" for s, _ in decks], "echanges.html", "aide-de-jeu.html", *[f"{s}.html" for s, _, _ in PAGES_MD], "style.css", "site.js"]
     for i in manquants:
@@ -530,7 +540,11 @@ def main() -> None:
     for slug, f, titre in PAGES_MD:
         md = (FICHES / f).read_text(encoding="utf-8")
         liens = [(identifiant(t), t) for t in re.findall(r"^## (.*)", md, re.M)] if slug in SOMMAIRES else []
-        corps = f"<h1>{e(titre)}</h1>\n" + (sommaire(liens) if liens else "") + markdown(md)
+        ajout = ""
+        if slug == "extensions":
+            liens += [(g["ancre"], g["titre"]) for g in extensions]
+            ajout = "\n" + cartes_extensions(extensions, images)
+        corps = f"<h1>{e(titre)}</h1>\n" + (sommaire(liens) if liens else "") + markdown(md) + ajout
         (DOCS / f"{slug}.html").write_text(page(titre, f"{slug}.html", corps, maj), encoding="utf-8")
     print(f"ok : {DOCS}/index.html")
 

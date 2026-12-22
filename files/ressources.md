@@ -1,16 +1,20 @@
 # Ressources MLP TCG
 
-Relevé le 2026-12-12. Contenu compétitif en anglais encore rare : la scène tournoi la plus active et la mieux documentée est en **Thaïlande**, qui a 2 à 3 extensions d'avance sur la VO anglaise en France.
+Mis à jour le 2026-12-22. Le contenu de tournoi en anglais reste rare : la scène la mieux documentée que j'ai trouvée est en **Thaïlande**.
 
 ## Outils
 
 | Ressource | Ce qu'on y trouve |
 |---|---|
 | [DreamTCG](https://dreamtcg.vercel.app/) | Outil fan gratuit (thaï / anglais) : deck builder, bibliothèque de cartes, simulateur contre une IA, ouverture de boosters virtuels, wishlist, règles |
-| [DreamTCG – Top Decks](https://dreamtcg.vercel.app/topdecks/) | Decklists du top 4 à 8 des tournois thaïlandais (juillet → novembre 2026), avec bouton « Open in Deck Builder » |
+| [DreamTCG – Top Decks](https://dreamtcg.vercel.app/topdecks/) | Decklists du top 4 à 8 des tournois thaïlandais (juillet → décembre 2026), avec bouton « Open in Deck Builder » |
 | [DreamTCG – Meta](https://dreamtcg.vercel.app/meta/) | Cartes les plus jouées par saison |
 | [PonyRec](https://ponyrec.net/) | Base de cartes, deck builder, visuels |
 | [Wiki fan Miraheze](https://kayoumylittleponycardgame.miraheze.org/wiki/BP01_set_list) | Texte exact des cartes, IDs PonyRec, versions alternatives « ※ » |
+
+## Jouer en ligne
+
+Pour une partie à distance, le [wiki fan](https://kayoumylittleponycardgame.miraheze.org/wiki/Ways_to_play) liste les solutions, dont un mod gratuit pour Tabletop Simulator avec les cartes anglaises : [Complete Card Collection English](https://steamcommunity.com/sharedfiles/filedetails/?id=3664974016). Le jeu Tabletop Simulator est payant sur Steam. Je ne l'ai pas testé.
 
 ## Apprendre les règles
 
@@ -24,10 +28,12 @@ Pour un débutant, dans cet ordre (vidéos repérées le 2026-12-16, pas encore 
 
 ## Vidéos
 
-- [Flutterguy](https://www.youtube.com/@Flutterguyish/videos) : chaîne anglophone, 2 chapitres d'avance sur la France. Deck profiles, gameplay commenté, courts formats sur la construction (combien de Scènes, quelles Story, combien d'exemplaires), conseils d'achat de boosters. Il a aussi une chaîne « How to Play MLP ».
+- [Flutterguy](https://www.youtube.com/@Flutterguyish/videos) : chaîne anglophone, plusieurs vidéos par semaine. Deck profiles, gameplay commenté, courts formats sur la construction (combien de Scènes, quelles Story, combien d'exemplaires), conseils d'achat de boosters. Il a aussi une chaîne « How to Play MLP ».
+  - [Testing Philomena in My Twilight Sparkle Deck!](https://www.youtube.com/watch?v=e1yLin9jN5M) (2026-12-22) : partie commentée, 18 min
+  - [The BEST Card Ratios for Your My Little Pony Deck!](https://www.youtube.com/watch?v=vtpubCSyAAw) (2026-12-15) : combien de personnages, d'Événements et d'Objets, 17 min
   - [I Made a Twilight Sparkle Deck With High Inspo!](https://www.youtube.com/watch?v=790vWW9T4bo) (2026-12-02)
   - [2-0 vs 2-0! Fluttershy vs Applejack](https://www.youtube.com/watch?v=s0iPDCaFsg0) : gameplay complet
-  - [Which Booster Set Should You Buy to Upgrade Your Deck?](https://www.youtube.com/watch?v=JwBVn2P2dGQ)
+  - [Which My Little Pony Booster Set Should You Buy to Upgrade Your Deck?](https://www.youtube.com/watch?v=JwBVn2P2dGQ) (2026-12-08)
   - Shorts utiles pour débutants : [Main Deck](https://www.youtube.com/watch?v=Ffu_lUePfZk), [copies](https://www.youtube.com/watch?v=OSuyG1BXAgI), [Story](https://www.youtube.com/watch?v=oc-Z0Tupbf4), [Scènes](https://www.youtube.com/watch?v=nwQC9rsRFTE), [Main Character](https://www.youtube.com/watch?v=xsQCBbh02Mg)
   - Flux RSS de la chaîne (à mettre dans un lecteur RSS) : `https://www.youtube.com/feeds/videos.xml?channel_id=UCtvNwIdziqSDFBgN-e7ZV_Q`
 
@@ -40,20 +46,26 @@ Pour un débutant, dans cet ordre (vidéos repérées le 2026-12-16, pas encore 
 
 ## Ce que disent les listes de tournoi (DreamTCG)
 
-À lire avec prudence : les listes thaïes utilisent des cartes de BP02 à BP04 (saisons Discord!, Trick or Treat!, Hearth's Warming Eve) qui ne sont pas encore sorties en VO chez moi. Seules les cartes BP01 / SD01 sont transposables tout de suite.
+Relevé le 2026-12-22 sur les 34 decks de décembre publiés par [DreamTCG](https://dreamtcg.vercel.app/meta/), tournois et communauté confondus. C'est un petit échantillon, surtout thaïlandais : il donne une tendance, pas une vérité.
 
-**Twilight** (Acare, 2e au Maruya #47 et à la BCC Special Round ; « Twilight No plan », 4e en septembre) :
-- Story : The Ticket Master, comme mon deck. Main Character BP01-RR01.
-- Cœur commun aux 3 listes : **4 Twilight BP01-CR01**, **3-4 BP01-CR07**, **4 BP01-U01**, **4 Found Scroll BP01-SPR21**, **2-4 Deliver letters BP01-SPR03**, **4 Twilight SD01A-U01**, **4 Twilight SD01A-C02**.
-- **4 Trixie BP01-SR14** (2/3, Pre-plan : retire un personnage adverse de coût 3 ou moins) dans 2 listes sur 3. Le wiki la décrit comme la carte personnage la plus jouée. **Attention :** l'effet ne marche que si l'adversaire la retire de l'histoire en tant que Plan ; avec 4 exemplaires, il y a environ 29 % de chances d'en avoir au moins une parmi les 4 Plans. Jouée de la main, c'est une 2/3 sans effet.
-- Retraits en plus : Time for Clean-up! BP01-SPR02, Wire Accident BP01-SPR10 (retire un coût 3 ou moins si l'adversaire a plus de Plans).
-- Peu ou pas d'Owlowiscious ni de Spike : le plan est « Événements en défausse + retraits », pas le moteur Owlowiscious.
+| Main Character | Part des 34 decks |
+|---|---|
+| Rainbow Dash | 32 % |
+| Applejack | 26 % |
+| Twilight Sparkle | 24 % |
+| Fluttershy | 15 % |
+| Rarity | 3 % |
+| Pinkie Pie | aucun deck |
 
-**Pinkie Pie** (TanakaTerm et paradoz, 1er à 3e en juillet ; ces listes datent d'avant BP03) :
-- Story Party of One (BP01-C33 à C36), Main Character SD01-RR03, 15 Sugarcube Corner : comme mon deck.
-- **4 Pinkie SD01C-SR01**, **4 SD01C-U01**, **4 Balloon SD01C-SPR04**, **3-4 Instrument Set SD01C-SPR02** : confirme le plan Objets de mon deck.
-- Le reste vient surtout de BP02 (non sorti en VO chez moi).
+**Twilight** marche bien : Acare finit 2e le 27 novembre, puis encore 2e le 13 décembre au KK Card Battle.
+- Le cœur du deck, présent dans 7 decks Twilight sur 8 : **4 BP01-CR01**, **4 BP01-U01**, **4 SD01A-U01**, **3-4 BP01-CR07**, **3-4 Found Scroll BP01-SPR21**, **2-3 Deliver letters BP01-SPR03**. Ce sont toutes des cartes des starters ou de Fantasy Wonderland.
+- La Story la plus jouée est The Ticket Master, comme dans mon deck.
+- Les retraits : Time for Clean-up! BP01-SPR02, Wire Accident BP01-SPR10 et Crisis Incoming BP04-SPR20.
+- Trixie BP01-SR14, que j'avais notée le 12 décembre, n'est plus dans les 2 listes récentes d'Acare. Elle n'est donc plus une priorité.
+
+**Pinkie Pie** n'est pas à la mode en ce moment. Ses derniers bons résultats que j'ai relevés datent de juillet (TanakaTerm, 2e), avec Party of One et 15 Sugarcube Corner comme mon deck. Entre amis, ça ne change rien.
 
 **Pistes pour mes decks** (à tester, rien d'acheté) :
-- Twilight : remettre les **4 BP01-U01** (les listes de tournoi les jouent, alors que la v1.1 les sort), et viser **Trixie BP01-SR14** et **Wire Accident BP01-SPR10** dans les achats.
-- Pinkie : passer à **4 SD01C-SR01** si j'en trouve 2 de plus ; Trixie SR14 marche aussi (carte neutre).
+- Twilight : remettre mes BP01-U01, et passer SD01A-U01 à 4.
+- Pinkie Pie : 4 SD01C-SR01 si j'en trouve 2 de plus.
+- Les cartes des nouvelles extensions sont sur la page [Extensions](extensions.html).

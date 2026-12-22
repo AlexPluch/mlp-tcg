@@ -70,7 +70,8 @@ Ordre : gauche, milieu, droite **du premier joueur**, quel que soit le joueur do
 | Inspo Boost | Bonus donné par une Scène face visible pendant un Contact : on la retourne face cachée. Elle peut encore payer des coûts, mais ne donne plus de bonus |
 | Explore | Effet d'une Scène pendant la Main Phase, qu'on paie en la retournant face cachée |
 | Adorn | Attacher un Objet à un personnage |
+| Treat, Present | Jetons posés sur un personnage, voir [Extensions](extensions.html) |
 
 ## À venir : règles v2.0
 
-Une version 2.0, encore en test, accompagnera les extensions SD02 et BP05 ([page du wiki](https://kayoumylittleponycardgame.miraheze.org/wiki/Rules_v2.0.0)). Elle permettrait notamment de remplacer un personnage déjà posé. Nos decks se jouent avec la v1.3.0.
+Au 22 décembre 2026, la v1.3.0 est toujours la dernière version anglaise que j'ai trouvée. Une version 2.0, encore en test en chinois, est annoncée par le wiki fan avec les extensions SD02 et BP05 ([page du wiki](https://kayoumylittleponycardgame.miraheze.org/wiki/Rules_v2.0.0)). Elle permettrait notamment de remplacer un personnage déjà posé. Nos decks se jouent avec la v1.3.0.

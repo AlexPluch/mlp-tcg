@@ -7,6 +7,7 @@
 | Fichier | Rôle |
 |---|---|
 | `files/debuter.md`, `files/faq.md` | Parcours pour un nouveau joueur ; questions fréquentes |
+| `files/extensions.md`, `assets/extensions.json` | Extensions sorties en anglais ; cartes à viser pour les 2 decks (grilles de la page Extensions) |
 | `files/regles.md` | Résumé des règles de construction et de jeu, vocabulaire des cartes |
 | `files/deck-twilight.md` | Deck Twilight : version v1.1 montée (v1 + 3 changements), banc, version v2 visée, liste d'achats, conseils de jeu |
 | `files/deck-pinkie-pie.md` | Deck Pinkie Pie (Objets) : version v1 proposée, banc, liste d'achats, conseils de jeu, points à vérifier |
@@ -56,6 +57,10 @@
   - Aide de jeu A4 recto verso (`assets/aide-de-jeu.html`, page du site, `output/aide-de-jeu.pdf`), schémas SVG dessinés pour l'occasion.
   - Règles vérifiées sur le règlement officiel v1.3.0. Conseils corrigés : Pre-plan ne se déclenche que quand la carte est retirée en tant que Plan (Pinkie SD01-GR03, Twilight BP01-SR01, Trixie BP01-SR14) ; le vainqueur d'un Contact ne fait pas d'action ; Intervene débloque mon histoire mais ne ralentit pas l'adversaire ; l'Inspiration est en bas à droite.
   - Site : pages Débuter (`files/debuter.md`) et FAQ (`files/faq.md`, réponses avec les numéros du règlement officiel), regroupées avec l'aide de jeu et les règles sous « Apprendre » ; balises `og:` pour l'aperçu des liens dans Discord.
+- **2026-12-22 :** passe complète sur le site (225 liens externes contrôlés, tous valides).
+  - Page Extensions : BP02 Discord!!!, BP03 Nightmare Night et BP04 Hearth's Warming Eve existent en anglais (l'ancienne page Ressources disait le contraire) ; The Coronation annoncée pour le 2027-02-19. En France, seul Fantasy Wonderland trouvé en boutique en ligne.
+  - Ressources : statistiques DreamTCG de décembre (34 decks), 2 vidéos récentes, jeu en ligne. FAQ : Treat / Present et mélange des extensions.
+  - Constat : 7 decks Twilight sur 8 jouent 4 BP01-U01 et 4 SD01A-U01, que la v2 visée retire. Signalé dans la fiche, v2 et listes d'achats non modifiées : à décider.
 - **Prochaine étape :** faire une démo ; poster les 4 images sur Discord ; partager le lien du site avec les copains.
 
 ## Décisions
@@ -81,5 +86,6 @@
 - **Git : le projet passe sous git** (2026-12-12), alors qu'il n'en avait pas, parce que GitHub Pages en a besoin. Dépôt public (Pages gratuit l'exige), donc visuels exclus par le `.gitignore` et affichés depuis PonyRec.
 - **Aide de jeu : page HTML imprimable avec schémas SVG** (2026-12-16), plutôt que des captures de cartes : publiable sans visuel Kayou, nette à l'impression, et le même fichier sert au site et au PDF.
 - **Écartés pour le site** (2026-12-16) : courbe de coût et filtres (peu utiles avec 2 decks), PWA (le site s'affiche déjà bien sur mobile), « Nos parties » tant qu'on ne joue pas régulièrement.
+- **Cartes des nouvelles extensions : des pistes, hors listes d'achats** (2026-12-22), tant que je n'ai ni joué ni décidé d'acheter. PR07 Twilight, jouée en tournoi, n'est pas citée : je ne l'ai trouvée qu'en promo chinoise.
 - **Aperçu Discord sans image :** titre et description seulement, pour ne pas publier de visuel Kayou.
 - **Visuels Kayou/Hasbro** gardés pour un usage perso (listes d'échange), pas pour une publication ou une revente.

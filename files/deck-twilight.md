@@ -77,6 +77,8 @@ Dans la v2, ils prennent la place de 2 Field Reference et de 1 Experience Report
 
 Elle suppose que la liste d'achats ci-dessous est complète.
 
+**À revoir avant d'acheter (2026-12-22) :** cette v2 sort les Twilight SD01A-U01 et ne reprend pas les BP01-U01. Or 7 des 8 decks Twilight de décembre sur [DreamTCG](https://dreamtcg.vercel.app/meta/) jouent les deux en 4 exemplaires. Les achats Found Scroll, CR01 et CR07 restent de bons choix : ils sont dans ces mêmes 7 decks.
+
 | Qté | Carte | Changement par rapport à v1 |
 |---|---|---|
 | 4 | Owlowiscious BP01-SR07 | +1 |

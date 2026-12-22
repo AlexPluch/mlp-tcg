@@ -84,5 +84,11 @@ En général oui : tu fais ce qui est possible et tu ignores le reste (502.1). D
 ### Les cartes brillantes ※ sont-elles différentes ?
 Non, ce sont les mêmes cartes en jeu. Elles comptent ensemble dans la limite de 4 exemplaires (102.1.1).
 
+### L'adversaire pose des jetons Treat ou Present. Comment ça marche ?
+Ce sont les jetons des extensions Nightmare Night et Hearth's Warming Eve ([détail](extensions.html)). Un **Treat** ne fait rien seul : ce sont les cartes qui s'en servent, et un personnage n'en a jamais plus d'un (207.2.1). Un **Present** peut être déballé au début de chaque tour, le tien comme celui de l'adversaire : son effet s'applique, puis il est retiré (207.2.2). Dans les deux cas, le jeton disparaît si le personnage quitte la table.
+
+### Puis-je mélanger des cartes de plusieurs extensions ?
+Oui. Aucune rotation ni liste de cartes bannies n'est annoncée pour la version anglaise au 22 décembre 2026. Il faut seulement respecter les règles de construction : 50 cartes et 4 exemplaires maximum par numéro (102.1).
+
 ### Que se passe-t-il si mon deck est vide ?
 Main Deck vide : tu perds dès que tu dois piocher (104.2). Scene Deck vide : rien de grave, tu n'ajoutes plus de Scène (402.3).

@@ -1,0 +1,26 @@
+[
+ {"ancre": "pistes-twilight", "titre": "Pistes pour Twilight",
+  "intro": "Mon deck met des Événements en défausse, et ces cartes en profitent. Elles sont dans les listes Twilight de tournoi de novembre et décembre, avec au moins un exemplaire.",
+  "cartes": [
+   {"nom": "Twilight Sparkle", "num": "BP02-GR07", "ponyrec": 476, "rarete": "Gold Rare", "cout_insp": "3/4", "effet": "Appear : avec 2 Événements ou plus en défausse, reprends-en un en main"},
+   {"nom": "Twilight Sparkle", "num": "BP02-SR01", "ponyrec": 516, "rarete": "Silver Rare", "cout_insp": "5/5", "effet": "Appear : +1 par Événement en défausse, jusqu'à la fin du tour"},
+   {"nom": "Twilight Sparkle", "num": "BP04-C01", "ponyrec": 688, "rarete": "Common", "cout_insp": "3/4", "effet": "Appear : avec 3 Événements ou plus en défausse, un de tes personnages +3 jusqu'à la fin du tour"},
+   {"nom": "Twilight Sparkle", "num": "BP04-GR01", "ponyrec": 754, "rarete": "Gold Rare", "cout_insp": "5/4", "effet": "Tap, en envoyant un de tes Plans en défausse : retire un personnage adverse"}
+  ]},
+ {"ancre": "pistes-pinkie", "titre": "Pistes pour Pinkie Pie",
+  "intro": "Des cartes qui vont avec mon plan Objets. C'est mon avis d'après leur texte : aucun deck Pinkie Pie n'apparaît dans les 34 listes de décembre sur DreamTCG.",
+  "cartes": [
+   {"nom": "A Sip of Coffee", "num": "BP02-SPR12", "ponyrec": 499, "rarete": "Sapphire Rare", "cout_insp": "Événement, 2", "effet": "Révèle les 5 cartes du dessus, prends un Objet, le reste va sous le deck"},
+   {"nom": "Pinkie Pie", "num": "BP02-SR03", "ponyrec": 518, "rarete": "Silver Rare", "cout_insp": "4/5", "effet": "Appear : révèle les 2 cartes du dessus, prends un Objet, le reste va sous le deck"},
+   {"nom": "Rope Skipping", "num": "BP02-SPR07", "ponyrec": 494, "rarete": "Sapphire Rare", "cout_insp": "Événement, 2", "effet": "Un de tes Earth Ponies qui porte un Objet : +3 jusqu'à la fin du tour"},
+   {"nom": "Party Cart", "num": "BP02-SPR25", "ponyrec": 512, "rarete": "Sapphire Rare", "cout_insp": "Objet, 2", "effet": "+1, et encore +1 par Party Cart en défausse"},
+   {"nom": "Pinkie Pie", "num": "BP04-GR03", "ponyrec": 756, "rarete": "Gold Rare", "cout_insp": "3/4", "effet": "Tap : pioche 1, défausse 1. Se redresse quand tu lui mets un Objet depuis ta main"}
+  ]},
+ {"ancre": "pistes-tous", "titre": "Les retraits que tout le monde joue",
+  "intro": "Ces cartes vont dans n'importe quel deck. Sur les 34 decks de décembre, Crisis Incoming et Deep Sleep sont chacune dans 25, et Discord dans 16.",
+  "cartes": [
+   {"nom": "Crisis Incoming", "num": "BP04-SPR20", "ponyrec": 791, "rarete": "Sapphire Rare", "cout_insp": "Événement, 3", "effet": "Si tu as moins de personnages que l'adversaire : retire un personnage adverse d'Inspiration 6 ou moins"},
+   {"nom": "Deep Sleep", "num": "BP04-SPR18", "ponyrec": 789, "rarete": "Sapphire Rare", "cout_insp": "Événement, 5", "effet": "Retire un personnage adverse, sans condition"},
+   {"nom": "Discord", "num": "BP02-SR08", "ponyrec": 523, "rarete": "Silver Rare", "cout_insp": "6/5", "effet": "Farewell : retire un Plan adverse"}
+  ]}
+]

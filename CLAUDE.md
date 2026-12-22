@@ -18,6 +18,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - `site.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Conseils de jeu », « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
 - FAQ (`files/faq.md`) : `## ` = thème (repris dans le sommaire), `### ` = question ; chaque réponse cite le numéro de la règle officielle quand elle existe.
 - Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `DESCRIPTIONS` et `MENU` ou `APPRENDRE` de `site.py`.
+- Page Extensions : texte dans `files/extensions.md`, cartes dans `assets/extensions.json` (numéro, ID PonyRec et effet vérifiés sur la carte).
 - `docs/` est généré : ne pas le modifier à la main, relancer `site.py`.
 - Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git.
 
