@@ -152,7 +152,7 @@ for (const bouton of document.querySelectorAll('.imprimer')) {
 }
 
 // Page « Cartes en français » : recherche (nom, numéro, effet, sans tenir compte des accents) et filtres, gardés dans l'adresse
-const recherche = document.querySelector('.recherche');
+const recherche = document.querySelector('main > .recherche');   // pas celui de « Ma collection », qui a son propre script
 if (recherche) {
   const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const lignes = [...document.querySelectorAll('.cartes-texte tbody tr')].map(tr => [tr, simple(tr.textContent)]);

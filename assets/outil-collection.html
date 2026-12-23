@@ -1,0 +1,33 @@
+<p class="sous">Note tes cartes du chapitre 1 : la page te dit quels decks tu peux monter, ce qu'il te manque et ce que tu peux échanger.</p>
+<noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+<div id="collection" hidden>
+<p class="bilan" aria-live="polite"></p>
+<div class="filtres onglets"><button type="button" data-onglet="cartes">Mes cartes</button> <button type="button" data-onglet="decks">Decks possibles</button> <button type="button" data-onglet="echanges">Échanges</button></div>
+<section data-vue="cartes">
+<h2>J'ai ce starter</h2>
+<p>Un bouton ajoute d'un coup les 70 cartes de la boîte. Touche-le deux fois si tu l'as en double.</p>
+<div class="starters"></div>
+<details class="coller"><summary>Coller une liste de cartes</summary><p><label for="liste-collection">Une carte par ligne, avec sa quantité et son numéro. Elles s'ajoutent à ta collection.</label></p>
+<textarea id="liste-collection" rows="5" spellcheck="false" placeholder="2x Gummy (SD01C-SR02)&#10;1x BP01-CR07"></textarea>
+<p><button type="button" data-c="coller">Ajouter ces cartes</button></p></details>
+<h2>Carte par carte</h2>
+<form class="recherche" role="search">
+<label>Chercher <input name="q" type="search" placeholder="Gummy, BP01-CR…" autocomplete="off"></label>
+<label>Afficher <select name="etat"><option value="">Toutes</option><option value="ai">Celles que j'ai</option><option value="pas">Celles qui me manquent</option></select></label>
+<label>Groupe <select name="groupe"><option value="">Tous</option></select></label>
+<label>Rareté <select name="rarete"><option value="">Toutes</option></select></label>
+</form>
+<p class="compte" aria-live="polite"></p>
+<div class="cases"></div>
+</section>
+<section data-vue="decks" hidden><p>Les six decks du chapitre 1 proposés sur ce site, du plus avancé au moins avancé. Chaque deck est compté seul : une carte commune à deux decks compte pour les deux.</p><div class="faisables"></div></section>
+<section data-vue="echanges" hidden><h2>Les decks que tu veux garder montés</h2><p>Coche-les : leurs cartes sont mises de côté, chacun avec ses propres exemplaires.</p><div class="voulus"></div>
+<p><label class="case"><input type="checkbox" name="quatre"> Garder aussi un jeu complet du reste (4 exemplaires de chaque carte, 15 de chaque Scène)</label></p>
+<div class="listes-echange"></div></section>
+<div class="message"><p class="avis" role="status"></p><button type="button" data-c="retour" class="discret">Annuler</button></div>
+<div class="reglages sauvegarde"><button type="button" data-c="retour" class="discret" disabled>Annuler le dernier geste</button> <button type="button" data-c="exporter" class="discret">Sauvegarder dans un fichier</button> <button type="button" data-c="importer" class="discret">Reprendre une sauvegarde</button> <button type="button" data-c="vider" class="discret">Vider la collection</button><input type="file" accept=".json,application/json" class="fichier-collection" aria-label="Fichier de sauvegarde de la collection" hidden></div>
+</div>
+<h2>Bon à savoir</h2>
+<ul><li>Ta collection reste dans ce navigateur : pas de compte, rien n'est envoyé. Sauvegarde-la dans un fichier pour la garder ou changer d'appareil.</li>
+<li>Une version Shining (※) se joue comme la carte de base : compte-la avec elle.</li>
+<li>La page connaît le chapitre 1 : les 6 starters, Fantasy Wonderland et les promos. Les autres extensions n'y sont pas encore.</li></ul>

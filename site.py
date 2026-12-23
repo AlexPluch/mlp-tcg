@@ -50,7 +50,7 @@ ESSAIS = [(s, f"{nom} (chapitre 1)", f"decks-chapitre1.json#{s}") for s, nom in
 # Guides qui ont une version chapitre 1 (assets/decks-chapitre1.json)
 CHAPITRE_1 = ["rainbow-dash", "applejack", "fluttershy", "rarity", "twilight-sparkle", "pinkie-pie"]
 # Outils interactifs : assets/outil-<slug>.html (texte) et .js, sans donnée envoyée nulle part
-OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact"), ("quiz", "Quel poney es-tu ?")]
+OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact"), ("quiz", "Quel poney es-tu ?"), ("collection", "Ma collection")]
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions fréquentes"),
             ("regles", "regles.md", "Règles"), ("lexique", "lexique.md", "Lexique anglais-français"),
             ("meta", "meta.md", "La méta du My Little Pony TCG"), ("competition", "competition.md", "Guide de la compétition"),
@@ -67,7 +67,7 @@ MENU = [("index.html", "Accueil", []),
                                        ("faq.html", "FAQ"), ("lexique.html", "Lexique"), ("ressources.html", "Ressources")]),
         ("meta.html", "Decks et méta", [("meta.html", "Méta"), ("strategie.html", "Guides de deck"), ("ecole.html", "École"), ("essai.html", "Main d'essai"), ("analyse.html", "Analyseur")]),
         ("competition.html", "Compétition", [("competition.html", "Guide"), ("videos.html", "Vidéos"), ("tournoi.html", "Organiser"), ("partie.html", "Compagnon"), ("defi.html", "Défi du jour")]),
-        ("cartes.html", "Cartes", [("cartes.html", "Cartes en français"), ("stories-scenes.html", "Histoires et Scènes"), ("raretes.html", "Raretés"),
+        ("cartes.html", "Cartes", [("cartes.html", "Cartes en français"), ("collection.html", "Ma collection"), ("stories-scenes.html", "Histoires et Scènes"), ("raretes.html", "Raretés"),
                                    ("extensions.html", "Extensions")]),
         ("starters.html", "Acheter", [("starters.html", "Les 6 starters"), ("acheter.html", "Acheter en France")])]
 
@@ -93,6 +93,7 @@ TITRES = {
     "quiz.html": "Quel poney es-tu ? Quiz My Little Pony TCG",
     "defi.html": "Défi du jour My Little Pony TCG : les Inspo Boost",
     "cartes.html": "Cartes My Little Pony TCG en français : liste chapitre 1",
+    "collection.html": "Ma collection My Little Pony TCG : decks et échanges",
     "stories-scenes.html": "Histoires et Scènes du My Little Pony TCG",
     "raretes.html": "Raretés My Little Pony TCG : codes et chances en booster",
     "extensions.html": "Extensions My Little Pony TCG : liste et dates de sortie",
@@ -120,6 +121,7 @@ DESCRIPTIONS = {
     "quiz.html": "Six questions sur ta façon de jouer pour trouver ton deck au My Little Pony TCG : Twilight, Rainbow Dash, Fluttershy, Applejack, Rarity ou Pinkie Pie.",
     "defi.html": "Chaque jour, trois Contacts à résoudre contre un adversaire parfait. Entraîne-toi à dépenser tes Inspo Boost au bon moment.",
     "cartes.html": "Les 257 personnages, Événements et Objets des starters et de Fantasy Wonderland, avec leur effet en français. Filtres par coût, type, poney et rareté.",
+    "collection.html": "Note tes cartes My Little Pony TCG et vois quels decks tu peux monter, ce qu'il te manque et tes doubles à échanger. Gratuit, sans compte.",
     "stories-scenes.html": "Les 12 histoires et les 12 Scènes du premier chapitre, leurs effets en français, et laquelle choisir pour ton deck.",
     "raretes.html": "C, U, SPR, ER, SR, GR, CR, RR et Shining : ce que veut dire chaque code, et les chances de les trouver en booster.",
     "extensions.html": "Fantasy Wonderland, Discord, Nightmare Night, Hearth's Warming Eve, The Coronation : dates, nouveautés et cartes à connaître.",
@@ -534,7 +536,7 @@ for (const bouton of document.querySelectorAll('.imprimer')) {
 }
 
 // Page « Cartes en français » : recherche (nom, numéro, effet, sans tenir compte des accents) et filtres, gardés dans l'adresse
-const recherche = document.querySelector('.recherche');
+const recherche = document.querySelector('main > .recherche');   // pas celui de « Ma collection », qui a son propre script
 if (recherche) {
   const simple = t => t.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
   const lignes = [...document.querySelectorAll('.cartes-texte tbody tr')].map(tr => [tr, simple(tr.textContent)]);
@@ -933,6 +935,7 @@ def page_cartes(cartes: list) -> str:
 <p class="sous">Les {len(cartes)} personnages, Événements et Objets du premier chapitre : les 6 starters (SD01), Fantasy Wonderland (BP01) et les promos (PR).</p>
 <p>Les cartes n'existent qu'en anglais. L'effet est résumé en français : en cas de doute, c'est le texte anglais de la carte qui compte. Passe sur un nom, ou touche-le, pour voir la carte.
 <strong>2/4</strong> veut dire coût 2, Inspiration 4. Les mots comme Appear ou Farewell sont dans le <a href="lexique.html">lexique</a>, les Scènes et les histoires sur <a href="stories-scenes.html">leur page</a>.</p>
+<p>Tu veux savoir quel deck tu peux monter avec les tiennes ? Note-les dans <a href="collection.html">Ma collection</a>.</p>
 <form class="recherche" role="search" hidden>
 <label>Chercher <input name="q" type="search" placeholder="pioche, Gummy, BP01-CR…" autocomplete="off"></label>
 <label>Type <select name="type"><option value="">Tous</option>{options([("personnage", "Personnages"), ("evenement", "Événements"), ("objet", "Objets")])}</select></label>
@@ -962,7 +965,7 @@ def page_mentions() -> str:
 <li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a>. Le lecteur est en mode « nocookie », et YouTube sait alors que tu viens de ce site. YouTube peut afficher ses propres publicités dans son lecteur : ce site ne les choisit pas et n'en tire aucun revenu.</li></ul>
 <h2>Ce qui reste sur ton appareil</h2>
 <p>Après ta première visite, ton navigateur garde une copie des pages, pour que le site marche sans réseau. Elle ne contient rien sur toi.</p>
-<p>L'organisateur de tournoi, le compagnon de partie et le défi du jour gardent leurs données dans ton navigateur, pour que tu les retrouves. Rien n'est envoyé. Les boutons « Effacer ce tournoi » et « Vider le carnet » les suppriment, comme l'effacement des données du site dans ton navigateur.</p>
+<p>L'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection gardent leurs données dans ton navigateur, pour que tu les retrouves. Rien n'est envoyé. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » les suppriment, comme l'effacement des données du site dans ton navigateur.</p>
 <p>Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. </p>
 <h2>Droits et marques</h2>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Hasbro ou Kayou. My Little Pony, ses personnages, les visuels et les textes des cartes appartiennent à Hasbro et Kayou. Les prix cités sont relevés à la main et donnés à titre indicatif.</p>"""
@@ -1028,6 +1031,45 @@ def page_outil(slug: str, titre: str, donnees: dict | None = None) -> str:
     return f"<h1>{e(titre)}</h1>\n{texte}{bloc}<script src=\"outil-{slug}.js?v={empreinte(js)}\" defer></script>"
 
 
+def donnees_collection(cartes_1: list, stories: list, starters: dict) -> dict:
+    """Base de « Ma collection » : cartes du chapitre 1 dans l'ordre d'affichage, decks proposés et contenu des starters."""
+    six = [s for s, _, _ in ESSAIS]
+    decks = {s: deck_chapitre_1(s) for s in six}
+    poney = {s: decks[s]["main_character"]["nom"] for s in six}
+    cle = lambda h: "twilight-sparkle" if h["poney"] == "twilight" else h["poney"]
+    base, groupes = {}, []
+
+    def groupe(nom, cartes, t, style="", paysage=False):
+        for c in cartes:
+            base[c["num"]] = {"n": c["nom"], "t": t, "r": re.match(r"(?:.*-)?([A-Z]+)\d+$", c["num"])[1], "id": c.get("ponyrec")}
+        groupes.append({"nom": nom, "cartes": [c["num"] for c in cartes], "style": style, "paysage": paysage})
+    tri = lambda l: sorted(l, key=lambda c: (valeurs(c)[0], c["num"]))
+    persos = [c for c in cartes_1 if c["type"] == "personnage"]
+    for s in six:
+        groupe(poney[s], tri(c for c in persos if c["nom"] == poney[s]), "p", couleurs(s)[8:-1])
+    groupe("Autres personnages", sorted((c for c in persos if c["nom"] not in poney.values()), key=lambda c: (c["nom"], c["num"])), "p")
+    groupe("Événements", tri(c for c in cartes_1 if c["type"] == "evenement"), "e")
+    groupe("Objets", tri(c for c in cartes_1 if c["type"] == "objet"), "o")
+    groupe("Main Characters", [decks[s]["main_character"] for s in six], "m")
+    groupe("Scènes des starters", [decks[s]["scene"] for s in six], "s")
+    groupe("Histoires", [{**c, "nom": f'{h["nom"]}, {c["nom"][0].lower()}{c["nom"][1:]}'} for h in stories for c in h["cartes"]], "h", paysage=True)
+
+    listes, boites = {}, {}
+    for s in six:
+        d = decks[s]
+        l = {d["main_character"]["num"]: 1, d["scene"]["num"]: d["scene"]["qte"], **{c["num"]: 1 for c in d["story"]["cartes"]}}
+        for x in d["sections"]:
+            for c in x["cartes"]:
+                l[c["num"]] = l.get(c["num"], 0) + c["qte"]
+        listes[s] = {"nom": f"deck {poney[s]}", "poney": poney[s], "style": couleurs(s)[8:-1], "liste": l}
+        histoire = next(h for h in stories if cle(h) == s and h["cartes"][0]["num"].startswith("SD"))
+        boites[s] = {d["main_character"]["num"]: 1, d["scene"]["num"]: 15, **{c["num"]: 1 for c in histoire["cartes"]}, **starters[s]["cartes"]}
+    for s, l in [*((s, x["liste"]) for s, x in listes.items()), *boites.items()]:
+        if sum(l.values()) != 70 or (inconnues := set(l) - set(base)):
+            sys.exit(f"Ma collection : liste {s} à revoir, {sum(l.values())} cartes, inconnues : {set(l) - set(base)}")
+    return {"cartes": base, "groupes": groupes, "decks": listes, "starters": boites}
+
+
 def donnees_analyse(cartes_1: list, stories: list, poneys: dict, decks: list, extensions: list) -> dict:
     """Base de l'analyseur : {numéro: {n nom, t type, c coût, i Inspiration, x effet}} et les listes de référence."""
     types = {"personnage": "p", "evenement": "e", "objet": "o", "scene": "s", "story": "h", "mc": "m"}
@@ -1073,7 +1115,7 @@ CHEMINS = [("Apprendre", "#ff7d9c", [("debuter", "Débuter", "le jeu en 3 phrase
                                       ("essai", "Main d'essai", "garder ou mulligan ?"), ("analyse", "Analyseur de deck", "légal ? régulier ?"), ("defi", "Défi du jour", "trois Contacts à résoudre")]),
            ("Jouer en tournoi", "#7cc8f5", [("competition", "Guide de la compétition", "et 10 cas d'arbitrage"), ("tournoi", "Organiser un tournoi", "rondes suisses et chrono"),
                                             ("partie", "Compagnon de partie", "étapes, Plans, statistiques"), ("videos", "Vidéos", "les nôtres et celles des joueurs"), ("meta", "La méta", "en France et ailleurs")]),
-           ("Cartes et achats", "#8fe3a4", [("cartes", "Les cartes en français", "257 effets, avec filtres"), ("stories-scenes", "Histoires et Scènes", "laquelle choisir"), ("raretes", "Raretés", "les chances en booster"),
+           ("Cartes et achats", "#8fe3a4", [("cartes", "Les cartes en français", "257 effets, avec filtres"), ("collection", "Ma collection", "quel deck peux-tu monter ?"), ("stories-scenes", "Histoires et Scènes", "laquelle choisir"), ("raretes", "Raretés", "les chances en booster"),
                                             ("extensions", "Extensions", "sorties et à venir"), ("starters", "Les 6 starters", "lequel prendre"), ("acheter", "Acheter en France", "prix, et cartes à éviter"),
                                             ("ressources", "Ressources", "ailleurs sur le web")])]
 
@@ -1154,7 +1196,8 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     for f, titre, corps in [("strategie.html", "Les guides de deck", page_strategie(poneys)),
                             ("cartes.html", "Les cartes en français", page_cartes(cartes_1)), ("mentions.html", "Mentions légales", page_mentions()),
                             ("videos.html", "Vidéos", page_videos(d["videos"], poneys, mini)),
-                            *((f"{s}.html", n, page_outil(s, n, donnees_analyse(cartes_1, d["stories"], poneys, references, extensions) if s == "analyse" else None)) for s, n in OUTILS),
+                            *((f"{s}.html", n, page_outil(s, n, donnees_analyse(cartes_1, d["stories"], poneys, references, extensions) if s == "analyse" else
+                                                                      donnees_collection(cartes_1, d["stories"], d["starters"]) if s == "collection" else None)) for s, n in OUTILS),
                             ("essai.html", "Main d'essai", page_essai(d["essais"] + (d["essais_coin"] if coin else []), images)),
                             ("aide-de-jeu.html", "Aide de jeu", page_aide())]:
         pages[f] = page(titre, f, corps, maj)

@@ -17,6 +17,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Outils interactifs : `assets/outil-<slug>.html` et `.js` (liste `OUTILS`), données dans `localStorage` seulement. Toute nouvelle donnée gardée ou tout nouveau service externe se déclare dans `page_mentions`.
 - Hors ligne : `assets/sw.js` (modèle rempli par `site.py`, copié dans `docs/sw.js`). Pages : réseau d'abord, copie en secours ; ne pas passer en « copie d'abord », qui bloquerait les visiteurs sur l'ancien domaine. Tout nouveau fichier du site doit être dans `fichiers` (`main`), sinon il n'est pas gardé.
 - Carnet du compagnon : format de sauvegarde `mlp-carnet` version 1. Un champ ajouté se valide dans `lireSauvegarde`, et les anciens fichiers doivent rester lisibles.
+- Ma collection (`assets/outil-collection.*`) : cartes, decks du chapitre 1 et starters viennent de `donnees_collection`, qui refuse une liste qui n'a pas 70 cartes. Données dans `localStorage['mlp-collection']`, fichier `mlp-collection` version 1 : un champ ajouté se valide dans `propre`, et les anciens fichiers doivent rester lisibles.
 - Vidéos (`assets/videos.json`) : lecteur YouTube chargé au clic, jamais de fichier ni d'extrait copié. Un minutage se vérifie dans la vidéo ou ses sous-titres. Ne pas dévoiler le gagnant.
 - Mini-vidéos : uniquement nos textes et nos chiffres. Pas de visuel Kayou, pas d'extrait d'une autre chaîne ; citer la chaîne et la minute.
 - Aucun règlement de tournoi officiel connu : sur `competition.md`, séparer la règle (numéro) de la proposition du site.

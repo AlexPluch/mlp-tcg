@@ -258,6 +258,19 @@ footer::before { content: ""; position: absolute; inset: auto 0 100%; height: 46
   .reponses button, #quiz .resultat.gagne { animation: monte .35s cubic-bezier(.2, .8, .3, 1) both; } .reponses button:nth-child(2) { animation-delay: .05s; } .reponses button:nth-child(3) { animation-delay: .1s; } .reponses button:nth-child(4) { animation-delay: .15s; } @keyframes monte { from { transform: translateY(18px); opacity: .2; } }
 }
 
+/* Ma collection : tout est préfixé par #collection */
+#collection .bilan { font-weight: 600; } #collection .onglets button { font: 700 17px/1.2 var(--police); padding: 10px 18px; }
+#collection .starters, #collection .voulus { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; } #collection .starters button { background: var(--fonce); color: #fff; } #collection .starters [data-starter=fluttershy] { background: #7d6300; }
+#collection .case { display: inline-flex; gap: 9px; align-items: center; min-height: 44px; cursor: pointer; } #collection .voulus .case { background: var(--carte); border: 2px solid var(--trait); border-radius: 22px; padding: 0 16px 0 12px; } #collection .voulus .case:has(:checked) { border-color: var(--rose); } #collection input[type=checkbox] { width: 20px; height: 20px; flex: none; accent-color: var(--rose); }
+#collection textarea { width: 100%; max-width: 640px; } #collection .coller { margin: 12px 0; }
+#collection .groupe-cases { content-visibility: auto; contain-intrinsic-size: auto 900px; } #collection h3.teinte { color: var(--texte); } #collection h3 small { font-weight: 400; color: var(--doux); }
+#collection .carte .effet { display: none; } #collection .vide .visuel img { opacity: .42; filter: saturate(.35); } #collection .vide .visuel a:hover img { opacity: 1; filter: none; }
+#collection .pas { display: flex; align-items: center; justify-content: center; gap: 4px; margin-top: 6px; } #collection .pas button { width: 44px; height: 44px; padding: 0; font-size: 22px; line-height: 1; flex: none; } #collection .pas output { min-width: 26px; text-align: center; font: 700 20px/1 var(--police); padding-top: 5px; }
+#collection .faisables { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 18px; align-items: start; } #collection .faisable { margin: 0; } #collection .faisable h2 { color: var(--texte); margin: 0; } #collection .faisable h2::first-letter { text-transform: uppercase; } #collection .score strong { font: 700 24px/1 var(--police); }
+#collection .jauge { height: 18px; border-radius: 9px; background: var(--puce); overflow: hidden; } #collection .jauge i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, var(--clair), var(--fonce)); }
+#collection .a-trouver { padding-left: 20px; } #collection .a-trouver li { padding: 3px 0; } #collection .avis { margin: 0; font-weight: 600; } #collection .message { position: sticky; bottom: 14px; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; width: fit-content; max-width: calc(100% - 64px); padding: 10px 16px; border-radius: 22px; background: var(--carte); border: 2px solid var(--soleil); box-shadow: var(--ombre); } #collection .message:has(.avis:empty) { visibility: hidden; } #collection .message button:disabled { display: none; }
+@media (max-width: 700px) { #collection .grille.deck { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); } #collection .pas button { width: 40px; } #collection .pas { gap: 0; } #collection .onglets button { flex: 1; padding: 10px 6px; font-size: 16px; } }
+
 @page { size: A4; margin: 10mm; }
 @media print {
   html { background: #fff !important; } body { display: block !important; min-height: 0 !important; background: #fff !important; }
