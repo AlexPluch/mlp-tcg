@@ -10,6 +10,8 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 
 - Style : `assets/style.css` (variables jour / nuit au début, impression à la fin), couleurs et symbole de chaque deck dans `assets/decks-style.json`, décor de l'accueil dans `assets/scene-accueil.html`, arc-en-ciel des pages dans `assets/ciel.svg`. Dessins originaux seulement. Le style d'un outil se préfixe par son identifiant (`#quiz .resultat`) : une classe seule touche les autres outils (l'analyseur a perdu ses résultats comme ça). Tout texte garde un contraste de 4,5 sur son fond, de jour comme de nuit.
 
+- Aperçus des liens (Discord, réseaux) : `python3 -I apercus.py --dry-run`, puis sans, puis `site.py`. Écrit `docs/apercu-site.jpg` et `docs/apercu-<deck>.jpg` (dessins originaux) ; à refaire si un dessin, une couleur ou un nom de deck change.
+- Texte sur un dégradé : mesurer le contraste sur les pixels de la page affichée, pas sur la couleur déclarée. `bandeau` dans `assets/decks-style.json` remplace `fonce` quand il est trop clair pour du texte blanc.
 - Vidéos (ambiance de conte) : `python3 -I recap_video.py --dry-run`, puis sans (1 à 3 min ; `--seulement tcg|poney|meta|regles|mulligan|decks`). Dessin dans `assets/recap-scene.html` (le `--dry-run` donne l'adresse d'aperçu, `&t=8` = l'image à 8 s), durée, musique et textes à coller dans `VIDEOS` de `recap_video.py`. Sorties : `output/recap-<nom>.mp4/.jpg/.txt` (à poster) et `docs/mini-<nom>.mp4/.jpg` (version légère du site ; `--site-seulement` ne refait qu'elle). Titres affichés sur le site : `assets/mini-videos.json`. Tout est original : aucun personnage, logo, symbole officiel (cutie mark) ni musique de la série.
 - Récap mensuel de la méta : mettre à jour `assets/meta.json`, puis revoir à la main dans la scène le mois (vidéos `meta` et `decks`), la partie « Et Pinkie Pie ? », `FRANCE` et `FORCES`, et les textes `meta` et `decks` de `recap_video.py`. Dire « les plus joués », pas « les meilleurs ».
 
@@ -42,7 +44,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Page Cartes : les filtres (type, personnage, coût, rareté) lisent les attributs `data-*` écrits par `tableau_cartes` et sont gardés dans l'adresse (`cartes.html?poney=Rarity&cout=m2`, `m` = au plus). Ne pas renommer ces paramètres : des liens partagés les utilisent.
 - Page Extensions : texte dans `files/extensions.md`, cartes dans `assets/extensions.json` (numéro, ID PonyRec et effet vérifiés sur la carte).
 - `docs/` est généré : ne pas le modifier à la main, relancer `site.py`.
-- Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git. Exceptions : `icone-*.png`, l'icône du site (emoji de la police libre Noto), et `docs/mini-*.jpg`, les couvertures de nos vidéos (dessins originaux).
+- Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git. Exceptions : `icone-*.png`, l'icône du site (emoji de la police libre Noto), `docs/mini-*.jpg`, les couvertures de nos vidéos, et `docs/apercu-*.jpg`, les aperçus des liens (dessins originaux).
 
 ## Interdits
 - Jamais de secret dans un fichier (variables d'environnement). Ne pas lire les fichiers `.env*`.

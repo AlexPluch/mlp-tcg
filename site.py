@@ -323,6 +323,23 @@ MANIFESTE = {"name": f"{NOM_SITE} : règles, decks et outils", "short_name": NOM
 PRECHARGE = json.dumps({"prefetch": [{"where": {"href_matches": "/*.html*"}, "eagerness": "moderate"}]})
 
 
+def apercu(deck: str) -> str:
+    """Image montrée quand on colle un lien dans Discord ou sur un réseau : dessins originaux, faits par apercus.py."""
+    if COIN:
+        return ""
+    fichier = f"apercu-{deck or 'site'}.jpg"
+    if not (DOCS / fichier).exists():
+        sys.exit(f"docs/{fichier} manque : lancer python3 -I apercus.py")
+    texte = f"Guide du deck {deck.replace('-', ' ').title()}, dessin du site" if deck else "Un petit poney devant un château et un arc-en-ciel, dessin du site"
+    v = hashlib.sha256((DOCS / fichier).read_bytes()).hexdigest()[:8]    # nouvelle image, nouvelle adresse : les réseaux gardent l'ancienne en mémoire
+    return f"""<meta property="og:image" content="{SITE}{fichier}?v={v}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{e(texte)}">
+<meta name="twitter:card" content="summary_large_image">
+"""
+
+
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
     corps = lier_cartes(corps)
@@ -341,6 +358,9 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
     avance = f'<link rel="preconnect" href="{hote[0]}">\n' if hote else ""
     # Le site privé n'est pas en ligne : ni adresse de référence ni installation
     reference = '<meta name="robots" content="noindex">' if COIN else f'<link rel="canonical" href="{adresse}">\n<link rel="manifest" href="manifest.webmanifest">'
+    evite = '<a class="evite" href="#contenu">Aller au contenu</a>\n'
+    if actif == "404.html":                                      # servie à n'importe quelle adresse : les liens partent de la racine du site
+        reference, evite = f'<meta name="robots" content="noindex">\n<base href="{urllib.parse.urlparse(SITE).path}">', ""
     marque = f"{NOM_SITE} 🔒 privé" if COIN else NOM_SITE
     deck = actif.removeprefix("poney-").removesuffix(".html") if actif.startswith("poney-") else ""
     classe, style = ("p-deck", couleurs(deck)) if deck else ("p-" + actif.removesuffix(".html"), "")
@@ -354,10 +374,10 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <meta property="og:site_name" content="{NOM_SITE}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="{e(titre)}">
+<meta property="og:title" content="{e(titre_google)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{adresse}">
-<meta name="theme-color" content="#5c2f9c" media="(prefers-color-scheme: light)">
+{apercu(deck)}<meta name="theme-color" content="#5c2f9c" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d2e" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="icon" href="{ICONE}">
@@ -367,8 +387,8 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <script type="speculationrules">{PRECHARGE}</script>
 {json_ld(titre, actif, description, rubrique)}
 </head><body class="{classe}"{style}>
-<header><a class="marque" href="index.html">{MARQUE}{marque}</a><nav aria-label="Menu principal">{menu}</nav></header>
-<main>
+{evite}<header><a class="marque" href="index.html">{MARQUE}{marque}</a><nav aria-label="Menu principal">{menu}</nav></header>
+<main id="contenu" tabindex="-1">
 {sous_menu}{corps}
 </main>
 <footer>Mis à jour le {maj} · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
@@ -528,6 +548,19 @@ for (const bouton of document.querySelectorAll('.copier')) {
     }
     setTimeout(() => { bouton.textContent = libelle; }, 2500);
   });
+}
+
+// Tableau plus large que l'écran : son bord droit s'estompe tant qu'il reste des colonnes, et les flèches du clavier le font défiler
+const largeurs = new ResizeObserver(l => { for (const x of l) jauger(x.target); });
+function jauger(t) {
+  const large = t.scrollWidth > t.clientWidth + 2;
+  t.classList.toggle('suite', large && t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+  if (large) { t.tabIndex = 0; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Tableau à faire défiler'); }
+  else for (const a of ['tabindex', 'role', 'aria-label']) t.removeAttribute(a);
+}
+for (const t of document.querySelectorAll('.tableau')) {
+  largeurs.observe(t);
+  t.addEventListener('scroll', () => jauger(t), { passive: true });
 }
 
 for (const bouton of document.querySelectorAll('.imprimer')) {
@@ -704,7 +737,8 @@ def page_aide() -> str:
 def couleurs(slug: str) -> str:
     """Attribut style qui donne à un bloc les couleurs d'un deck."""
     s = STYLES[slug]
-    return f' style="--clair:{s["clair"]};--fonce:{s["fonce"]};--texte:{s["texte"]}"'
+    bande = f'--bande:{s["bandeau"]};' if "bandeau" in s else ""   # fond du bandeau, quand « fonce » est trop clair pour un texte blanc
+    return f' style="--clair:{s["clair"]};--fonce:{s["fonce"]};{bande}--texte:{s["texte"]}"'
 
 
 def dessin(slug: str) -> str:
@@ -857,7 +891,7 @@ def tours(meta: dict, poneys: dict) -> str:
     """Les decks de décembre en tours de château : la hauteur du mur est proportionnelle au nombre de decks."""
     total, maxi = sum(meta["decembre"].values()), max(meta["decembre"].values())
     murs = "".join(f'<li data-n="{n}"{couleurs(s)[:-1]};--n:{n / maxi:.3f}"><div class="colonne"><strong>{n}<small>{round(100 * n / total)} %</small></strong><i></i></div>'
-                   f'<a href="poney-{s}.html">{symbole(s)}{e(poneys[s]["nom"])}</a></li>' for s, n in sorted(meta["decembre"].items(), key=lambda x: -x[1]))
+                   f'<a href="poney-{s}.html">{symbole(s)}<span>{e(poneys[s]["nom"])}</span></a></li>' for s, n in sorted(meta["decembre"].items(), key=lambda x: -x[1]))
     return f'<figure class="tours"><figcaption>Les {total} decks relevés en décembre, par Main Character</figcaption><ol>{murs}</ol></figure>'
 
 
@@ -933,9 +967,10 @@ def page_cartes(cartes: list) -> str:
         sys.exit(f"Page Cartes : raretés à revoir dans les filtres, {presentes}")
     return f"""<h1>Les cartes en français</h1>
 <p class="sous">Les {len(cartes)} personnages, Événements et Objets du premier chapitre : les 6 starters (SD01), Fantasy Wonderland (BP01) et les promos (PR).</p>
+<details><summary>Comment lire les cartes</summary>
 <p>Les cartes n'existent qu'en anglais. L'effet est résumé en français : en cas de doute, c'est le texte anglais de la carte qui compte. Passe sur un nom, ou touche-le, pour voir la carte.
 <strong>2/4</strong> veut dire coût 2, Inspiration 4. Les mots comme Appear ou Farewell sont dans le <a href="lexique.html">lexique</a>, les Scènes et les histoires sur <a href="stories-scenes.html">leur page</a>.</p>
-<p>Tu veux savoir quel deck tu peux monter avec les tiennes ? Note-les dans <a href="collection.html">Ma collection</a>.</p>
+<p>Tu veux savoir quel deck tu peux monter avec les tiennes ? Note-les dans <a href="collection.html">Ma collection</a>.</p></details>
 <form class="recherche" role="search" hidden>
 <label>Chercher <input name="q" type="search" placeholder="pioche, Gummy, BP01-CR…" autocomplete="off"></label>
 <label>Type <select name="type"><option value="">Tous</option>{options([("personnage", "Personnages"), ("evenement", "Événements"), ("objet", "Objets")])}</select></label>
@@ -1148,6 +1183,14 @@ def page_accueil(maj: str, meta: dict, poneys: dict, videos: str) -> str:
 <p>Dernière mise à jour : {maj}.</p></section>"""
 
 
+def page_404() -> str:
+    """Affichée par GitHub Pages pour toute adresse inconnue."""
+    return f"""<div class="marque-404">{MARQUE}</div><h1>Cette page a filé au galop</h1>
+<p class="sous">L'adresse n'existe pas, ou elle a changé.</p>
+<p class="boutons"><a class="bouton" href="index.html">Aller à l'accueil</a> <a class="bouton clair" href="cartes.html">Chercher une carte</a></p>
+<p>Tu cherchais peut-être <a href="regles.html">les règles</a>, <a href="strategie.html">les guides de deck</a> ou <a href="collection.html">ta collection</a>.</p>"""
+
+
 def charger_coin():
     """Module prive/coin.py (pages personnelles), ou None s'il n'existe pas."""
     fichier = PRIVE / "coin.py"
@@ -1232,6 +1275,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
         modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
         liste = json.dumps(gardes, separators=(",", ":"))
         pages["sitemap.xml"] = plan_du_site(list(pages))
+        pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", "Page introuvable – MLP TCG")
         pages["sw.js"] = modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste))
         pages[".nojekyll"] = ""                                   # GitHub Pages sert les fichiers tels quels
     COIN = None

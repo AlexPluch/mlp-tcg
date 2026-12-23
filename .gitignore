@@ -5,6 +5,7 @@
 !/wanted.py
 !/site.py
 !/recap_video.py
+!/apercus.py
 !/files/
 !/assets/
 !/docs/
@@ -29,3 +30,5 @@
 !/docs/icone-*.png
 # Couvertures de nos mini-vidéos : dessins originaux du site
 !/docs/mini-*.jpg
+# Aperçus des liens (apercus.py) : dessins originaux du site
+!/docs/apercu-*.jpg

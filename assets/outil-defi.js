@@ -60,7 +60,7 @@
     $('.couloirs').replaceChildren(...NOMS.map((nom, k) => {
       const c = coups[k], z = el('div', { className: `couloir${k === i ? ' actif' : ''}` });
       const force = (qui, base, plus) => el('div', { className: `force ${qui}` }, el('small', { textContent: qui === 'lui' ? 'En face' : 'Toi' }), el('strong', { textContent: base + (plus || 0) }), el('small', { textContent: plus ? `${base} + ${plus}` : 'Inspiration' }));
-      z.append(el('h3', { textContent: `Couloir ${nom}` }), force('lui', d.lui[k], c?.j), force('moi', d.moi[k], c?.k),
+      z.append(el('h2', { textContent: `Couloir ${nom}` }), force('lui', d.lui[k], c?.j), force('moi', d.moi[k], c?.k),
         el('p', { textContent: c ? (c.r > 0 ? 'Gagné' : c.r < 0 ? 'Perdu' : 'Égalité : les deux partent') : k === i ? 'À toi' : 'À venir' }));
       return z;
     }));

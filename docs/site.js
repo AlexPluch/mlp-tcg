@@ -146,6 +146,19 @@ for (const bouton of document.querySelectorAll('.copier')) {
   });
 }
 
+// Tableau plus large que l'écran : son bord droit s'estompe tant qu'il reste des colonnes, et les flèches du clavier le font défiler
+const largeurs = new ResizeObserver(l => { for (const x of l) jauger(x.target); });
+function jauger(t) {
+  const large = t.scrollWidth > t.clientWidth + 2;
+  t.classList.toggle('suite', large && t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
+  if (large) { t.tabIndex = 0; t.setAttribute('role', 'group'); t.setAttribute('aria-label', 'Tableau à faire défiler'); }
+  else for (const a of ['tabindex', 'role', 'aria-label']) t.removeAttribute(a);
+}
+for (const t of document.querySelectorAll('.tableau')) {
+  largeurs.observe(t);
+  t.addEventListener('scroll', () => jauger(t), { passive: true });
+}
+
 for (const bouton of document.querySelectorAll('.imprimer')) {
   bouton.hidden = false;
   bouton.addEventListener('click', () => print());
