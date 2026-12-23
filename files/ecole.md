@@ -67,14 +67,16 @@ Le total ne change pas selon l'ordre, mais l'ordre compte :
 
 **Une main jouable**, pour les decks de ce site : au moins 2 personnages de coût 3 ou moins, dont un à 1 ou 2.
 
-| Deck | Dès la première main | En comptant le mulligan |
+| Deck (version chapitre 1) | Dès la première main | En comptant le mulligan |
 |---|---|---|
-| Twilight v1.1 | 72 % | 94 % |
-| Twilight v2 | 65 % | 89 % |
-| Pinkie Pie v1 | 67 % | 90 % |
-| Pinkie Pie v2 | 76 % | 95 % |
+| Twilight Sparkle | 65 % | 89 % |
+| Rainbow Dash | 72 % | 94 % |
+| Fluttershy | 62 % | 87 % |
+| Applejack | 62 % | 87 % |
+| Rarity | 70 % | 92 % |
+| Pinkie Pie | 67 % | 90 % |
 
-Résultats de 200 000 tirages simulés par deck. Tu peux t'entraîner avec la [main d'essai](essai.html).
+Calcul exact, sur les listes « Version chapitre 1 » des [guides de deck](strategie.html). Tu peux t'entraîner avec la [main d'essai](essai.html).
 
 **Combien de copies pour voir une carte ?** Chances d'en avoir au moins une, sur un deck de 50 :
 
@@ -88,7 +90,7 @@ Résultats de 200 000 tirages simulés par deck. Tu peux t'entraîner avec la [m
 | 12 | 76 % | 87 % | 95 % |
 
 ?> Ta main : un personnage à 2, un à 4, un à 5, et deux Événements. Mulligan ?
-> Oui. Un seul personnage à 3 ou moins, donc deux couloirs offerts pendant les premiers tours. Avec Twilight v1.1, la main suivante est jouable environ 3 fois sur 4.
+> Oui. Un seul personnage à 3 ou moins, donc deux couloirs offerts pendant les premiers tours. Avec la Twilight du chapitre 1, la main suivante est jouable environ 2 fois sur 3.
 
 ?> Tu veux un effet dans ta main de départ plus d'une fois sur deux. 4 copies suffisent-elles ?
 > Non : 35 %. Il faut environ 8 cartes qui font le même travail (60 %). C'est pour ça qu'un bon deck a plusieurs cartes proches, comme les 8 Objets à 1 de Pinkie Pie.

@@ -39,11 +39,11 @@ Des animaux (Pets) qui **reviennent de la défausse**, et des Fluttershy de plus
 ### Avec Twilight
 
 - Twilight CR01 (-3) ramène SD01B-C01 à 3 : n'importe quel personnage à 4 la bat.
-- Twilight SD01A-SR01 (v1.1) ne peut pas la retirer à 6, mais retire Angel ou Gummy U04 pendant ton tour.
+- Twilight SD01A-SR01 (starter) ne peut pas la retirer à 6, mais retire Angel ou Gummy U04 pendant ton tour.
 
 ### Avec Pinkie Pie
 
-- Une Pinkie avec Party Cannon (v2) profite de ses tables pleines : +1 par personnage, les siens compris.
+- Une Pinkie avec Party Cannon profite de ses tables pleines : +1 par personnage, les siens compris.
 - Mrs. Cake (-2) et un Balloon suffisent souvent à passer une Fluttershy à 6.
 - Tu joues les mêmes Gummy qu'elle : tu connais leurs effets.
 

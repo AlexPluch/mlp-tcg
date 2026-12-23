@@ -38,13 +38,13 @@ Le deck de l'**énergie** : des bonus tant qu'il lui reste une Scène non inclin
 ### Avec Twilight
 
 - Twilight CR01 (-3) efface le bonus et un peu plus : garde-la pour BP01-SR04 ou BP04-U04.
-- Vise PR10 avec Twilight SD01A-SR01 (v1.1) : même avec son bonus, elle est à 5.
+- Vise PR10 avec Twilight SD01A-SR01 (starter) : même avec son bonus, elle est à 5.
 
 ### Avec Pinkie Pie
 
-- Pinkie BP02-U05 (v2) lui enlève un Inspo Boost, mais **pas** son +2 : la Scène retournée reste debout.
+- Pinkie BP02-U05 lui enlève un Inspo Boost, mais **pas** son +2 : la Scène retournée reste debout.
 - Pinkie SR01 avec un Balloon fait jeu égal avec SD01D-U01 (6 contre 6) : ajoute Instrument Set sur un autre couloir, ou un Inspo Boost pour gagner.
-- Zecora (v1) retire PR10, pas SD01D-U01 si une Scène est debout.
+- Zecora retire PR10, pas SD01D-U01 si une Scène est debout.
 
 ## Version chapitre 1
 

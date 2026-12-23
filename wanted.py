@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """wanted.py — génère une image « WANTED » (grille de cartes avec visuels) pour Discord.
 
-Usage : python3 wanted.py assets/wanted-twilight.json [--dry-run] [--colonnes 4]
+Usage : python3 wanted.py prive/assets/wanted-<deck>.json [--dry-run] [--colonnes 4]
 
 Étapes :
   1. lit la liste JSON (titre, sous_titre, note, cartes[{qte, nom, num, rarete, ponyrec}]) ;

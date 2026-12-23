@@ -4,16 +4,13 @@
 Usage : python3 -I site.py [--dry-run]
 
 Étapes :
-  1. lit les decklists (assets/deck-*.json), les listes wanted / trade (assets/*.json)
-     les fiches Markdown (files/*.md), l'aide de jeu (assets/aide-de-jeu.html)
-     les cartes repérées dans les extensions (assets/extensions.json),
-     les listes de tournoi des decks de la méta (assets/listes-tournoi.json), leur version chapitre 1
-     (assets/decks-chapitre1.json), les cartes traduites, histoires et starters du chapitre 1
-     (assets/cartes-chapitre1.json, stories.json, starters.json), les chiffres de la méta (assets/meta.json)
-     et la main d'essai (assets/essai.js) ;
+  1. lit les fiches Markdown (files/*.md), l'aide de jeu, les outils et les données (assets/*.json) :
+     cartes traduites, histoires, starters, listes de tournoi, decks du chapitre 1, chiffres de la méta, vidéos ;
   2. complète le cache assets/ponyrec-images.json : pour chaque ID PonyRec sans adresse d'image,
      lit la balise og:image de https://ponyrec.net/cards/<id> (aucune image n'est téléchargée) ;
-  3. écrit docs/*.html, docs/sitemap.xml, docs/style.css et docs/site.js (aperçu des cartes, copie des listes, recherche).
+  3. construit le site public et s'arrête sans rien écrire si une donnée privée s'y trouve (verifier_public) ;
+  4. écrit docs/ (public), puis, si prive/coin.py existe, prive/site/ : le même site avec les pages personnelles.
+     Le dossier prive/ est hors de Git et n'est jamais publié.
 
 Les visuels Kayou/Hasbro ne sont jamais copiés dans docs/ : les pages les affichent depuis PonyRec.
 --dry-run : affiche les adresses qui seraient demandées à PonyRec et les fichiers qui seraient écrits.
@@ -23,6 +20,7 @@ import argparse
 import datetime
 import hashlib
 import html
+import importlib.util
 import json
 import re
 import sys
@@ -37,32 +35,17 @@ RACINE = Path(__file__).resolve().parent
 ASSETS = RACINE / "assets"
 FICHES = RACINE / "files"
 DOCS = RACINE / "docs"
+PRIVE = RACINE / "prive"                                      # hors de Git : fichiers personnels et leur site local
+COIN = None                                                   # module prive/coin.py pendant la génération du site privé
 CACHE = ASSETS / "ponyrec-images.json"
 UA = {"User-Agent": "Mozilla/5.0 (mlp-tcg site.py)"}
 
-DECKS = [("twilight", "deck-twilight.json"), ("pinkie-pie", "deck-pinkie-pie.json")]
-# (fichier, ancre, titre affiché)
-ECHANGES = [("wanted-twilight.json", "cherche-twilight", "Je cherche : deck Twilight"),
-            ("wanted-pinkie-pie.json", "cherche-pinkie", "Je cherche : deck Pinkie Pie"),
-            ("trade.json", "echange-rares", "J'échange : rares et holos"),
-            ("trade-communes.json", "echange-communes", "J'échange : communes et peu communes")]
-# Sections de la fiche .md reprises, repliées, sous la decklist : (début du titre dans la fiche, ancre, titre affiché).
-# Le tableau « Main Deck » de la fiche n'est pas repris : la grille vient du JSON.
-REPLIS = [("Banc", "banc", "Banc (cartes en réserve)"),
-          ("Mise à jour possible", "maj", "Ce qui change entre la v1 et la v1.1"),
-          ("Version visée", "v2", "Version visée (v2, après achats)"),
-          ("Liste d'achats", "achats", "Liste d'achats")]
 # Decks de la page « Main d'essai » : (clé, libellé, fichier[#clé dans le fichier])
-ESSAIS = [("twilight-v2", "Twilight Sparkle (chapitre 1)", "deck-twilight-v2.json"),
-          ("rainbow-dash", "Rainbow Dash (chapitre 1)", "decks-chapitre1.json#rainbow-dash"),
-          ("fluttershy", "Fluttershy (chapitre 1)", "decks-chapitre1.json#fluttershy"),
-          ("applejack", "Applejack (chapitre 1)", "decks-chapitre1.json#applejack"),
-          ("rarity", "Rarity (chapitre 1)", "decks-chapitre1.json#rarity"),
-          ("pinkie-pie", "Pinkie Pie (chapitre 1)", "deck-pinkie-pie.json"),
-          ("twilight", "Twilight v1.1 d'Alexandre", "deck-twilight.json"), ("pinkie-pie-v2", "Pinkie Pie v2 d'Alexandre", "deck-pinkie-pie-v2.json")]
-# Version chapitre 1 de chaque guide : (fichier[#clé], fichier d'où viennent personnage principal, Scènes et histoire)
-CHAPITRE_1 = {**{s: (f"decks-chapitre1.json#{s}",) * 2 for s in ("rainbow-dash", "applejack", "fluttershy", "rarity")},
-              "twilight-sparkle": ("deck-twilight-v2.json", "deck-twilight.json"), "pinkie-pie": ("deck-pinkie-pie.json",) * 2}
+ESSAIS = [(s, f"{nom} (chapitre 1)", f"decks-chapitre1.json#{s}") for s, nom in
+          (("twilight-sparkle", "Twilight Sparkle"), ("rainbow-dash", "Rainbow Dash"), ("fluttershy", "Fluttershy"),
+           ("applejack", "Applejack"), ("rarity", "Rarity"), ("pinkie-pie", "Pinkie Pie"))]
+# Guides qui ont une version chapitre 1 (assets/decks-chapitre1.json)
+CHAPITRE_1 = ["rainbow-dash", "applejack", "fluttershy", "rarity", "twilight-sparkle", "pinkie-pie"]
 # Outils interactifs : assets/outil-<slug>.html (texte) et .js, sans donnée envoyée nulle part
 OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact")]
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions fréquentes"),
@@ -71,15 +54,11 @@ PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions 
             ("starters", "starters.md", "Les 6 starters comparés"), ("acheter", "acheter.md", "Acheter en France"),
             ("raretes", "raretes.md", "Les raretés"), ("stories-scenes", "stories-scenes.md", "Histoires et Scènes"),
             ("extensions", "extensions.md", "Extensions et calendrier"),
-            ("ressources", "ressources.md", "Ressources"), ("ecole", "ecole.md", "École de stratégie"),
-            ("face-a-face", "face-a-face.md", "Twilight contre Pinkie Pie"),
-            ("guide-twilight", "guide-twilight.md", "Guide : jouer Twilight Sparkle"),
-            ("guide-pinkie-pie", "guide-pinkie-pie.md", "Guide : jouer Pinkie Pie")]
+            ("ressources", "ressources.md", "Ressources"), ("ecole", "ecole.md", "École de stratégie")]
 # pages longues : sommaire des sections « ## » (toutes les pages Markdown, sauf la plus courte)
 SOMMAIRES = {s for s, _, _ in PAGES_MD} - {"debuter"}
 NOM_SITE = "MLP TCG"
 # Menu : (page d'entrée, nom, pages de la 2e ligne). La page d'entrée est aussi la première du sous-menu.
-# Tout est public ; ce qui est propre à Alexandre est dans la dernière rubrique.
 MENU = [("index.html", "Accueil", []),
         ("debuter.html", "Apprendre", [("debuter.html", "Débuter"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"),
                                        ("faq.html", "FAQ"), ("lexique.html", "Lexique"), ("ressources.html", "Ressources")]),
@@ -87,10 +66,7 @@ MENU = [("index.html", "Accueil", []),
         ("competition.html", "Compétition", [("competition.html", "Guide"), ("videos.html", "Vidéos"), ("tournoi.html", "Organiser"), ("partie.html", "Compagnon"), ("defi.html", "Défi du jour")]),
         ("cartes.html", "Cartes", [("cartes.html", "Cartes en français"), ("stories-scenes.html", "Histoires et Scènes"), ("raretes.html", "Raretés"),
                                    ("extensions.html", "Extensions")]),
-        ("starters.html", "Acheter", [("starters.html", "Les 6 starters"), ("acheter.html", "Acheter en France")]),
-        ("decks.html", "Le coin d'Alexandre", [("decks.html", "Mes decks"), ("twilight.html", "Twilight"), ("guide-twilight.html", "Guide Twilight"),
-                                               ("pinkie-pie.html", "Pinkie Pie"), ("guide-pinkie-pie.html", "Guide Pinkie Pie"),
-                                               ("face-a-face.html", "Face-à-face"), ("antiseche.html", "Antisèches"), ("echanges.html", "Échanges")])]
+        ("starters.html", "Acheter", [("starters.html", "Les 6 starters"), ("acheter.html", "Acheter en France")])]
 
 # Adresse du site : ligne à changer si un nom de domaine est choisi (le domaine se déclare aussi dans GitHub Pages)
 SITE = "https://alexpluch.github.io/mlp-tcg/"
@@ -119,12 +95,10 @@ TITRES = {
     "starters.html": "Quel starter My Little Pony TCG choisir ? Les 6 comparés",
     "acheter.html": "Acheter le My Little Pony TCG en France : prix et pièges",
     "ressources.html": "Ressources My Little Pony TCG : vidéos, outils, guides",
-    "decks.html": "Le coin d'Alexandre : decks et échanges – MLP TCG",
 }
 # Description des pages : résultat Google et aperçu quand on colle un lien dans Discord (balises og:)
 DESCRIPTIONS = {
     "index.html": "Règles, decks, méta, cartes traduites et conseils d'achat : tout le My Little Pony TCG de Kayou expliqué en français, gratuitement.",
-    "echanges.html": "Les cartes My Little Pony TCG qu'Alexandre cherche et celles qu'il échange, avec les visuels.",
     "debuter.html": "Jamais joué au My Little Pony TCG ? Le jeu en 3 phrases, ta première partie pas à pas et quel deck prendre.",
     "aide-de-jeu.html": "Les règles du My Little Pony TCG en 2 pages A4 avec des schémas, à imprimer ou à lire sur téléphone.",
     "regles.html": "Les règles détaillées du My Little Pony TCG en français, avec les numéros du règlement officiel v1.3.0.",
@@ -133,7 +107,7 @@ DESCRIPTIONS = {
     "meta.html": "Les meilleurs decks du My Little Pony TCG : estimation pour la France avec le chapitre 1, et chiffres réels avec les 4 extensions.",
     "strategie.html": "Rainbow Dash, Applejack, Twilight, Fluttershy, Rarity, Pinkie Pie et Presents : comment jouer et battre chaque deck.",
     "ecole.html": "Six leçons courtes avec exercices : couloirs, Promote ou Intervene, Inspo Boost, mulligan, construction de deck.",
-    "essai.html": "Tire 5 cartes, garde-les ou fais un mulligan, et vois si ta main de départ est jouable. 8 decks au choix.",
+    "essai.html": "Tire 5 cartes, garde-les ou fais un mulligan, et vois si ta main de départ est jouable. 6 decks au choix.",
     "competition.html": "Jouer en tournoi au My Little Pony TCG : scène actuelle, règles proposées, préparation et 10 cas d'arbitrage avec le numéro de la règle.",
     "videos.html": "Les finales et parties de tournoi du My Little Pony TCG, présentées en français, triées par deck et avec les moments à voir.",
     "tournoi.html": "Rondes suisses, chrono, classement et top 8 pour ton tournoi My Little Pony TCG. Gratuit, en français, sans compte.",
@@ -146,11 +120,6 @@ DESCRIPTIONS = {
     "extensions.html": "Fantasy Wonderland, Discord, Nightmare Night, Hearth's Warming Eve, The Coronation : dates, nouveautés et cartes à connaître.",
     "starters.html": "Twilight, Rainbow Dash, Fluttershy, Applejack, Pinkie Pie ou Rarity : contenu exact, chiffres et style de chaque starter.",
     "acheter.html": "Où acheter le My Little Pony TCG en France, à quel prix, et comment ne pas le confondre avec les cartes de collection Kayou.",
-    "decks.html": "Les decks Twilight Sparkle et Pinkie Pie d'Alexandre, leurs guides, leurs antisèches et ses cartes à échanger.",
-    "guide-twilight.html": "Main de départ, premiers tours, erreurs fréquentes : comment jouer le deck Twilight Sparkle, tour par tour.",
-    "guide-pinkie-pie.html": "Main de départ, premiers tours, Objets, erreurs fréquentes : comment jouer le deck Pinkie Pie, tour par tour.",
-    "antiseche.html": "Une page A4 par deck, Twilight Sparkle et Pinkie Pie, à garder à côté de soi pendant la partie.",
-    "face-a-face.html": "Twilight Sparkle contre Pinkie Pie : ce que chaque deck doit viser et éviter.",
     "ressources.html": "Vidéos, guides, outils, simulateurs et decklists de tournoi pour le My Little Pony TCG.",
     "mentions.html": "Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données.",
 }
@@ -266,18 +235,6 @@ def markdown(md: str, sauter_h1: bool = True) -> str:
     return "\n".join(out)
 
 
-def section(md: str, debut: str) -> str:
-    """Contenu de la section dont le titre commence par `debut`, sans son titre ; "" si elle n'existe pas."""
-    lignes = md.splitlines()
-    for i, l in enumerate(lignes):
-        m = re.match(r"(#{2,4}) (.*)", l)
-        if m and m.group(2).startswith(debut):
-            fin = next((j for j in range(i + 1, len(lignes))
-                        if (t := re.match(r"(#{1,4}) ", lignes[j])) and len(t.group(1)) <= len(m.group(1))), len(lignes))
-            return "\n".join(lignes[i + 1:fin])
-    return ""
-
-
 # ---------- Rendu des cartes ----------
 
 def tuile(c: dict, images: dict, details: bool = False) -> str:
@@ -342,7 +299,7 @@ def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
         fil = [("Accueil", ""), *([rubrique] if rubrique and rubrique[1] != fichier else []), (titre, fichier)]
         objets = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + f} for i, (n, f) in enumerate(fil, 1)]},
                   {"@type": "Article", "headline": titre, "description": description, "inLanguage": "fr", "mainEntityOfPage": SITE + fichier,
-                   "author": {"@type": "Person", "name": "Alexandre"}, "isPartOf": {"@type": "WebSite", "name": NOM_SITE, "url": SITE}}]
+                   "author": {"@type": "Organization", "name": NOM_SITE, "url": SITE}, "isPartOf": {"@type": "WebSite", "name": NOM_SITE, "url": SITE}}]
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": objets}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
@@ -361,9 +318,10 @@ PRECHARGE = json.dumps({"prefetch": [{"where": {"href_matches": "/*.html*"}, "ea
 
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
+    menus = MENU + ([COIN.MENU] if COIN else [])
     onglet = "strategie.html" if actif.startswith("poney-") else actif
-    entree, nom, sous_pages = next((m for m in MENU if onglet == m[0] or onglet in dict(m[2])), ("", "", []))
-    menu = liens_menu([m[:2] for m in MENU], entree)
+    entree, nom, sous_pages = next((m for m in menus if onglet == m[0] or onglet in dict(m[2])), ("", "", []))
+    menu = liens_menu([m[:2] for m in menus], entree)
     sous_menu = f'<nav class="sous-menu" aria-label="{e(nom)}">{liens_menu(sous_pages, onglet)}</nav>\n' if sous_pages else ""
     description = description or DESCRIPTIONS[actif]
     titre_google = titre_google or TITRES.get(actif) or f"{titre} – My Little Pony TCG"
@@ -372,13 +330,16 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
     # Connexion ouverte d'avance vers le serveur des visuels, seulement sur les pages qui en affichent
     hote = re.search(r"https://[\w.-]+\.laravel\.cloud", corps)
     avance = f'<link rel="preconnect" href="{hote[0]}">\n' if hote else ""
+    # Le site privé n'est pas en ligne : ni adresse de référence ni installation
+    reference = '<meta name="robots" content="noindex">' if COIN else f'<link rel="canonical" href="{adresse}">\n<link rel="manifest" href="manifest.webmanifest">'
+    marque = f"{NOM_SITE} 🔒 privé" if COIN else NOM_SITE
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>{e(titre_google)}</title>
 <meta name="description" content="{e(description)}">
-<link rel="canonical" href="{adresse}">
+{reference}
 <meta property="og:site_name" content="{NOM_SITE}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -386,7 +347,6 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{adresse}">
 <meta name="theme-color" content="#1e1530">
-<link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="icon" href="{ICONE}">
 {avance}<link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
@@ -394,7 +354,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <script type="speculationrules">{PRECHARGE}</script>
 {json_ld(titre, actif, description, rubrique)}
 </head><body>
-<header><a class="marque" href="index.html">🦄 {NOM_SITE}</a><nav aria-label="Menu principal">{menu}</nav></header>
+<header><a class="marque" href="index.html">🦄 {marque}</a><nav aria-label="Menu principal">{menu}</nav></header>
 <main>
 {sous_menu}{corps}
 </main>
@@ -701,41 +661,6 @@ deplier();
 """
 
 
-def page_deck(slug: str, d: dict, images: dict) -> str:
-    md = (RACINE / d["fiche"]).read_text(encoding="utf-8")
-    plan = md[md.find("**Plan de jeu"):md.find("\n## ")]
-    if not plan.startswith("**Plan de jeu"):
-        sys.exit(f'{d["fiche"]} : il manque « **Plan de jeu »')
-    # « **Plan de jeu :** une courbe… » → « Une courbe… » : le titre de la page le dit déjà
-    sans_etiquette = re.sub(r"^\*\*Plan de jeu : ?(\*\* )?(\w)", lambda m: ("" if m.group(1) else "**") + m.group(2).upper(), plan)
-    replis = [(ancre, titre, texte) for debut, ancre, titre in REPLIS if (texte := section(md, debut))]
-    total = sum(c["qte"] for s in d["sections"] for c in s["cartes"])
-    corps = [f'<h1>{e(d["titre"])} <small>({e(d["version"])})</small></h1>', f'<p class="sous">{e(d["resume"])}</p>',
-             sommaire([("plan", "Plan de jeu"), ("decklist", "Decklist"), *[(a, t) for a, t, _ in replis]]),
-             '<h2 id="plan">Plan de jeu</h2>', markdown(sans_etiquette),
-             f'<p class="bandeau"><strong>Comment le jouer ?</strong> Main de départ, premiers tours, erreurs fréquentes : tout est dans le '
-             f'<a href="guide-{slug}.html">guide du deck</a>. À garder sur la table : l\'<a href="antiseche.html">antisèche</a>.</p>',
-             f'<h2 id="decklist">Decklist {e(d["version"])} ({total} cartes)</h2>', bouton_copier(texte_deck(d)),
-             '<h3>Main Character et Scènes</h3>', grille([d["main_character"], d["scene"]], images),
-             f'<h3>Story : {e(d["story"]["nom"])}</h3>',
-             grille([{**c, "nom": f'Étape {c["nom"]}'} for c in d["story"]["cartes"]], images, classe="grille paysage")]
-    for s in d["sections"]:
-        corps += [f'<h3>{e(s["titre"])} ({sum(c["qte"] for c in s["cartes"])})</h3>', grille(s["cartes"], images, details=True)]
-    corps.append("<h2>Pour aller plus loin</h2>")
-    corps += [f'<details id="{a}"><summary>{e(t)}</summary>{markdown(texte)}</details>' for a, t, texte in replis]
-    return "\n".join(corps)
-
-
-def page_echanges(listes: list, images: dict) -> str:
-    corps = ["<h1>Mes échanges</h1>", '<p class="sous">Les cartes que je cherche pour mes 2 decks, et celles que je propose. '
-             "Fais-moi signe sur Discord.</p>", sommaire([(a, t) for a, t, _ in listes])]
-    for cible, titre, l in listes:
-        total = sum(c["qte"] for c in l["cartes"])
-        texte = f"{titre} ({total} cartes) – MLP TCG, VO anglaise\n" + "\n".join(map(ligne, l["cartes"]))
-        corps += [f'<h2 id="{cible}">{e(titre)} <small>({total} cartes)</small></h2>', bouton_copier(texte), grille(l["cartes"], images)]
-    return "\n".join(corps)
-
-
 def cartes_extensions(groupes: list, images: dict) -> str:
     """Grilles de cartes ajoutées sous le texte de files/extensions.md."""
     return "\n".join(f'<h2 id="{g["ancre"]}">{e(g["titre"])}</h2><p>{e(g["intro"])}</p>{grille(g["cartes"], images, details=True)}' for g in groupes)
@@ -752,24 +677,6 @@ def cadre(lien: str, titre: str, texte: str) -> str:
     return f'<div class="cadre"><h3><a href="{lien}">{e(titre)}</a></h3><p>{e(texte)}</p></div>'
 
 
-def page_decks(decks: list) -> str:
-    corps = ["<h1>Le coin d'Alexandre</h1>", '<p class="sous">Mes deux decks montés, leurs guides et mes cartes à échanger. Le reste du site s\'adresse à tout le monde ; ici, c\'est chez moi.</p>',
-             "<h2>Mes decks</h2>", '<div class="cadres">']
-    for slug, d in decks:
-        corps.append(f'<div class="cadre"><h3><a href="{slug}.html">{e(d["titre"])}</a> ({e(d["version"])})</h3><p>{e(d["resume"])}</p>'
-                     f'<p>Story : {e(d["story"]["nom"])}</p><p><a href="guide-{slug}.html">Guide du deck</a> · <a href="{slug}.html#v2">Version visée</a></p></div>')
-    corps += ["</div>", "<h2>Mes échanges</h2>", '<div class="cadres">',
-              *[cadre(f"echanges.html#{a}", t, x) for a, t, x in (("cherche-twilight", "Je cherche pour Twilight", "Les cartes de la v2."),
-                                                                   ("cherche-pinkie", "Je cherche pour Pinkie Pie", "Les cartes de la v2."),
-                                                                   ("echange-rares", "J'échange : rares et holos", "Avec les visuels et la liste à copier."),
-                                                                   ("echange-communes", "J'échange : communes", "Communes et peu communes."))], "</div>",
-              "<h2>Pour nos parties</h2>", '<div class="cadres">',
-              cadre("face-a-face.html", "Twilight contre Pinkie Pie", "Le duel de mes deux decks."),
-              cadre("antiseche.html", "Antisèches", "Une page A4 par deck, à garder à côté de soi."),
-              cadre("essai.html", "Main d'essai", "Tire 5 cartes : tu les gardes ou tu les renvoies ?"), "</div>"]
-    return "\n".join(corps)
-
-
 def page_strategie(poneys: dict) -> str:
     fiches = "".join(cadre(f"poney-{slug}.html", v["nom"], markdown_intro(slug)) for slug, v in poneys.items())
     return f"""<h1>Les guides de deck</h1>
@@ -780,7 +687,7 @@ def page_strategie(poneys: dict) -> str:
 <h2>Choisir et progresser</h2>
 <div class="cadres">{cadre("meta.html", "La méta", "Les decks les plus joués, en France et ailleurs, en schémas.")}
 {cadre("ecole.html", "École de stratégie", "Six leçons courtes, avec des exercices.")}
-{cadre("essai.html", "Main d'essai", "S'entraîner au mulligan avec 8 decks.")}</div>"""
+{cadre("essai.html", "Main d'essai", "S'entraîner au mulligan avec 6 decks.")}</div>"""
 
 
 def fiche_poney(slug: str) -> str:
@@ -803,17 +710,15 @@ def liste_chapitre_1(slug: str, images: dict) -> str:
             f'{grille([{**c, "nom": c["nom"] if c["nom"].startswith("Étape") else "Étape " + c["nom"]} for c in d["story"]["cartes"]], images, details=True, classe="grille paysage")}</details>')
 
 
-def deck_json(ref: str) -> dict:
+def deck_json(ref: str, dossier: Path = ASSETS) -> dict:
     """« fichier.json » ou « fichier.json#clé »."""
     fichier, _, cle = ref.partition("#")
-    d = json.loads((ASSETS / fichier).read_text(encoding="utf-8"))
+    d = json.loads((dossier / fichier).read_text(encoding="utf-8"))
     return d[cle] if cle else d
 
 
 def deck_chapitre_1(slug: str) -> dict:
-    liste, base = map(deck_json, CHAPITRE_1[slug])
-    nom = base["main_character"]["nom"]
-    return {**{k: base[k] for k in ("main_character", "scene", "story")}, "titre": f"Deck {nom}", "version": "chapitre 1", "sections": liste["sections"]}
+    return deck_json(f"decks-chapitre1.json#{slug}")
 
 
 def valeurs(c: dict) -> tuple:
@@ -897,18 +802,6 @@ def page_essai(essais: list, images: dict) -> str:
 <ul class="grille main-essai"></ul></div>
 <script type="application/json" id="donnees">{json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="essai.js?v={empreinte(js)}" defer></script>"""
-
-
-def page_antiseche() -> str:
-    """Une feuille A4 par section « ## » de files/antiseche.md ; chaque « ### » est un bloc."""
-    feuilles = []
-    for bloc in (FICHES / "antiseche.md").read_text(encoding="utf-8").split("\n## ")[1:]:
-        titre, *parties = bloc.split("\n### ")
-        sections = "".join(f"<section><h3>{inline(x.splitlines()[0])}</h3>{markdown(x.split(chr(10), 1)[1])}</section>" for x in parties)
-        feuilles.append(f'<article class="feuille antiseche"><h2>{inline(titre.strip())} <small>antisèche</small></h2><div class="colonnes">{sections}</div></article>')
-    return ('<h1>Antisèches</h1><p class="sous">Une page A4 par deck. Le détail est dans les guides : <a href="guide-twilight.html">Twilight</a>, '
-            '<a href="guide-pinkie-pie.html">Pinkie Pie</a>.</p><p><button type="button" class="imprimer" hidden>🖨️ Imprimer ou enregistrer en PDF</button></p>\n'
-            + "\n".join(feuilles))
 
 
 GUIDE = lambda slug, nom: f'<a href="poney-{slug}.html">{e(nom)}</a>'
@@ -1138,71 +1031,66 @@ def page_accueil(maj: str) -> str:
 <h2>Sans réseau, en boutique</h2>
 <p>Après une première visite, les règles, les guides et les outils s'ouvrent aussi sans réseau. Seuls les visuels des cartes et les vidéos en ont besoin.</p>
 <p>Pour l'avoir comme une appli : sur Android, menu ⋮ puis « Ajouter à l'écran d'accueil » ; sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». <button type="button" class="installer" hidden>Installer MLP TCG</button></p>
-<h2>Le coin d'Alexandre</h2>
-<p>Je m'appelle Alexandre, je joue Twilight Sparkle et Pinkie Pie. <a href="decks.html">Mes decks, mes guides et mes cartes à échanger</a> ont leur rubrique.</p>
 <p>Dernière mise à jour : {maj}.</p>"""
 
 
-def main() -> None:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--dry-run", action="store_true")
-    a = p.parse_args()
+def charger_coin():
+    """Module prive/coin.py (pages personnelles), ou None s'il n'existe pas."""
+    fichier = PRIVE / "coin.py"
+    if not fichier.exists():
+        return None
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("coin", fichier)
+    module = importlib.util.module_from_spec(spec)
+    module.S = sys.modules[__name__]                             # le module réutilise les fonctions de site.py
+    spec.loader.exec_module(module)
+    return module
 
-    decks = [(slug, json.loads((ASSETS / f).read_text(encoding="utf-8"))) for slug, f in DECKS]
-    listes = [(ancre, titre, json.loads((ASSETS / f).read_text(encoding="utf-8"))) for f, ancre, titre in ECHANGES]
-    extensions = json.loads((ASSETS / "extensions.json").read_text(encoding="utf-8"))
-    poneys = json.loads((ASSETS / "listes-tournoi.json").read_text(encoding="utf-8"))
-    essais = [(cle, nom, deck_json(f)) for cle, nom, f in ESSAIS]
-    lire = lambda f: json.loads((ASSETS / f).read_text(encoding="utf-8"))
-    cartes_1, starters, stories, meta = map(lire, ("cartes-chapitre1.json", "starters.json", "stories.json", "meta.json"))
-    chapitre_1 = [deck_chapitre_1(s) for s in CHAPITRE_1]
-    images = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
-    manquants = sorted(i for i in ids_utilises([d for _, d in decks] + chapitre_1, [l for _, _, l in listes] + extensions
-                                                      + list(poneys.values()) + [{"cartes": cartes_deck(d)} for d in [*(x for _, x in decks), *(x for _, _, x in essais), *chapitre_1]]) if str(i) not in images)
 
-    fichiers = ["index.html", "decks.html", *[f"{s}.html" for s, _ in decks], "strategie.html", *[f"poney-{s}.html" for s in poneys],
-                "essai.html", "antiseche.html", "essai.js", "echanges.html", "aide-de-jeu.html", "cartes.html", "mentions.html", "videos.html",
-                *[f"{s}.html" for s, _ in OUTILS], *[f"outil-{s}.js" for s, _ in OUTILS],
-                *[f"{s}.html" for s, _, _ in PAGES_MD], "sitemap.xml", "style.css", "site.js",
-                "manifest.webmanifest", *ICONES, "sw.js"]
-    for i in manquants:
-        print(f"adresse d'image à lire : https://ponyrec.net/cards/{i}")
-    print(f"écriture : {', '.join('docs/' + f for f in fichiers)}" + (", assets/ponyrec-images.json" if manquants else ""))
-    if a.dry_run:
-        print("(simulation : rien n'a été demandé à PonyRec ni écrit)")
-        return
+# Ce qui ne doit jamais apparaître sur le site public
+INTERDITS = re.compile(r"alexandre|\bmes (deux |2 )?(decks|échanges|guides)\b|\bj'échange\b|je cherche :|wanted-|trade(-communes)?\.json|prive/", re.I)
 
-    with ThreadPoolExecutor(6) as pool:                          # quelques fiches à la fois, pour ne pas charger PonyRec
-        images.update(zip(map(str, manquants), pool.map(url_image, manquants)))
-    if manquants:
-        CACHE.write_text(json.dumps(dict(sorted(images.items(), key=lambda x: int(x[0]))), indent=1) + "\n", encoding="utf-8")
 
-    maj = datetime.date.today().strftime("%d/%m/%Y")
-    DOCS.mkdir(exist_ok=True)
-    (DOCS / "style.css").write_text(CSS, encoding="utf-8")
-    (DOCS / "site.js").write_text(JS, encoding="utf-8")
-    (DOCS / ".nojekyll").write_text("", encoding="utf-8")       # GitHub Pages sert les fichiers tels quels
-    (DOCS / "index.html").write_text(page("Accueil", "index.html", page_accueil(maj), maj), encoding="utf-8")
-    for slug, d in decks:
-        (DOCS / f"{slug}.html").write_text(page(d["titre"], f"{slug}.html", page_deck(slug, d, images), maj, d["resume"]), encoding="utf-8")
-    (DOCS / "essai.js").write_text((ASSETS / "essai.js").read_text(encoding="utf-8"), encoding="utf-8")
-    for s, _ in OUTILS:
-        (DOCS / f"outil-{s}.js").write_text((ASSETS / f"outil-{s}.js").read_text(encoding="utf-8"), encoding="utf-8")
-    references = [(f"chapitre1-{s}", f'{d["main_character"]["nom"]}, chapitre 1', d) for s, d in zip(CHAPITRE_1, chapitre_1)]
-    (DOCS / "sitemap.xml").write_text(plan_du_site(fichiers), encoding="utf-8")
-    for f, titre, corps in [("decks.html", "Le coin d'Alexandre", page_decks(decks)), ("strategie.html", "Les guides de deck", page_strategie(poneys)),
+def verifier_public(pages: dict, coin) -> None:
+    """Arrête la génération, avant toute écriture, si une donnée privée ou un lien vers une page absente se glisse dans docs/."""
+    fuites = []
+    prives = {f"{x}.html" for x in coin.PAGES} if coin else set()
+    for f, contenu in pages.items():
+        if isinstance(contenu, bytes):
+            continue
+        texte = html.unescape(contenu)
+        fuites += [f"{f} : « {texte[max(0, m.start() - 30):m.end() + 30]!r} »" for m in INTERDITS.finditer(texte)]
+        if f.endswith(".html"):
+            liens = set(re.findall(r'href="([\w-]+\.html)', contenu))
+            fuites += [f"{f} : lien vers {x}, absente du site public" for x in sorted(liens - set(pages))]
+    fuites += [f"{f} : page privée dans la liste publique" for f in sorted(prives & set(pages))]
+    if DOCS.exists():
+        fuites += [f"docs/{x.name} : page qui n'est plus générée, à retirer" for x in sorted(DOCS.glob("*.html")) if x.name not in pages]
+    if fuites:
+        sys.exit("ARRÊT, rien n'a été écrit. Site public à corriger :\n  " + "\n  ".join(fuites))
+
+
+def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
+    """{fichier: contenu} du site public, ou du site privé (public + pages personnelles) si `coin` est donné."""
+    global COIN
+    COIN = coin
+    poneys, extensions, cartes_1 = d["poneys"], d["extensions"], d["cartes_1"]
+    pages = {"index.html": page("Accueil", "index.html", page_accueil(maj), maj)}
+    references = [(f"chapitre1-{s}", f'{x["main_character"]["nom"]}, chapitre 1', x) for s, x in zip(CHAPITRE_1, d["chapitre_1"])]
+    # Les vidéos ne sont pas copiées dans le site privé, qui lit celles de docs/
+    mini = [{**m, "fichier": ("../../docs/" if coin else "") + m["fichier"]} for m in d["mini"]]
+    for f, titre, corps in [("strategie.html", "Les guides de deck", page_strategie(poneys)),
                             ("cartes.html", "Les cartes en français", page_cartes(cartes_1)), ("mentions.html", "Mentions légales", page_mentions()),
-                            ("videos.html", "Tournois en vidéo", page_videos(lire("videos.json"), poneys, lire("mini-videos.json") if (ASSETS / "mini-videos.json").exists() else [])),
-                            *((f"{s}.html", n, page_outil(s, n, donnees_analyse(cartes_1, stories, poneys, references, extensions) if s == "analyse" else None)) for s, n in OUTILS),
-                            ("essai.html", "Main d'essai", page_essai(essais, images)), ("antiseche.html", "Antisèches", page_antiseche())]:
-        (DOCS / f).write_text(page(titre, f, corps, maj), encoding="utf-8")
+                            ("videos.html", "Tournois en vidéo", page_videos(d["videos"], poneys, mini)),
+                            *((f"{s}.html", n, page_outil(s, n, donnees_analyse(cartes_1, d["stories"], poneys, references, extensions) if s == "analyse" else None)) for s, n in OUTILS),
+                            ("essai.html", "Main d'essai", page_essai(d["essais"] + (d["essais_coin"] if coin else []), images)),
+                            ("aide-de-jeu.html", "Aide de jeu", page_aide())]:
+        pages[f] = page(titre, f, corps, maj)
     for slug, v in poneys.items():
-        (DOCS / f"poney-{slug}.html").write_text(page(f'Deck {v["nom"]}', f"poney-{slug}.html", page_poney(slug, v, images), maj,
-                                                      f'Deck {v["nom"]} au My Little Pony TCG : main de départ, déroulé, erreurs, comment le battre, liste de tournoi'
-                                                      + (" et version chapitre 1." if slug in CHAPITRE_1 else "."), f'Deck {v["nom"]} : guide et decklist – My Little Pony TCG'), encoding="utf-8")
-    (DOCS / "echanges.html").write_text(page("Échanges", "echanges.html", page_echanges(listes, images), maj), encoding="utf-8")
-    (DOCS / "aide-de-jeu.html").write_text(page("Aide de jeu", "aide-de-jeu.html", page_aide(), maj), encoding="utf-8")
-    blocs = {**blocs_meta(meta, poneys), **blocs_cartes({c["num"]: c for c in cartes_1}, starters, stories, poneys, images)}
+        pages[f"poney-{slug}.html"] = page(f'Deck {v["nom"]}', f"poney-{slug}.html", page_poney(slug, v, images), maj,
+                                           f'Deck {v["nom"]} au My Little Pony TCG : main de départ, déroulé, erreurs, comment le battre, liste de tournoi'
+                                           + (" et version chapitre 1." if slug in CHAPITRE_1 else "."), f'Deck {v["nom"]} : guide et decklist – My Little Pony TCG')
+    blocs = {**blocs_meta(d["meta"], poneys), **blocs_cartes({c["num"]: c for c in cartes_1}, d["starters"], d["stories"], poneys, images)}
 
     def remplir(m):                                              # une ligne « {{nom}} » dans une fiche = un schéma ou un tableau calculé
         return blocs[m.group(1)] if m.group(1) in blocs else sys.exit(f"Bloc inconnu : {m.group(0)}")
@@ -1214,16 +1102,64 @@ def main() -> None:
             liens += [(g["ancre"], g["titre"]) for g in extensions]
             ajout = "\n" + cartes_extensions(extensions, images)
         corps = f"<h1>{e(titre)}</h1>\n" + (sommaire(liens) if liens else "") + re.sub(r"<p>\{\{([\w-]+)\}\}</p>", remplir, markdown(md)) + ajout
-        (DOCS / f"{slug}.html").write_text(page(titre, f"{slug}.html", corps, maj), encoding="utf-8")
-    for f in ICONES:
-        (DOCS / f).write_bytes((ASSETS / f).read_bytes())
-    (DOCS / "manifest.webmanifest").write_text(json.dumps(MANIFESTE, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    # En dernier : la liste des fichiers gardés hors ligne, avec leur empreinte (tout sauf les vidéos et le plan du site)
-    gardes = {f: hashlib.sha256((DOCS / f).read_bytes()).hexdigest()[:8] for f in fichiers if f not in ("sitemap.xml", "sw.js")}
-    modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
-    liste = json.dumps(gardes, separators=(",", ":"))
-    (DOCS / "sw.js").write_text(modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste)), encoding="utf-8")
-    print(f"ok : {DOCS}/index.html")
+        pages[f"{slug}.html"] = page(titre, f"{slug}.html", corps, maj)
+    if coin:
+        for slug, (titre, corps) in coin.pages(images).items():
+            pages[f"{slug}.html"] = page(titre, f"{slug}.html", corps, maj, "Page personnelle, jamais publiée.")
+    pages |= {"style.css": CSS, "site.js": JS, "essai.js": (ASSETS / "essai.js").read_text(encoding="utf-8")}
+    pages |= {f"outil-{s}.js": (ASSETS / f"outil-{s}.js").read_text(encoding="utf-8") for s, _ in OUTILS}
+    pages |= {f: (ASSETS / f).read_bytes() for f in ICONES}
+    if not coin:
+        pages["manifest.webmanifest"] = json.dumps(MANIFESTE, ensure_ascii=False, indent=1) + "\n"
+        # La liste des fichiers gardés hors ligne, avec leur empreinte (tout sauf les vidéos et le plan du site)
+        octets = lambda c: c if isinstance(c, bytes) else c.encode()
+        gardes = {f: hashlib.sha256(octets(c)).hexdigest()[:8] for f, c in pages.items()}
+        modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
+        liste = json.dumps(gardes, separators=(",", ":"))
+        pages["sitemap.xml"] = plan_du_site(list(pages))
+        pages["sw.js"] = modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste))
+        pages[".nojekyll"] = ""                                   # GitHub Pages sert les fichiers tels quels
+    COIN = None
+    return pages
+
+
+def main() -> None:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--dry-run", action="store_true")
+    a = p.parse_args()
+
+    lire = lambda f: json.loads((ASSETS / f).read_text(encoding="utf-8"))
+    coin = charger_coin()
+    d = {"poneys": lire("listes-tournoi.json"), "cartes_1": lire("cartes-chapitre1.json"), "chapitre_1": [deck_chapitre_1(s) for s in CHAPITRE_1],
+         "essais": [(cle, nom, deck_json(f)) for cle, nom, f in ESSAIS], "essais_coin": coin.essais() if coin else [],
+         "mini": lire("mini-videos.json") if (ASSETS / "mini-videos.json").exists() else [],
+         **{x: lire(f"{x}.json") for x in ("extensions", "starters", "stories", "meta", "videos")}}
+    images = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    decks, listes = coin.sources() if coin else ([], [])
+    manquants = sorted(i for i in ids_utilises(decks + d["chapitre_1"], listes + d["extensions"] + list(d["poneys"].values())
+                                               + [{"cartes": cartes_deck(x)} for x in [*decks, *(x for _, _, x in d["essais"] + d["essais_coin"])]]) if str(i) not in images)
+    for i in manquants:
+        print(f"adresse d'image à lire : https://ponyrec.net/cards/{i}")
+    if not a.dry_run:
+        with ThreadPoolExecutor(6) as pool:                      # quelques fiches à la fois, pour ne pas charger PonyRec
+            images.update(zip(map(str, manquants), pool.map(url_image, manquants)))
+
+    maj = datetime.date.today().strftime("%d/%m/%Y")
+    public = construire(d, images, maj)
+    verifier_public(public, coin)
+    sites = [(DOCS, public)] + ([(PRIVE / "site", construire(d, images, maj, coin))] if coin else [])
+    for dossier, pages in sites:
+        print(f"écriture dans {dossier.relative_to(RACINE)}/ : {', '.join(pages)}")
+    if a.dry_run:
+        print("(simulation : contrôle du site public passé, rien n'a été demandé à PonyRec ni écrit)")
+        return
+    if manquants:
+        CACHE.write_text(json.dumps(dict(sorted(images.items(), key=lambda x: int(x[0]))), indent=1) + "\n", encoding="utf-8")
+    for dossier, pages in sites:
+        dossier.mkdir(parents=True, exist_ok=True)
+        for f, contenu in pages.items():
+            (dossier / f).write_bytes(contenu if isinstance(contenu, bytes) else contenu.encode())
+        print(f"ok : {dossier}/index.html")
 
 
 if __name__ == "__main__":

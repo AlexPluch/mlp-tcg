@@ -1,6 +1,6 @@
 # Pinkie Pie
 
-Le deck des **Objets** : des bonus qui restent d'un tour à l'autre, et des effets qui éteignent les Inspo Boost adverses. C'est le modèle de la [v2 du coin d'Alexandre](pinkie-pie.html#v2).
+Le deck des **Objets** : des bonus qui restent d'un tour à l'autre, et des effets qui éteignent les Inspo Boost adverses.
 
 ## Comment elle gagne
 
@@ -22,8 +22,6 @@ Le deck des **Objets** : des bonus qui restent d'un tour à l'autre, et des effe
 - **Tour 6 (7 Scènes) :** BP02-GR03 (5), puis Party Cannon pour 2 Scènes, dans le même tour, sinon la réduction est perdue. Avant, Party Cannon se paie 4.
 - **Deux porteurs valent mieux qu'un.** Un seul retrait ne doit pas éteindre tous tes bonus.
 
-Le guide détaillé, tour par tour, est dans [jouer Pinkie Pie](guide-pinkie-pie.html).
-
 ## Les erreurs fréquentes
 
 - **Empiler ses espoirs sur une seule Pinkie.** Un personnage ne porte qu'un Objet : le deuxième envoie le premier en défausse.
@@ -39,17 +37,17 @@ Le guide détaillé, tour par tour, est dans [jouer Pinkie Pie](guide-pinkie-pie
 
 ### Avec Twilight
 
-- Twilight SD01A-SR01 (v1.1) sur un porteur à 5 ou moins, avant qu'il reçoive Party Cannon.
+- Twilight SD01A-SR01 (starter) sur un porteur à 5 ou moins, avant qu'il reçoive Party Cannon.
 - Twilight CR01 (-3) efface la moitié d'un Party Cannon plein.
 
 ### Avec Pinkie Pie
 
 - Le duel miroir : le premier qui a deux porteurs d'Objet est bien placé, car un seul retrait ne l'éteint plus.
-- Ton Party Cannon (v2) compte aussi ses personnages.
+- Ton Party Cannon compte aussi ses personnages.
 
 ## Version chapitre 1
 
-Le plan Objets marche dès le starter, avec Gummy pour piocher. La liste est celle du [deck de la démo](pinkie-pie.html) : elle ne contient que des cartes des starters et de Fantasy Wonderland.
+Le plan Objets marche dès le starter, avec Gummy pour piocher. La liste ne contient que des cartes des starters et de Fantasy Wonderland.
 
 - **Le moteur :** Pinkie SD01C-C01 pioche 1 à chaque fin de tour si un Gummy est en jeu.
 - **Les Objets à 1** (Balloon, Instrument Set) activent SD01C-SR01 pour presque rien.

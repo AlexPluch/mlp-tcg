@@ -38,8 +38,8 @@ Des Pégases qui **changent de couloir** pendant leur tour, pour se retrouver fa
 
 ### Avec Twilight
 
-- Twilight SD01A-SR01 (v1.1) ou Time for Clean-up! (v2) sur Rainbow Dash BP02-GR05 : c'est elle qui déplace les autres.
-- Twilight SD01A-C02 et C01 (v2) tiennent mieux un couloir que les cartes à bonus d'un tour.
+- Twilight SD01A-SR01 (starter) ou Time for Clean-up! sur Rainbow Dash BP02-GR05 : c'est elle qui déplace les autres.
+- Twilight SD01A-C02 et C01 tiennent mieux un couloir que les cartes à bonus d'un tour.
 
 ### Avec Pinkie Pie
 

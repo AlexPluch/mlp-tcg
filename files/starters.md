@@ -32,7 +32,7 @@ Les chiffres viennent du contenu exact des boîtes, relevé sur le [wiki fan](ht
 
 ## Jouer à deux avec deux starters
 
-N'importe quelle paire fonctionne. Twilight contre Pinkie Pie est celle de la [vidéo officielle](https://www.youtube.com/watch?v=F1PQVxPw8BI) : pratique pour apprendre avec les mêmes cartes sous les yeux. Le [face-à-face](face-a-face.html) détaille ce duel.
+N'importe quelle paire fonctionne. Twilight contre Pinkie Pie est celle de la [vidéo officielle](https://www.youtube.com/watch?v=F1PQVxPw8BI) : pratique pour apprendre avec les mêmes cartes sous les yeux. Chaque guide dit comment battre l'autre : [Twilight Sparkle](poney-twilight-sparkle.html), [Pinkie Pie](poney-pinkie-pie.html).
 
 ## Et après le starter ?
 

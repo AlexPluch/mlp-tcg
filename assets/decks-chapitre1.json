@@ -856,5 +856,456 @@
     ]
    }
   ]
+ },
+ "twilight-sparkle": {
+  "titre": "Deck Twilight Sparkle",
+  "version": "chapitre 1",
+  "main_character": {
+   "qte": 1,
+   "nom": "Twilight Sparkle",
+   "num": "SD01-RR01",
+   "ponyrec": 279
+  },
+  "scene": {
+   "qte": 15,
+   "nom": "Golden Oak Library",
+   "num": "SD01-ER01",
+   "ponyrec": 236
+  },
+  "story": {
+   "nom": "The Ticket Master",
+   "cartes": [
+    {
+     "qte": 1,
+     "nom": "I",
+     "num": "BP01-C25",
+     "ponyrec": 25
+    },
+    {
+     "qte": 1,
+     "nom": "II",
+     "num": "BP01-C26",
+     "ponyrec": 26
+    },
+    {
+     "qte": 1,
+     "nom": "III",
+     "num": "BP01-C27",
+     "ponyrec": 27
+    },
+    {
+     "qte": 1,
+     "nom": "IV",
+     "num": "BP01-C28",
+     "ponyrec": 28
+    }
+   ]
+  },
+  "sections": [
+   {
+    "titre": "Personnages",
+    "cartes": [
+     {
+      "qte": 4,
+      "nom": "Twilight Sparkle",
+      "num": "BP01-U01",
+      "ponyrec": 49,
+      "cout_insp": "1/1",
+      "effet": "Farewell : pioche 1"
+     },
+     {
+      "qte": 1,
+      "nom": "Spike",
+      "num": "BP01-U13",
+      "ponyrec": 61,
+      "cout_insp": "1/1",
+      "effet": "Appear : défausse 1, pioche 1"
+     },
+     {
+      "qte": 4,
+      "nom": "Twilight Sparkle",
+      "num": "SD01A-C02",
+      "ponyrec": 261,
+      "cout_insp": "2/4",
+      "effet": ""
+     },
+     {
+      "qte": 3,
+      "nom": "Twilight Sparkle",
+      "num": "BP01-CR07",
+      "ponyrec": 133,
+      "cout_insp": "2/3",
+      "effet": "+2 pendant ton tour si un Événement est en défausse"
+     },
+     {
+      "qte": 4,
+      "nom": "Twilight Sparkle",
+      "num": "SD01A-U01",
+      "ponyrec": 269,
+      "cout_insp": "3/4",
+      "effet": "Appear : +2"
+     },
+     {
+      "qte": 4,
+      "nom": "Twilight Sparkle",
+      "num": "SD01A-C01",
+      "ponyrec": 260,
+      "cout_insp": "3/5",
+      "effet": ""
+     },
+     {
+      "qte": 2,
+      "nom": "Twilight Sparkle",
+      "num": "SD01-SR01",
+      "ponyrec": 208,
+      "cout_insp": "3/4",
+      "effet": "Tap : pioche 1, défausse 1"
+     },
+     {
+      "qte": 3,
+      "nom": "Twilight Sparkle",
+      "num": "BP01-CR01",
+      "ponyrec": 127,
+      "cout_insp": "4/5",
+      "effet": "Appear : un adversaire -3 si un Événement est en défausse"
+     },
+     {
+      "qte": 3,
+      "nom": "Twilight Sparkle",
+      "num": "SD01-U01",
+      "ponyrec": 201,
+      "cout_insp": "4/5",
+      "effet": "Appear : pioche 2 si la carte du dessus est un Événement"
+     },
+     {
+      "qte": 1,
+      "nom": "Twilight Sparkle",
+      "num": "BP01-C02",
+      "ponyrec": 2,
+      "cout_insp": "4/5",
+      "effet": "Appear : pioche 1 si un Événement est en défausse"
+     },
+     {
+      "qte": 1,
+      "nom": "Twilight Sparkle",
+      "num": "PR13",
+      "ponyrec": 851,
+      "cout_insp": "5/5",
+      "effet": "Adventure : tes Licornes +1"
+     },
+     {
+      "qte": 2,
+      "nom": "Twilight Sparkle",
+      "num": "BP01-C03",
+      "ponyrec": 3,
+      "cout_insp": "7/9",
+      "effet": ""
+     }
+    ]
+   },
+   {
+    "titre": "Événements",
+    "cartes": [
+     {
+      "qte": 4,
+      "nom": "Found Scroll",
+      "num": "BP01-SPR21",
+      "ponyrec": 107,
+      "cout_insp": "1",
+      "effet": "Avec une Twilight en jeu : pioche 2, défausse 1"
+     },
+     {
+      "qte": 3,
+      "nom": "Deliver letters",
+      "num": "BP01-SPR03",
+      "ponyrec": 89,
+      "cout_insp": "1",
+      "effet": "Pioche 1 si Twilight ou Spike est en jeu"
+     },
+     {
+      "qte": 4,
+      "nom": "Field Reference",
+      "num": "SD01A-SPR01",
+      "ponyrec": 275,
+      "cout_insp": "2",
+      "effet": "Une Twilight +2"
+     },
+     {
+      "qte": 1,
+      "nom": "Accidentally Burnt Book",
+      "num": "BP01-SPR18",
+      "ponyrec": 104,
+      "cout_insp": "2",
+      "effet": "Un personnage +2"
+     },
+     {
+      "qte": 1,
+      "nom": "Head Up to the Night Sky",
+      "num": "BP01-SPR20",
+      "ponyrec": 106,
+      "cout_insp": "2",
+      "effet": "Une Twilight de coût 3 ou moins +3"
+     },
+     {
+      "qte": 1,
+      "nom": "Wire Accident",
+      "num": "BP01-SPR10",
+      "ponyrec": 96,
+      "cout_insp": "2",
+      "effet": "Si l'adversaire a plus de Plans que toi : retire un personnage adverse de coût 3 ou moins"
+     },
+     {
+      "qte": 2,
+      "nom": "Time for Clean-up!",
+      "num": "BP01-SPR02",
+      "ponyrec": 88,
+      "cout_insp": "3",
+      "effet": "Retire un personnage adverse d'Insp. 4 ou moins"
+     },
+     {
+      "qte": 2,
+      "nom": "Search the Library",
+      "num": "SD01A-SPR02",
+      "ponyrec": 276,
+      "cout_insp": "3",
+      "effet": "Pioche 2"
+     }
+    ]
+   }
+  ]
+ },
+ "pinkie-pie": {
+  "titre": "Deck Pinkie Pie",
+  "version": "chapitre 1",
+  "main_character": {
+   "qte": 1,
+   "nom": "Pinkie Pie",
+   "num": "SD01-RR03",
+   "ponyrec": 319
+  },
+  "scene": {
+   "qte": 15,
+   "nom": "Sugarcube Corner",
+   "num": "SD01-ER03",
+   "ponyrec": 238
+  },
+  "story": {
+   "nom": "Party of One",
+   "cartes": [
+    {
+     "qte": 1,
+     "nom": "I",
+     "num": "BP01-C33",
+     "ponyrec": 33
+    },
+    {
+     "qte": 1,
+     "nom": "II",
+     "num": "BP01-C34",
+     "ponyrec": 34
+    },
+    {
+     "qte": 1,
+     "nom": "III",
+     "num": "BP01-C35",
+     "ponyrec": 35
+    },
+    {
+     "qte": 1,
+     "nom": "IV",
+     "num": "BP01-C36",
+     "ponyrec": 36
+    }
+   ]
+  },
+  "sections": [
+   {
+    "titre": "Personnages",
+    "cartes": [
+     {
+      "qte": 2,
+      "nom": "Gummy",
+      "num": "SD01C-SR02",
+      "ponyrec": 314,
+      "cout_insp": "1/1",
+      "effet": "Farewell : pioche 1, défausse 1"
+     },
+     {
+      "qte": 2,
+      "nom": "Gummy",
+      "num": "SD01C-C05",
+      "ponyrec": 304,
+      "cout_insp": "1/2"
+     },
+     {
+      "qte": 4,
+      "nom": "Pinkie Pie",
+      "num": "SD01C-C01",
+      "ponyrec": 300,
+      "cout_insp": "2/3",
+      "effet": "Fin de ton tour : pioche 1 si un Gummy est en jeu"
+     },
+     {
+      "qte": 2,
+      "nom": "Pinkie Pie",
+      "num": "SD01C-SR01",
+      "ponyrec": 313,
+      "cout_insp": "2/3",
+      "effet": "+2 tant qu'un de tes personnages porte un Objet"
+     },
+     {
+      "qte": 3,
+      "nom": "Pinkie Pie",
+      "num": "SD01C-U01",
+      "ponyrec": 309,
+      "cout_insp": "2/4"
+     },
+     {
+      "qte": 1,
+      "nom": "Pinkie Pie",
+      "num": "SD01-GR03",
+      "ponyrec": 226,
+      "cout_insp": "2/3",
+      "effet": "Pre-plan (si retirée en tant que Plan) : tous tes personnages +1"
+     },
+     {
+      "qte": 3,
+      "nom": "Gummy",
+      "num": "SD01C-U04",
+      "ponyrec": 312,
+      "cout_insp": "3/4",
+      "effet": "+2 pendant ton tour"
+     },
+     {
+      "qte": 3,
+      "nom": "Pinkie Pie",
+      "num": "SD01C-U02",
+      "ponyrec": 310,
+      "cout_insp": "3/4",
+      "effet": "+2 pendant ton tour si un Objet est en défausse"
+     },
+     {
+      "qte": 1,
+      "nom": "Pinkie Pie",
+      "num": "BP01-C06",
+      "ponyrec": 6,
+      "cout_insp": "3/4",
+      "effet": "Farewell : pioche 1"
+     },
+     {
+      "qte": 3,
+      "nom": "Mrs. Cake",
+      "num": "SD01C-U03",
+      "ponyrec": 311,
+      "cout_insp": "4/5",
+      "effet": "Appear : un adversaire -2"
+     },
+     {
+      "qte": 2,
+      "nom": "Gummy",
+      "num": "BP01-SR09",
+      "ponyrec": 81,
+      "cout_insp": "4/5",
+      "effet": "Farewell : pioche 2, défausse 1"
+     },
+     {
+      "qte": 1,
+      "nom": "Mrs. Cake",
+      "num": "SD01C-C03",
+      "ponyrec": 302,
+      "cout_insp": "4/6"
+     },
+     {
+      "qte": 1,
+      "nom": "Zecora",
+      "num": "BP01-SR13",
+      "ponyrec": 85,
+      "cout_insp": "5/6",
+      "effet": "Appear : retire un adversaire d'Insp. 5 ou moins si il a plus de Plans"
+     },
+     {
+      "qte": 2,
+      "nom": "Pinkie Pie",
+      "num": "SD01C-C02",
+      "ponyrec": 301,
+      "cout_insp": "6/8"
+     }
+    ]
+   },
+   {
+    "titre": "Objets",
+    "cartes": [
+     {
+      "qte": 4,
+      "nom": "Pinkie's Flying Balloon",
+      "num": "SD01C-SPR04",
+      "ponyrec": 318,
+      "cout_insp": "1",
+      "effet": "Sur Pinkie : +1"
+     },
+     {
+      "qte": 4,
+      "nom": "Instrument Set",
+      "num": "SD01C-SPR02",
+      "ponyrec": 316,
+      "cout_insp": "1",
+      "effet": "+1 pendant ton tour"
+     },
+     {
+      "qte": 2,
+      "nom": "Head Umbrella",
+      "num": "SD01C-SPR03",
+      "ponyrec": 317,
+      "cout_insp": "3",
+      "effet": "+2 pendant le tour adverse"
+     },
+     {
+      "qte": 2,
+      "nom": "Funny Glasses",
+      "num": "SD01-SPR07",
+      "ponyrec": 220,
+      "cout_insp": "3",
+      "effet": "Sur Pinkie : part à sa place si elle devait être retirée"
+     }
+    ]
+   },
+   {
+    "titre": "Événements",
+    "cartes": [
+     {
+      "qte": 3,
+      "nom": "Blue Curse",
+      "num": "SD01C-SPR01",
+      "ponyrec": 315,
+      "cout_insp": "2",
+      "effet": "Pioche 2, défausse 1"
+     },
+     {
+      "qte": 2,
+      "nom": "Meteor Shower",
+      "num": "SD01-SPR06",
+      "ponyrec": 219,
+      "cout_insp": "2",
+      "effet": "Récupère un Objet de coût 2 ou moins"
+     },
+     {
+      "qte": 2,
+      "nom": "Make a Cake",
+      "num": "BP01-SPR11",
+      "ponyrec": 97,
+      "cout_insp": "2",
+      "effet": "Récupère un personnage de coût 3 ou moins"
+     },
+     {
+      "qte": 1,
+      "nom": "Time for Clean-up!",
+      "num": "BP01-SPR02",
+      "ponyrec": 88,
+      "cout_insp": "3",
+      "effet": "Retire un adversaire d'Insp. 4 ou moins"
+     }
+    ]
+   }
+  ]
  }
 }

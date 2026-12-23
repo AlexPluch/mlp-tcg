@@ -39,12 +39,12 @@ Le deck des **Plans piégés** : tu fais Intervene, et c'est toi qui perds un pe
 ### Avec Twilight
 
 - Twilight SD01-U01 et CR01 (4/5) sont les bonnes cartes pour faire Intervene : hors de portée des trois pièges.
-- Wire Accident (v2) marche souvent, car elle a beaucoup de Plans.
+- Wire Accident marche souvent, car elle a beaucoup de Plans.
 
 ### Avec Pinkie Pie
 
 - Mrs. Cake U03 et Gummy SR09 (4/5) sont aussi hors de portée.
-- Zecora (v1) marche souvent, pour la même raison que Wire Accident.
+- Zecora marche souvent, pour la même raison que Wire Accident.
 - Ne mets pas ton meilleur Objet sur une Pinkie à 2 ou 3 qui va faire Intervene : il partirait avec elle.
 
 ## Version chapitre 1

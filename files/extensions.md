@@ -29,4 +29,4 @@ Un deck du chapitre 1 n'utilise ni l'un ni l'autre : tu n'as besoin de cette rè
 ## Avant d'acheter
 
 - Un deck du chapitre 1 reste jouable tel quel : aucune rotation ni carte bannie n'est annoncée en anglais.
-- Les cartes ci-dessous sont **des pistes, pas une liste d'achats**. Je ne les ai pas encore testées. Deux autres cartes de Discord!!!, Party Cannon et Pinkie BP02-U05, sont déjà dans la [v2 Pinkie Pie](pinkie-pie.html#v2) du coin d'Alexandre.
+- Les cartes ci-dessous sont **des pistes, pas une liste d'achats**. Je ne les ai pas encore testées. Deux autres cartes de Discord!!!, Party Cannon et Pinkie BP02-U05, sont dans la liste de tournoi du [guide Pinkie Pie](poney-pinkie-pie.html).

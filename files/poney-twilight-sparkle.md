@@ -1,6 +1,6 @@
 # Twilight Sparkle
 
-Le deck des **Événements en défausse** : quelques Événements joués tôt, et toutes ses Twilight deviennent plus fortes. C'est le modèle de la [v2 du coin d'Alexandre](twilight.html#v2).
+Le deck des **Événements en défausse** : quelques Événements joués tôt, et toutes ses Twilight deviennent plus fortes.
 
 ## Comment elle gagne
 
@@ -23,8 +23,6 @@ Le deck des **Événements en défausse** : quelques Événements joués tôt, e
 - **Un retrait vaut plus avant le Contact** : le couloir est vide, ton personnage fait une action au lieu d'un combat.
 - **The Ticket Master, étape III :** elle ajoute une Scène. Elle peut servir d'Inspo Boost dès le couloir suivant, et tu paieras tes gros personnages un tour plus tôt.
 
-Le guide détaillé, tour par tour, est dans [jouer Twilight Sparkle](guide-twilight.html).
-
 ## Les erreurs fréquentes
 
 - **Garder tous ses Événements pour plus tard.** Le premier doit partir tout de suite : il active le reste du deck.
@@ -40,12 +38,11 @@ Le guide détaillé, tour par tour, est dans [jouer Twilight Sparkle](guide-twil
 ### Avec Twilight
 
 - Le duel miroir : pose un Événement en premier, et garde CR01 pour la réponse.
-- En v1.1, Twilight SD01A-SR01 retire presque tout ce qu'elle joue avant 6 Scènes.
+- Twilight SD01A-SR01 (starter) retire presque tout ce qu'elle joue avant 6 Scènes.
 
 ### Avec Pinkie Pie
 
 - Pinkie SR01 avec un Balloon (6) sort de portée de Time for Clean-up!, mais reste une cible pour Wire Accident (coût 2).
-- Le duel avec la v1.1 est détaillé dans le [face-à-face](face-a-face.html).
 
 ## Version chapitre 1
 

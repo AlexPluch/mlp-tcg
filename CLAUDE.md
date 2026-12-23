@@ -3,9 +3,9 @@
 My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange avec visuels.
 
 ## Commandes
-- Image « WANTED » pour Discord : `python3 -I wanted.py assets/wanted-<deck>.json --dry-run`, puis sans `--dry-run`. Elle télécharge les visuels manquants depuis PonyRec vers `assets/cartes/<numéro>.webp` et écrit `output/wanted-<deck>.html` et `.png`.
+- Image « WANTED » pour Discord : `python3 -I wanted.py prive/assets/wanted-<deck>.json --dry-run`, puis sans `--dry-run`. Elle télécharge les visuels manquants depuis PonyRec vers `assets/cartes/<numéro>.webp` et écrit `output/wanted-<deck>.html` et `.png`.
 
-- Mini-site : `python3 -I site.py --dry-run`, puis sans `--dry-run`. Il lit `assets/deck-*.json`, les listes wanted / trade et `files/*.md`, complète le cache `assets/ponyrec-images.json` (adresses og:image, aucune image téléchargée) et écrit `docs/` (servi par GitHub Pages). Aperçu local : `python3 -m http.server 8765 --directory docs`.
+- Mini-site : `python3 -I site.py --dry-run`, puis sans `--dry-run`. Il lit `assets/*.json` et `files/*.md`, complète le cache `assets/ponyrec-images.json` (adresses og:image, aucune image téléchargée) et écrit `docs/` (public, servi par GitHub Pages) puis, si `prive/coin.py` existe, `prive/site/` (le même site avec les pages personnelles, à ouvrir en local). Aperçu local : `python3 -m http.server 8765 --directory docs`.
 - Aide de jeu : modifier `assets/aide-de-jeu.html` (fragment HTML + SVG, styles `.feuille` dans `site.py`), relancer `site.py`, puis le PDF : `google-chrome --headless --user-data-dir=$(mktemp -d) --no-pdf-header-footer --print-to-pdf=output/aide-de-jeu.pdf file://$PWD/docs/aide-de-jeu.html`. Vérifier qu'elle tient en 2 pages.
 
 - Mini-vidéos verticales : `python3 -I mini_videos.py --dry-run`, puis sans (1 min 45 ; `--seulement mini-meta` pour une seule). Scènes et textes de publication dans `assets/mini-videos.json` ; écrit `docs/mini-*.mp4`, `docs/mini-*.svg` et `output/publications.md`. Relancer `site.py` ensuite. Regarder le rendu avant de publier.
@@ -18,15 +18,16 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Mini-vidéos : uniquement nos textes et nos chiffres. Pas de visuel Kayou, pas d'extrait d'une autre chaîne ; citer la chaîne et la minute.
 - Aucun règlement de tournoi officiel connu : sur `competition.md`, séparer la règle (numéro) de la proposition du site.
 - Une règle du jeu se vérifie dans le règlement officiel v1.3.0 (lien dans `files/regles.md`, lisible avec `pdftotext -layout`), pas de mémoire ni dans un guide seul.
-- Une fiche par deck : `files/deck-<poney>.md` (version montée, banc, version visée, liste d'achats). Les conseils de jeu sont dans `files/guide-<poney>.md`, et leur résumé d'une page dans `files/antiseche.md`.
+- **Privé :** tout ce qui est personnel (decks montés, guides de ces decks, face-à-face, antisèches, échanges) vit dans `prive/`, hors de Git, comme `About.md` et `Roadmap.md`. `verifier_public` arrête la génération avant toute écriture si une donnée personnelle ou un lien vers une page privée arrive dans `docs/` : corriger le texte, ne pas assouplir `INTERDITS`. Ne jamais faire lire `prive/` par une page publique.
+- Une fiche par deck : `prive/files/deck-<poney>.md` (version montée, banc, version visée, liste d'achats). Les conseils de jeu sont dans `prive/files/guide-<poney>.md`, et leur résumé d'une page dans `prive/files/antiseche.md`.
 - Vérifier le texte d'une carte sur le wiki fan ou PonyRec avant de la conseiller ; le lien PonyRec d'une carte est sur sa page du wiki ; s'il y manque, lire l'`og:image` des fiches PonyRec voisines, qui contient le numéro de la carte. Ne jamais deviner un identifiant PonyRec.
 - Visuels nommés par numéro de carte (`BP01-SPR21.webp`).
 - Tout script qui modifie quelque chose propose `--dry-run`.
-- Une decklist modifiée dans `files/deck-<poney>.md` doit l'être aussi dans `assets/deck-<poney>.json` (le site affiche le JSON), et la version visée dans `assets/deck-<poney>-v2.json` (page Main d'essai). Quand une v2 est montée, revoir aussi `ESSAIS` dans `site.py`, le guide et l'antisèche.
-- `site.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
+- Une decklist modifiée dans `prive/files/deck-<poney>.md` doit l'être aussi dans `prive/assets/deck-<poney>.json` (le site affiche le JSON), et la version visée dans `prive/assets/deck-<poney>-v2.json` (page Main d'essai). Quand une v2 est montée, revoir aussi `ESSAIS` dans `prive/coin.py`, le guide et l'antisèche.
+- `prive/coin.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
 - FAQ (`files/faq.md`) : `## ` = thème (repris dans le sommaire), `### ` = question ; chaque réponse cite le numéro de la règle officielle quand elle existe.
 - Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `TITRES` (titre Google, 60 caractères environ), `DESCRIPTIONS` et `MENU` de `site.py` (2e ligne comprise). Le sitemap suit tout seul.
-- Les pages publiques s'adressent à tous : pas de « mes decks » hors de la rubrique « Le coin d'Alexandre » (`decks.html` et ses sous-pages).
+- Les pages publiques s'adressent à tous : pas de « mes decks », pas de prénom, pas de version personnelle (« v1.1 »). Les listes « chapitre 1 » des guides sont dans `assets/decks-chapitre1.json`, indépendantes des decks montés.
 - Une ligne `{{nom}}` dans une page Markdown est remplacée par un schéma ou un tableau calculé (`blocs_meta`, `blocs_cartes`). Les chiffres de la méta sont dans `assets/meta.json`.
 - La méta France est une **estimation** : le dire sur la page tant qu'il n'y a pas de résultats français, et ne jamais inventer de pourcentages.
 - Effets en français : `assets/cartes-chapitre1.json` (toutes les cartes SD01, BP01, PR). Une carte corrigée là doit l'être aussi dans les decklists qui la citent.
