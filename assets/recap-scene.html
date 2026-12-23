@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Récap vidéo</title>
+<!-- Scène de recap_video.py : render(t) dessine l'image à la seconde t. Tout est dessiné ici : aucun visuel Hasbro ou Kayou. -->
+<style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W = 1080, H = 1920, g = document.getElementById('c').getContext('2d'), PI = Math.PI, TAU = 2 * PI;
+const Q = new URLSearchParams(location.search), SITE = Q.get('site') || 'alexpluch.github.io/mlp-tcg', VIDEO = Q.get('video') || 'tcg';   // tcg, poney ou meta
+const DUREE = 26, POLICE = 'Manjari, Ubuntu, sans-serif';
+const borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
+const prog = (t, a, d) => borne((t - a) / d), doux = k => k * k * (3 - 2 * k), sortie = k => 1 - (1 - k) ** 3;
+const rebond = k => k <= 0 ? 0 : k >= 1 ? 1 : 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2;
+const alea = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const degrade = (y0, y1, ...c) => { const d = g.createLinearGradient(0, y0, 0, y1); c.forEach((x, i) => d.addColorStop(i / (c.length - 1), x)); return d; };
+const place = (x, y, e, r, f, a = 1) => { g.save(); g.translate(x, y); g.rotate(r); g.scale(e, e); g.globalAlpha *= a; f(); g.restore(); };
+const rond = (x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); };
+const boite = (x, y, w, h, r, c) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+const ARC = ['#ff7d9c', '#ffab6b', '#ffe07a', '#8fe3a4', '#7cc8f5', '#b79af0'];
+
+function etoile(x, y, r, c, rot = 0, branches = 5, creux = .48) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = c; g.beginPath();
+  for (let i = 0; i < branches * 2; i++) { const q = i % 2 ? r * creux : r, a = i * PI / branches - PI / 2; g.lineTo(q * Math.cos(a), q * Math.sin(a)); }
+  g.closePath(); g.lineJoin = 'round'; g.lineWidth = r * .22; g.strokeStyle = c; g.stroke(); g.fill(); g.restore();
+}
+const eclat = (x, y, r, a = 1, c = '#fff') => { g.save(); g.globalAlpha *= a; etoile(x, y, r, c, 0, 4, .16); g.restore(); };
+function paillettes(t, n, graine, y0 = 0, y1 = H) {
+  for (let i = 0; i < n; i++) {
+    const v = .5 + .5 * Math.sin(t * (2 + 3 * alea(i + graine)) + i * 7);
+    eclat(alea(i * 3 + graine) * W, y0 + ((alea(i * 5 + graine) * (y1 - y0) - t * 18 * alea(i)) % (y1 - y0) + (y1 - y0)) % (y1 - y0), 6 + 15 * alea(i * 9 + graine), v * .9);
+  }
+}
+function nuage(x, y, e, c = '#fff', a = 1) {
+  place(x, y, e, 0, () => { g.fillStyle = c; g.beginPath();
+    for (const [a, b, r] of [[-120, 10, 58], [-55, -32, 74], [35, -46, 88], [115, -4, 64]]) { g.moveTo(a + r, b); g.arc(a, b, r, 0, TAU); } g.roundRect(-178, 0, 357, 68, 34); g.fill(); }, a);
+}
+function arcEnCiel(cx, cy, r, k, ep = 34, a = 1) {
+  g.save(); g.globalAlpha *= a; g.lineWidth = ep + 1.5; g.lineCap = 'butt';
+  ARC.forEach((c, i) => { g.strokeStyle = c; g.beginPath(); g.arc(cx, cy, r - i * ep, PI, PI + PI * k); g.stroke(); });
+  g.restore();
+}
+function colline(y, amp, per, dec, c) {
+  g.fillStyle = c; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 12) g.lineTo(x, y + amp * Math.sin((x + dec) / per) + amp * .4 * Math.sin((x + dec) / per * 2.3 + 1)); g.lineTo(W, H); g.fill();
+}
+function chateau(x, y, e, t) {
+  place(x, y, e, 0, () => {
+    const tour = (x, l, h, toit) => { boite(x - l / 2, -h, l, h + 20, 6, degrade(-h, 0, '#fff4fb', '#e3cdf2'));
+      g.fillStyle = toit; g.beginPath(); g.moveTo(x - l * .68, -h + 6); g.quadraticCurveTo(x - l * .1, -h - l * .7, x, -h - l * 1.6); g.quadraticCurveTo(x + l * .1, -h - l * .7, x + l * .68, -h + 6); g.fill();
+      g.fillStyle = '#ffe07a'; const f = Math.sin(t * 5 + x) * 5; g.beginPath(); g.moveTo(x, -h - l * 1.6 - 44); g.quadraticCurveTo(x + 24, -h - l * 1.6 - 38 + f, x + 46, -h - l * 1.6 - 28 + f); g.lineTo(x, -h - l * 1.6 - 14); g.fill(); g.fillRect(x - 2, -h - l * 1.6 - 44, 4, 50);
+      g.fillStyle = '#ffd27a'; g.beginPath(); g.roundRect(x - l * .13, -h + l * .45, l * .26, l * .44, [l * .13, l * .13, 3, 3]); g.fill(); };
+    tour(-135, 74, 170, '#f28fb8'); tour(135, 74, 190, '#8ec9f2'); tour(-66, 84, 265, '#a98be6'); tour(74, 84, 240, '#f7a86f'); tour(0, 104, 350, '#e56fa6');
+    boite(-172, -112, 344, 134, 8, degrade(-112, 10, '#fdeef8', '#d9c0ec')); for (let i = -4; i <= 4; i++) boite(i * 39 - 13, -128, 26, 24, 4, '#fdeef8');
+    g.fillStyle = '#8b62b8'; g.beginPath(); g.roundRect(-32, -72, 64, 94, [32, 32, 0, 0]); g.fill();
+  });
+}
+
+// Poney original, vu de profil, au galop. phase : 0 à 1 par foulée
+function poney(x, y, e, phase, robe = '#ffe0c4', crins = ['#35b8ad', '#ff8f7a', '#ffd66e']) {
+  const p = phase * TAU, saut = -16 * Math.abs(Math.sin(p));
+  place(x, y + saut * e, e, -.05 * Math.cos(p), () => {
+    const ombre = '#efbf9f', jambe = (x, y, dec, c, avant) => {
+      const a = Math.sin(p + dec) * .75, pli = Math.max(0, Math.cos(p + dec)) * (avant ? -1.0 : 1.0);
+      g.save(); g.translate(x, y); g.rotate(-a); g.strokeStyle = c; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 38; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 58); g.stroke();
+      g.translate(0, 58); g.rotate(pli); g.lineWidth = 31; g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 54); g.stroke(); g.lineWidth = 34; g.strokeStyle = '#c98a78'; g.beginPath(); g.moveTo(0, 58); g.lineTo(0, 63); g.stroke(); g.restore(); };
+    // queue
+    crins.forEach((c, i) => { const o = Math.sin(p + i * .7) * 14; g.strokeStyle = c; g.lineWidth = 34 - i * 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(-112, -28 + i * 6); g.bezierCurveTo(-190, -96 + i * 30 + o, -230, -10 + i * 26, -292 + i * 16, -46 + i * 40 + o * 1.6); g.stroke(); });
+    jambe(-78, 26, 2.6, ombre, false); jambe(72, 30, .5, ombre, true);
+    // corps et encolure
+    g.fillStyle = robe; g.beginPath(); g.moveTo(-124, -8); g.bezierCurveTo(-128, -76, -58, -82, 0, -66); g.bezierCurveTo(46, -56, 66, -96, 92, -158); g.bezierCurveTo(112, -196, 176, -176, 168, -128);
+    g.bezierCurveTo(158, -74, 128, -40, 112, 6); g.bezierCurveTo(98, 60, 40, 58, -6, 48); g.bezierCurveTo(-60, 64, -122, 62, -124, -8); g.fill();
+    jambe(-94, 22, 2.0, robe, false); jambe(88, 24, -.2, robe, true);
+    // tête
+    g.save(); g.translate(142, -172); g.rotate(.22 + .05 * Math.sin(p)); g.fillStyle = ombre; g.beginPath(); g.moveTo(-8, -44); g.quadraticCurveTo(-2, -102, 22, -104); g.quadraticCurveTo(38, -76, 24, -38); g.fill();
+    g.fillStyle = robe; g.beginPath(); g.ellipse(0, 0, 66, 56, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(62, 20, 42, 31, .16, 0, TAU); g.fill();
+    g.beginPath(); g.moveTo(-30, -40); g.quadraticCurveTo(-30, -100, -6, -108); g.quadraticCurveTo(14, -80, 6, -42); g.fill();
+    g.strokeStyle = '#6b3a4f'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.arc(24, -6, 15, .15 * PI, .85 * PI); g.stroke(); for (const a of [.2, .42]) { g.beginPath(); g.moveTo(24 + 15 * Math.cos(a), -6 + 15 * Math.sin(a)); g.lineTo(24 + 25 * Math.cos(a - .1), -6 + 25 * Math.sin(a - .1)); g.stroke(); }
+    g.lineWidth = 5; g.beginPath(); g.arc(68, 24, 17, .2 * PI, .62 * PI); g.stroke(); rond(88, 10, 4, '#c98a78'); g.globalAlpha = .5; rond(14, 26, 14, '#ff9aa8'); g.globalAlpha = 1; g.restore();
+    // crinière
+    crins.forEach((c, i) => { const o = Math.sin(p + 1 + i * .8) * 11; g.strokeStyle = c; g.lineWidth = 36 - i * 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(136 - i * 5, -226 + i * 12); g.bezierCurveTo(68 - i * 4, -238 + i * 24 + o, 62, -168 + i * 20, 2 + i * 12, -150 + i * 34 + o * 1.4); g.stroke(); });
+    g.strokeStyle = crins[1]; g.lineWidth = 26; g.beginPath(); g.moveTo(130, -226); g.quadraticCurveTo(176, -240, 184, -196); g.stroke();
+  });
+}
+
+function texte(s, y, taille, { c = '#5b2a72', t = 9, a = 0, bord = '#fff', poids = 700, x = W / 2, esp = .055 } = {}) {   // chaque mot arrive en rebondissant
+  g.font = `${poids} ${taille}px ${POLICE}`; g.textBaseline = 'middle'; g.textAlign = 'left';
+  const mots = s.split(' '), esc = g.measureText(' ').width, l = mots.map(m => g.measureText(m).width); let px = x - (l.reduce((q, w) => q + w, 0) + esc * (mots.length - 1)) / 2;
+  mots.forEach((m, i) => { const k = prog(t, a + i * esp, .4); if (k > 0) place(px + l[i] / 2, y + (1 - sortie(k)) * 40, mix(.6, 1, rebond(k)), 0, () => { g.lineJoin = 'round'; if (bord) { g.strokeStyle = bord; g.lineWidth = taille * .2; g.strokeText(m, -l[i] / 2, 0); } g.fillStyle = c; g.fillText(m, -l[i] / 2, 0); }, borne(k * 3)); px += l[i] + esc; });
+}
+
+function paysage(t, { arc = 1, haut = ['#8f7be0', '#d59be4', '#ffc3d4', '#ffe9c9'], ch = 1, defile = 60 } = {}) {
+  g.fillStyle = degrade(0, 1500, ...haut); g.fillRect(0, 0, W, H);
+  const s = g.createRadialGradient(W / 2, 1180, 40, W / 2, 1180, 780); s.addColorStop(0, '#fff6dccc'); s.addColorStop(1, '#fff6dc00'); g.fillStyle = s; g.fillRect(0, 0, W, H);
+  arcEnCiel(W / 2, 1260, 500, arc, 34, .92);
+  for (let i = 0; i < 6; i++) nuage(((alea(i + 4) * 1500 + t * (14 + 16 * alea(i))) % 1500) - 210, 150 + i * 168, .55 + .5 * alea(i + 9), '#fff', .62 + .3 * alea(i));
+  colline(1270, 38, 210, t * defile * .2 + 200, '#c9b6f0'); if (ch) chateau(W / 2, 1262, 1.15 * ch, t);
+  colline(1370, 46, 190, t * defile * .5, '#a5dcc4'); colline(1520, 44, 240, t * defile + 500, '#7fcfa6');
+  for (let i = 0; i < 16; i++) { const x = ((alea(i + 50) * 1300 - t * defile) % 1300 + 1300) % 1300 - 100, y = 1600 + 260 * alea(i + 80); g.strokeStyle = '#4fae83'; g.lineWidth = 5; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 34); g.stroke(); for (let k = 0; k < 5; k++) rond(x + 13 * Math.cos(k * TAU / 5), y + 13 * Math.sin(k * TAU / 5), 9, ARC[i % 6]); rond(x, y, 8, '#fff7d6'); }
+}
+
+function carte(x, y, e, r, c, n, sym = 1) {
+  place(x, y, e, r, () => { g.shadowColor = '#4a1f6655'; g.shadowBlur = 26; g.shadowOffsetY = 12; boite(-110, -152, 220, 304, 26, '#fff'); g.shadowColor = 'transparent'; boite(-96, -138, 192, 276, 18, c);
+    for (let i = 0; i < 6; i++) eclat(-70 + 140 * alea(i + 3), -110 + 210 * alea(i + 8), 12, .5); if (sym) etoile(0, -18, 54, '#fff6d8'); if (n != null) { rond(66, 106, 40, '#fff'); g.font = `700 58px ${POLICE}`; g.fillStyle = '#5b2a72'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 66, 113); } });
+}
+
+// Symboles originaux : ils disent le style de jeu, ce ne sont pas ceux des personnages
+const SYMBOLES = {
+  livre(t) { const o = .06 * Math.sin(t * 5); for (const s of [-1, 1]) { g.save(); g.scale(s, 1); g.rotate(o); g.fillStyle = '#6a3aa8'; g.beginPath(); g.roundRect(-4, -98, 172, 204, 14); g.fill(); g.fillStyle = '#fffaf0'; g.beginPath(); g.moveTo(0, -80); g.quadraticCurveTo(80, -116, 154, -86); g.lineTo(154, 86); g.quadraticCurveTo(80, 58, 0, 92); g.fill(); g.strokeStyle = '#cdb6e6'; g.lineWidth = 8; g.lineCap = 'round'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(28, -44 + i * 34); g.quadraticCurveTo(80, -66 + i * 34, 126, -50 + i * 34); g.stroke(); } g.restore(); } for (let i = 0; i < 5; i++) { const k = (t * .7 + i / 5) % 1; etoile((i - 2) * 46 + 16 * Math.sin(t * 4 + i), -100 - 120 * k, 20 * (1 - k) + 5, '#ffe07a', t * 2 + i); } },
+  vent(t) { g.lineCap = 'round'; [['#fff', -70, 210], ['#ffe07a', 0, 250], ['#fff', 70, 180]].forEach(([c, y, l], i) => { const d = 24 * Math.sin(t * 8 + i); g.strokeStyle = c; g.lineWidth = 30; g.beginPath(); g.moveTo(-l + d, y); g.lineTo(70 + d, y); g.arc(70 + d, y - (i === 2 ? -44 : 44), 44, i === 2 ? -PI / 2 : PI / 2, i === 2 ? PI * .75 : -PI * .75, i !== 2); g.stroke(); }); },
+  bouclier(t) { const e = 1 + .04 * Math.sin(t * 6); g.scale(e, e); g.fillStyle = '#fff'; const f = q => { g.beginPath(); g.moveTo(0, -130 * q); g.quadraticCurveTo(66 * q, -92 * q, 118 * q, -96 * q); g.quadraticCurveTo(130 * q, 70 * q, 0, 142 * q); g.quadraticCurveTo(-130 * q, 70 * q, -118 * q, -96 * q); g.quadraticCurveTo(-66 * q, -92 * q, 0, -130 * q); g.fill(); }; f(1); g.fillStyle = '#e8b93a'; f(.84); g.fillStyle = '#fff'; g.beginPath(); g.ellipse(0, 30, 40, 32, 0, 0, TAU); g.fill(); for (const [x, y] of [[-48, -16], [-18, -42], [18, -42], [48, -16]]) rond(x, y, 17, '#fff'); },
+  jarre(t) { const l = ['#fff', '#ffe07a']; for (let i = 0; i < 3; i++) { const x = (i - 1) * 118, on = Math.sin(t * 6 - i) > -.4; boite(x - 46, -78, 92, 170, 26, '#ffffff'); boite(x - 34, -8 + (i === 2 ? 40 : 0), 68, 88 - (i === 2 ? 40 : 0), 16, on ? '#ffd24a' : '#ffb84a'); boite(x - 36, -104, 72, 32, 10, '#7a3a10'); } etoile(0, -160 + 10 * Math.sin(t * 5), 40, '#ffe07a', Math.sin(t * 3) * .2); },
+  piege(t) { place(0, 0, 1, -.08 + .05 * Math.sin(t * 5), () => { boite(-92, -132, 184, 264, 24, '#fff'); boite(-78, -118, 156, 236, 16, '#6d6fc0'); g.font = `700 190px ${POLICE}`; g.fillStyle = '#ffe9f4'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, 18); }); for (let i = 0; i < 6; i++) { const a = i * TAU / 6 + t; eclat(170 * Math.cos(a), 160 * Math.sin(a), 26, .5 + .5 * Math.sin(t * 7 + i)); } },
+  cadeau(t) { const o = 12 * Math.abs(Math.sin(t * 6)); boite(-104, -30, 208, 148, 16, '#fff'); boite(-22, -30, 44, 148, 0, '#ffd24a'); g.save(); g.translate(0, -o); boite(-122, -82, 244, 60, 16, '#ffe3f0'); boite(-22, -82, 44, 60, 0, '#ffd24a'); g.strokeStyle = '#ffd24a'; g.lineWidth = 22; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(s * 44, -108, 42, 24, s * -.45, 0, TAU); g.stroke(); } g.restore(); for (let i = 0; i < 8; i++) { const k = (t * .9 + i / 8) % 1, a = -PI * (.15 + .7 * i / 7); g.globalAlpha = 1 - k; boite(190 * k * Math.cos(a) - 8, -110 + 170 * k * Math.sin(a), 18, 18, 4, ARC[i % 6]); g.globalAlpha = 1; } },
+};
+const DECKS = [['Twilight Sparkle', 'Choisis le bon moment', 'livre', '#9a6be0', '#5b2f9e'], ['Rainbow Dash', 'Attaque dès le début', 'vent', '#4fb6f2', '#1668a8'], ['Fluttershy', 'Tiens bon, puis renverse', 'bouclier', '#f3cf55', '#b98a10'],
+  ['Applejack', "Garde de l'énergie", 'jarre', '#ff9f52', '#b8560b'], ['Rarity', 'Tends des pièges', 'piege', '#a9b0f2', '#5b5f97'], ['Pinkie Pie', 'Équipe tes personnages', 'cadeau', '#ff8fc0', '#b32a74']];
+const D0 = 10, DD = 1.5;
+
+function deck(i, t, u = t - D0 - i * DD, ligne = DECKS[i][1], points = 430) {
+  const [nom, , sym, clair, fonce] = DECKS[i], cx = W / 2, cy = 800;
+  const f = g.createRadialGradient(cx, cy, 60, cx, cy, 1250); f.addColorStop(0, clair); f.addColorStop(1, fonce); g.fillStyle = f; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(cx, cy); g.rotate(t * .16); g.fillStyle = '#ffffff20'; for (let k = 0; k < 14; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 1700, k * TAU / 14, (k + .5) * TAU / 14); g.fill(); } g.restore();
+  paillettes(t, 34, i * 40); const k = rebond(prog(u, .02, .45));
+  rond(cx, cy, 300 * k, '#ffffff38'); rond(cx, cy, 258 * k, '#ffffff30'); place(cx, cy, 1.25 * k, (1 - k) * -.6, () => SYMBOLES[sym](t));
+  texte(nom, 1230, 118, { t: u, a: .08, c: fonce }); texte(ligne, 1370, 66, { t: u, a: .22, c: '#fff', bord: fonce });
+  for (let q = 0; q < 6; q++) etoile(cx + (q - 2.5) * 74, points, q === i ? 27 : 17, q <= i ? '#ffe07a' : '#ffffff66', q === i ? t * 2 : 0);
+}
+
+function but(t) {   // 4 à 7 s : l'histoire en 4 étapes ; 7 à 10 s : le face-à-face
+  paysage(t, { ch: 0, defile: 50, haut: ['#6fa8ea', '#a9c8f7', '#ffd6e4', '#fff0cf'] }); const u = t - 4;
+  if (t < 7) {
+    texte('Raconte ton histoire', 380, 98, { t: u, a: .1 }); texte("Le premier à l'étape IV gagne", 510, 62, { t: u, a: .45, c: '#fff', bord: '#7a4a9c' });
+    const P = [[190, 1120], [420, 960], [660, 1060], [880, 840]], av = borne((u - .8) / 1.7) * 3, n = Math.min(2, Math.floor(av)), q = doux(av - n);
+    g.lineCap = 'round'; g.setLineDash([2, 34]); g.strokeStyle = '#fff'; g.lineWidth = 16; g.beginPath(); P.forEach(p => g.lineTo(...p)); g.stroke(); g.setLineDash([]);
+    P.forEach(([x, y], i) => { const k = rebond(prog(u, .25 + i * .1, .4)), vu = av >= i - .02; rond(x, y, 82 * k, '#fff'); rond(x, y, 68 * k, vu ? (i === 3 ? '#ffc93c' : '#e0559b') : '#c9b6f0'); place(x, y + 6, k, 0, () => { g.font = `700 62px ${POLICE}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(['I', 'II', 'III', 'IV'][i], 0, 0); }); });
+    const x = mix(P[n][0], P[n + 1][0], q), y = mix(P[n][1], P[n + 1][1], q) - 128 - 90 * Math.sin(PI * q); for (let i = 1; i < 7; i++) eclat(x - i * 26, y + i * 14 + 8 * Math.sin(i * 3 + t * 9), 24 - i * 3, .8 - i * .1, '#fff3b8'); etoile(x, y, 50, '#ffd23f', Math.sin(t * 6) * .25);
+    if (u > 2.5) for (let i = 0; i < 26; i++) { const d = sortie(prog(u, 2.5, .6)), a = i * TAU / 26; etoile(880 + 270 * d * Math.cos(a), 840 + 270 * d * Math.sin(a), 17 * (1 - d) + 2, ARC[i % 6], a); }
+  } else {
+    const v = t - 7; texte('Trois couloirs', 380, 104, { t: v, a: .05 }); texte('Le plus inspiré reste !', 510, 68, { t: v, a: .4, c: '#fff', bord: '#7a4a9c' });
+    [[5, 3], [2, 4], [6, 5]].forEach(([a, b], i) => { const x = 215 + i * 325, k = rebond(prog(v, .15 + i * .1, .45)), choc = v - 1.25 - i * .32, gagne = a > b, f = sortie(prog(choc, 0, .55)), h = choc < 0 ? 40 * Math.max(0, 1 - Math.abs(choc + .12) / .14) : 0;
+      boite(x - 142, 690, 284, 850, 40, '#ffffff66'); const perd = d => ({ x: x + d * f * 60, r: f * d * .9, e: k * (1 - f * .75), al: 1 - f });
+      for (const [n, haut] of [[b, 1], [a, 0]]) { const p = (haut ? gagne : !gagne) ? perd(haut ? 1 : -1) : { x, r: 0, e: k * (1 + .1 * Math.sin(PI * prog(choc, 0, .4))), al: 1 }; g.save(); g.globalAlpha = borne(p.al); carte(p.x, (haut ? 900 + h : 1330 - h) + (haut ? -1 : 1) * 260 * ((haut ? gagne : !gagne) ? f : 0), p.e, p.r, haut ? '#7fb6f0' : '#f08fbc', n); g.restore(); }
+      if (choc > 0 && choc < .4) for (let q = 0; q < 10; q++) eclat(x + 190 * sortie(choc / .4) * Math.cos(q * TAU / 10), 1115 + 190 * sortie(choc / .4) * Math.sin(q * TAU / 10), 34 * (1 - choc / .4), 1, '#fff3b8'); });
+  }
+}
+
+function starter(t) {   // 19 à 22 s
+  const u = t - 19; paysage(t, { ch: 0, haut: ['#f49ac1', '#ffc0d3', '#ffe2c9', '#fff6da'] }); texte('Un starter suffit', 380, 112, { t: u, a: .1 }); texte('Un deck complet, prêt à jouer', 520, 62, { t: u, a: .4, c: '#fff', bord: '#a5407c' });
+  const o = sortie(prog(u, .55, .6)); for (let i = 0; i < 6; i++) { const a = (i - 2.5) * .27 * o; carte(W / 2 + 560 * Math.sin(a) * o, 1235 - 330 * o * Math.cos(a), .92, a, ['#ff9ec4', '#f28fb8', '#e56fa6', '#e56fa6', '#f28fb8', '#ff9ec4'][i], null); }
+  const k = rebond(prog(u, 0, .4)); place(W / 2, 1290, k, 0, () => { g.shadowColor = '#4a1f6655'; g.shadowBlur = 30; g.shadowOffsetY = 16; boite(-215, -120, 430, 330, 28, '#c2408a'); g.shadowColor = 'transparent'; boite(-215, -120, 430, 74, [28, 28, 0, 0], '#e56fa6'); etoile(0, 78, 78, '#ffe07a', Math.sin(t * 3) * .12); }); paillettes(t, 26, 300, 600, 1300);
+}
+
+function fin(t, l1 = 'Tout est expliqué', l2 = 'en français') {   // 22 à 26 s
+  const u = t - 22; paysage(t, { arc: doux(prog(u, .1, 1)), defile: 200, ch: .9, haut: ['#5d4fb8', '#a879d6', '#ffb0cb', '#ffe3bd'] }); paillettes(t, 40, 500, 0, 900);
+  texte(l1, 330, 100, { t: u, a: .15 }); texte(l2, 446, l2.length > 16 ? 84 : 100, { t: u, a: .4, c: '#c2307e' });
+  poney(mix(-320, 540, sortie(prog(u, .1, 1.7))) + 14 * Math.sin(t * 2), 1560, 1.02, t * 1.9);
+  const k = rebond(prog(u, .8, .5)); place(W / 2, 592, k, 0, () => { g.shadowColor = '#4a1f6655'; g.shadowBlur = 26; g.shadowOffsetY = 10; boite(-430, -62, 860, 124, 62, '#fff'); g.shadowColor = 'transparent'; g.font = `700 54px ${POLICE}`; g.fillStyle = '#5b2a72'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SITE, 0, 6); });
+  g.globalAlpha = prog(u, 1.2, .5); boite(W / 2 - 330, 1772, 660, 62, 31, '#2b1f3dcc'); g.font = `400 32px ${POLICE}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('Site de fan, non officiel. Dessins originaux.', W / 2, 1806); g.globalAlpha = 1;
+}
+
+function titre(t, l1 = 'Le My Little Pony TCG', l2 = 'en 25 secondes', haut) {   // 0 à 4 s
+  paysage(t, { arc: doux(prog(t, 0, 1.1)), defile: 200, ...(haut && { haut }) }); paillettes(t, 40, 20, 0, 1000);
+  const a = PI + PI * doux(prog(t, 0, 1.1)); if (t < 1.4) { const x = W / 2 + 415 * Math.cos(a), y = 1260 + 415 * Math.sin(a); for (let i = 0; i < 12; i++) eclat(x + 70 * (alea(i + Math.floor(t * 20)) - .5) * 2, y + 140 * (alea(i * 3 + Math.floor(t * 20)) - .5), 30 * alea(i + 2), 1.4 - t, '#fffbe0'); }
+  texte(l1, 350, l1.length > 19 ? 96 : 108, { t, a: -.25 }); texte(l2, 480, l2.length > 16 ? 90 : 112, { t, a: .35, c: '#c2307e' });
+  poney(mix(-300, 1420, prog(t, .1, 3.9)), 1560, 1.02, t * 1.9); for (let i = 0; i < 14; i++) { const q = (t * 1.3 + i / 14) % 1; etoile(mix(-300, 1420, prog(t, .1, 3.9)) - 250 - 260 * q, 1500 + 90 * Math.sin(i * 5) - 40 * q, 20 * (1 - q), ARC[i % 6], i + t); }
+}
+
+const ecrit = (s, x, y, taille, c, bord) => { g.font = `700 ${taille}px ${POLICE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; if (bord) { g.lineJoin = 'round'; g.lineWidth = taille * .24; g.strokeStyle = bord; g.strokeText(s, x, y); } g.fillStyle = c; g.fillText(s, x, y); };
+const jet = (x, y, k, r = 270, n = 22) => { if (k > 0 && k < 1) for (let i = 0; i < n; i++) { const a = i * TAU / n; etoile(x + r * sortie(k) * Math.cos(a), y + r * sortie(k) * Math.sin(a), 20 * (1 - k) + 2, ARC[i % 6], a); } };
+
+// Vidéo « poney » : une question, la carte se retourne, le deck apparaît. 3 s par deck, à partir de 4 s
+const QUIZ = [['Tu attends', 'le bon moment ?', 'Pioche et retraits'], ['Tu attaques', 'dès le début ?', 'Vitesse et petits retraits'], ['Tu tiens bon,', 'puis tu renverses tout ?', 'Animaux et grosse défense'],
+  ['Tu gardes toujours', 'une réserve ?', 'Des Scènes en réserve'], ['Tu adores', 'surprendre ?', 'Des Plans piégés'], ['Tu aimes les bonus', 'qui restent ?', 'Des Objets à porter']];
+function quiz(i, t) {
+  const u = t - 4 - 3 * i, cx = W / 2, cy = 800, tour = prog(u, 1.2, .3), ouvre = prog(u, 1.42, .4), [l1, l2, ligne] = QUIZ[i];
+  g.fillStyle = degrade(0, H, '#2f2170', '#6a3fa8', '#c77fc9'); g.fillRect(0, 0, W, H); paillettes(t, 60, 700 + i * 30);
+  for (let k = 0; k < 6; k++) etoile(cx + (k - 2.5) * 74, 1560, k === i ? 27 : 17, k < i ? '#ffe07a' : '#ffffff66', k === i ? t * 2 : 0);
+  if (ouvre < 1) { rond(cx, cy, 300 + 12 * Math.sin(t * 6), '#ffffff1c'); g.save(); g.translate(cx, cy + 10 * Math.sin(t * 4)); g.rotate(.07 * Math.sin(t * 9) * (1 - tour)); g.scale(Math.max(.02, Math.cos(tour * PI / 2)), 1); carte(0, 0, 1.6, 0, '#8d5fd3', null, 0); ecrit('?', 0, 18, 240, '#fff6d8'); g.restore(); }
+  if (ouvre > 0) { g.save(); g.beginPath(); g.arc(cx, cy, 1420 * ouvre * ouvre + 30, 0, TAU); g.clip(); deck(i, t, u - 1.45, ligne, 1560); g.restore(); jet(cx, cy, prog(u, 1.45, .6), 430, 26); }
+  const bord = ouvre > .6 ? DECKS[i][4] : '#3d2470'; texte(l1, 300, 92, { t: u, a: -.15, c: '#fff', bord }); texte(l2, 412, l2.length > 18 ? 82 : 92, { t: u, a: .05, c: '#ffe58f', bord });
+}
+
+// Vidéo « meta » : les nombres de decks viennent de assets/meta.json, passés dans l'adresse (?decks=Rainbow Dash:11,…)
+const NB = (Q.get('decks') || '').split(',').filter(Boolean).map(x => { const [n, v] = x.split(':'); return [DECKS.find(d => d[0] === n), +v]; }).sort((a, b) => b[1] - a[1]), TOTAL = NB.reduce((s, x) => s + x[1], 0);
+function tours(t) {   // 4 à 11,5 s : la hauteur du mur est proportionnelle au nombre de decks
+  const u = t - 4, sol = 1450, max = Math.max(...NB.map(x => x[1])), pas = 680 / max; paysage(t, { ch: 0, defile: 30, haut: ['#6fa8ea', '#a9c8f7', '#ffd6e4', '#fff0cf'] });
+  boite(40, sol - 4, 1000, 26, 13, '#5fb58c');
+  NB.forEach(([d, n], i) => { const a = .5 + .5 * (NB.length - 1 - i), k = prog(u, a, .5), h = n * pas * rebond(k), x = 110 + i * 172; if (k <= 0) return;
+    if (n) { g.fillStyle = degrade(sol - h, sol, d[3], d[4]); g.fillRect(x - 66, sol - h, 132, h); for (let q = 0; q < 3; q++) { g.fillStyle = d[3]; g.fillRect(x - 66 + q * 51, sol - h - 20, 30, 22); } if (h > 130) { g.fillStyle = '#fff3c4'; g.beginPath(); g.roundRect(x - 20, sol - h + 36, 40, 64, [20, 20, 4, 4]); g.fill(); } }
+    if (i === 0 && k >= 1) { const p = prog(u, a + .5, .4), y = sol - h - 20, f = Math.sin(t * 6) * 6; g.fillStyle = '#7a4a9c'; g.fillRect(x + 30, y - 100 * p, 6, 100 * p); g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(x + 36, y - 100 * p); g.quadraticCurveTo(x + 70, y - 92 * p + f, x + 104, y - 76 * p + f); g.lineTo(x + 36, y - 52 * p); g.fill(); jet(x, y - 40, prog(u, a + .5, .8), 260); }
+    place(x - (i ? 0 : 22), sol - h - 74, rebond(prog(u, a + .2, .4)), 0, () => ecrit(n, 0, 0, 92, d[4], '#fff'));
+    const m = d[0].split(' '); g.globalAlpha = k; m.forEach((s, q) => ecrit(s, x, sol + 62 + q * 42, 35, d[4], '#fff')); g.globalAlpha = 1; });
+  texte('Les decks les plus joués', 290, 86, { t: u, a: .05 }); texte(`sur ${TOTAL} decks relevés`, 396, 66, { t: u, a: .3, c: '#fff', bord: '#7a4a9c' }); texte('Source : DreamTCG, surtout en Thaïlande', 486, 40, { t: u, a: .6, c: '#5b2a72', esp: .02 });
+}
+function pinkie(t) {   // 11,5 à 16 s
+  const u = t - 11.5, d = DECKS[5], f = g.createRadialGradient(W / 2, 800, 60, W / 2, 800, 1250), part = sortie(prog(u, 2, .5)); f.addColorStop(0, d[3]); f.addColorStop(1, d[4]); g.fillStyle = f; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, 800); g.rotate(t * .16); g.fillStyle = '#ffffff20'; for (let k = 0; k < 14; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 1700, k * TAU / 14, (k + .5) * TAU / 14); g.fill(); } g.restore(); paillettes(t, 34, 900);
+  texte('Et Pinkie Pie ?', 330, 124, { t: u, a: 0, c: d[4] });
+  for (let i = 0; i < 4; i++) { const k = rebond(prog(u, .15 + i * .1, .4)), x = W / 2 + (i - 1.5) * 236; if (i) place(x, 760, .74 * k, 0, () => { boite(-104, -30, 208, 148, 16, '#fff'); boite(-122, -82, 244, 60, 16, '#fff'); }, .3); else { place(x, 760 - 260 * part, .74 * k, part * .6, () => SYMBOLES.cadeau(t), 1 - part); if (part > 0) place(x, 760, .74, 0, () => { boite(-104, -30, 208, 148, 16, '#fff'); boite(-122, -82, 244, 60, 16, '#fff'); }, .3 * part); } }
+  texte('Cet été : 1 deck sur 4', 1000, 84, { t: u, a: .5, c: '#fff', bord: d[4] }); texte('parmi les mieux classés en tournoi', 1096, 50, { t: u, a: .75, c: '#fff', bord: d[4], esp: .03 });
+  texte(`En décembre : ${NB.find(x => x[0] === d)?.[1]} sur ${TOTAL}`, 1300, 92, { t: u, a: 2, c: d[4] });
+}
+const FRANCE = [['À battre', [0]], ['Solides', [1, 2, 3]], ['Outsiders', [4, 5]]];   // même classement que « france » dans assets/meta.json : contrôlé par recap_video.py
+function france(t) {   // 16 à 22 s
+  const u = t - 16; paysage(t, { ch: 0, defile: 40, haut: ['#7d74dc', '#c79be8', '#ffc6d6', '#ffeccb'] }); texte('Et en France ?', 270, 120, { t: u, a: .05 }); texte('En boutique : le chapitre 1', 390, 66, { t: u, a: .3, c: '#fff', bord: '#7a4a9c' });
+  FRANCE.forEach(([rang, l], r) => { const a = .8 + (2 - r) * .75, k = sortie(prog(u, a, .45)), y = 480 + r * 320; if (k <= 0) return; g.save(); g.globalAlpha = k; g.translate((1 - k) * (r % 2 ? 300 : -300), 0); boite(60, y, 960, 294, 44, r ? '#ffffffd9' : '#fff3c4'); ecrit(rang, W / 2, y + 44, 46, '#5b2a72');
+    l.forEach((i, q) => { const x = W / 2 + (q - (l.length - 1) / 2) * 312, e = rebond(prog(u, a + .2 + q * .1, .4)); rond(x, y + 146, 68 * e, DECKS[i][4]); place(x, y + 146, .33 * e, 0, () => SYMBOLES[DECKS[i][2]](t)); ecrit(DECKS[i][0], x, y + 250, 38, DECKS[i][4]); }); g.restore(); });
+  jet(W / 2, 626, prog(u, 2.75, .8), 420, 26); const k = prog(u, .6, .4); g.globalAlpha = k; boite(W / 2 - 400, 1462, 800, 104, 40, '#2b1f3dd9'); ecrit('Mon estimation : aucun résultat', W / 2, 1496, 38, '#fff'); ecrit('de tournoi français trouvé', W / 2, 1540, 38, '#fff'); g.globalAlpha = 1;
+}
+
+// Passage d'une scène à l'autre : un iris en étoile, bordé d'arc-en-ciel
+function vers(t, a, d, avant, apres, x = W / 2, y = 960) {
+  const k = prog(t, a - d / 2, d); if (k <= 0) return avant(); if (k >= 1) return apres();
+  avant(); const r = 2600 * k * k * k + 260 * k, forme = q => { g.beginPath(); for (let i = 0; i < 10; i++) { const s = i % 2 ? q * .55 : q, b = i * PI / 5 - PI / 2 + k; g.lineTo(x + s * Math.cos(b), y + s * Math.sin(b)); } g.closePath(); };
+  ARC.forEach((c, i) => { forme(r + (6 - i) * 46 * (1 + k)); g.fillStyle = c; g.fill(); }); g.save(); forme(r); g.clip(); apres(); g.restore();
+}
+function render(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowColor = 'transparent';
+  const S = {
+    tcg: () => [[0, () => titre(t)], [4, () => but(t)], ...DECKS.map((_, i) => [D0 + i * DD, () => deck(i, t)]), [19, () => starter(t)], [22, () => fin(t)]],
+    poney: () => [[0, () => titre(t, 'Quel poney es-tu ?', '6 questions, 6 decks', ['#4b3aa8', '#9a63d0', '#ff9fc4', '#ffdcb0'])], ...QUIZ.map((_, i) => [4 + 3 * i, () => quiz(i, t)]), [22, () => fin(t, 'Alors, tu es qui ?', 'Dis-le en commentaire')]],
+    meta: () => [[0, () => titre(t, 'La méta', 'de décembre', ['#4f86d9', '#9fc0f5', '#ffc9dd', '#ffe9c4'])], [4, () => tours(t)], [11.5, () => pinkie(t)], [16, () => france(t)], [22, () => fin(t, '7 guides de deck')]],
+  }[VIDEO]();
+  let i = S.findLastIndex(s => t >= s[0]); const d = .5, suiv = S[i + 1];
+  if (suiv && t > suiv[0] - d / 2) vers(t, suiv[0], d, S[i][1], suiv[1], W / 2, 860); else if (i && t < S[i][0] + d / 2) vers(t, S[i][0], d, S[i - 1][1], S[i][1], W / 2, 860); else S[i][1]();
+}
+render(+(new URLSearchParams(location.search).get('t') || 0));
+</script></html>

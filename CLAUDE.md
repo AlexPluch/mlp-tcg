@@ -10,6 +10,9 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 
 - Mini-vidéos verticales : `python3 -I mini_videos.py --dry-run`, puis sans (1 min 45 ; `--seulement mini-meta` pour une seule). Scènes et textes de publication dans `assets/mini-videos.json` ; écrit `docs/mini-*.mp4`, `docs/mini-*.svg` et `output/publications.md`. Relancer `site.py` ensuite. Regarder le rendu avant de publier.
 
+- Vidéos récap (ambiance de conte) : `python3 -I recap_video.py --dry-run`, puis sans (environ 45 s par vidéo ; `--seulement tcg|poney|meta`). Dessin dans `assets/recap-scene.html` (le `--dry-run` donne l'adresse d'aperçu, `&t=8` = l'image à 8 s), musique et textes à coller dans `VIDEOS` de `recap_video.py`, sorties `output/recap-<nom>.mp4/.jpg/.txt`. Tout est original : aucun personnage, logo, symbole officiel (cutie mark) ni musique de la série.
+- Récap mensuel de la méta : mettre à jour `assets/meta.json`, puis revoir à la main dans la scène le mois, la partie « Et Pinkie Pie ? » et `FRANCE`, et le texte `meta` de `recap_video.py`.
+
 ## Règles
 - Outils interactifs : `assets/outil-<slug>.html` et `.js` (liste `OUTILS`), données dans `localStorage` seulement. Toute nouvelle donnée gardée ou tout nouveau service externe se déclare dans `page_mentions`.
 - Hors ligne : `assets/sw.js` (modèle rempli par `site.py`, copié dans `docs/sw.js`). Pages : réseau d'abord, copie en secours ; ne pas passer en « copie d'abord », qui bloquerait les visiteurs sur l'ancien domaine. Tout nouveau fichier du site doit être dans `fichiers` (`main`), sinon il n'est pas gardé.
