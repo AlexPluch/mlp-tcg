@@ -46,6 +46,10 @@
     return el('div', { className: 'tableau' }, t);
   }
 
+  let parNumero;
+  const visuel = num => (parNumero ??= window.VISUELS && new Map(Object.entries(window.VISUELS.cartes).map(([id, c]) => [c[2].replace('※', ''), [id, c]])))?.get(num) || [];
+  const lienCarte = num => { const [id] = visuel(num), t = `${fiche(num).n} (${num})`; return id ? el('a', { className: 'lien-carte', href: `https://ponyrec.net/cards/${id}`, textContent: t }) : t; };
+
   function analyser() {
     const { deck, ignorees } = lire($('textarea').value), z = $('.resultat'); z.replaceChildren();
     if (!deck.size) { $('.etat-analyse').textContent = 'Aucun numéro de carte trouvé. Il faut des numéros comme BP01-U01.'; return; }
@@ -87,6 +91,20 @@
     choix.onchange = chances; chances();
     z.append(el('div', { className: 'ecran' }, el('h3', { textContent: 'Avoir cette carte à temps' }), el('p', { className: 'reglages' }, el('label', {}, 'Carte : ', choix)), sortie, el('p', { textContent: 'Sans mulligan ni effet de pioche : avec eux, c\'est mieux.' })));
 
+    // Le deck en images : visuels.js donne l'adresse des visuels chez PonyRec
+    const images = el('div', { className: 'ecran' });
+    z.append(images);
+    window.chargerVisuels?.().then(v => {
+      if (!v) return;
+      const carte = ([q, f, num]) => {
+        const [id, c] = visuel(num), lien = id && el('a', { href: `https://ponyrec.net/cards/${id}`, title: 'Agrandir la carte' }, el('img', { loading: 'lazy', decoding: 'async', alt: `${f.n} ${num}`, src: v.base + c[0] }));
+        return el('div', { className: 'carte' }, el('div', { className: 'visuel' }, lien || el('div', { className: 'sans-visuel' }, el('small', { textContent: 'pas de visuel' })), el('span', { className: 'qte', textContent: `×${q}` })),
+          el('div', { className: 'nom', textContent: f.n }), el('div', { className: 'num', textContent: num }), el('div', { className: 'effet', textContent: c ? c[3] : f.x }));
+      };
+      images.append(el('h2', { textContent: 'Ton deck en images' }), el('div', { className: 'grille deck' }, ...[...de('m'), ...de('s'), ...main].map(carte)),
+        ...(histoire ? [el('div', { className: 'grille paysage' }, ...de('h').map(carte))] : []));
+    });
+
     const ref = el('select', {}, ...Object.entries(decks).map(([k, d]) => el('option', { value: k, textContent: d.nom }))), ecart = el('div');
     const proche = Object.entries(decks).map(([k, d]) => [k, Object.entries(d.liste).reduce((a, [n, q]) => a + ('peo'.includes(fiche(n).t) ? Math.min(q, deck.get(n) || 0) : 0), 0)]).sort((a, b) => b[1] - a[1]);
     const autres = proche.filter(x => x[1] < total); ref.value = (autres[0] || proche[0])[0];
@@ -95,12 +113,13 @@
       for (const n of new Set([...Object.keys(d), ...deck.keys()])) {
         if (!'peo?'.includes(fiche(n).t)) continue;
         const a = deck.get(n) || 0, b = d[n] || 0; commun += Math.min(a, b);
-        if (b > a) plus.push(`${b - a}× ${fiche(n).n} (${n})`); if (a > b) moins.push(`${a - b}× ${fiche(n).n} (${n})`);
+        if (b > a) plus.push([b - a, n]); if (a > b) moins.push([a - b, n]);
       }
-      const liste = l => el('ul', {}, ...(l.length ? l : ['Rien']).map(x => el('li', { textContent: x })));
+      const liste = l => el('ul', {}, ...(l.length ? l.map(([q, n]) => el('li', {}, `${q}× `, lienCarte(n))) : [el('li', { textContent: 'Rien' })]));
       ecart.replaceChildren(el('p', { textContent: `${commun} cartes en commun sur 50.` }), el('div', { className: 'camps' }, el('div', { className: 'panneau' }, el('h3', { textContent: 'Elle joue, toi non' }), liste(plus)), el('div', { className: 'panneau' }, el('h3', { textContent: 'Tu joues, elle non' }), liste(moins))));
     };
     ref.onchange = comparer; comparer();
+    window.chargerVisuels?.().then(v => v && comparer());      // les noms deviennent des liens, avec le visuel au survol
     z.append(el('div', { className: 'ecran' }, el('h2', { textContent: 'Comparer avec une autre liste' }), el('p', { className: 'reglages' }, el('label', {}, 'Liste : ', ref)), ecart));
 
     const champ = t => el('p', { className: 'champ', textContent: `${t} :` }), bloc = (titre, l) => l.length ? [el('h3', { textContent: `${titre} (${somme(l)})` }), el('ul', {}, ...l.map(x => el('li', { textContent: `${x[0]}× ${x[1].n} ${x[2]}` })))] : [];

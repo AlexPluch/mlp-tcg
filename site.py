@@ -36,6 +36,8 @@ ASSETS = RACINE / "assets"
 FICHES = RACINE / "files"
 DOCS = RACINE / "docs"
 PRIVE = RACINE / "prive"                                      # hors de Git : fichiers personnels et leur site local
+VISUELS = ""                                                  # contenu de visuels.js, calculé une fois dans main()
+NUMEROS = {}                                                  # {numéro de carte: identifiant PonyRec}
 COIN = None                                                   # module prive/coin.py pendant la génération du site privé
 CACHE = ASSETS / "ponyrec-images.json"
 UA = {"User-Agent": "Mozilla/5.0 (mlp-tcg site.py)"}
@@ -318,6 +320,7 @@ PRECHARGE = json.dumps({"prefetch": [{"where": {"href_matches": "/*.html*"}, "ea
 
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
+    corps = lier_cartes(corps)
     menus = MENU + ([COIN.MENU] if COIN else [])
     onglet = "strategie.html" if actif.startswith("poney-") else actif
     entree, nom, sous_pages = next((m for m in menus if onglet == m[0] or onglet in dict(m[2])), ("", "", []))
@@ -350,7 +353,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="icon" href="{ICONE}">
 {avance}<link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
-<script src="site.js?v={empreinte(JS)}" defer></script>
+<script src="site.js?v={empreinte(JS)}" data-visuels="visuels.js?v={empreinte(VISUELS)}" defer></script>
 <script type="speculationrules">{PRECHARGE}</script>
 {json_ld(titre, actif, description, rubrique)}
 </head><body>
@@ -484,6 +487,9 @@ h2, h3, details { scroll-margin-top: 80px; }
 a, button, select, summary, input { touch-action: manipulation; }   /* pas d'attente du double appui */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  #survol.visible { transition: opacity .12s; }
+  .visuel img { transition: transform .15s; }
+  @media (hover: hover) { .visuel a:hover img, a.visuel:hover img { transform: translateY(-4px); } }
 }
 
 button { font: inherit; color: #fff; background: #c2185b; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
@@ -496,6 +502,14 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 #apercu::backdrop { background: #000c; }
 #apercu img { display: block; max-width: 100%; max-height: 68vh; margin: 0 auto 10px; border-radius: 12px; }
 #apercu p { margin: 4px 0; }
+#survol { position: fixed; top: 0; left: 0; z-index: 5; width: 276px; padding: 8px; border-radius: 14px; background: #1e1530; box-shadow: 0 8px 30px #000a; pointer-events: none; visibility: hidden; opacity: 0; }
+#survol.visible { visibility: visible; opacity: 1; } #survol.large { width: 376px; }
+#survol img { display: block; width: 100%; aspect-ratio: 780 / 1075; object-fit: contain; border-radius: 10px; background: #3a2a55; } #survol.large img { aspect-ratio: 1075 / 780; }
+#survol p { margin: 8px 4px 2px; font-size: 14px; line-height: 1.4; } #survol p:empty { display: none; }
+.lien-carte { color: inherit; text-decoration: underline dotted #8fd3ff; text-underline-offset: 3px; white-space: nowrap; } .lien-carte:hover { color: #8fd3ff; }
+.haut { position: fixed; right: 14px; bottom: 14px; z-index: 3; background: #4a3866; box-shadow: 0 2px 10px #0008; }
+.deck { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+@media (max-width: 700px) { .deck { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 10px; } .deck .effet, .deck .rarete { display: none; } .deck .nom { font-size: 13px; line-height: 1.25; } .deck .num { font-size: 11.5px; } .haut { min-width: 44px; min-height: 44px; } .haut span { display: none; } }
 .commandes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 12px; }
 @media (max-width: 700px) { .camps { grid-template-columns: 1fr; } .couloirs { gap: 6px; } .couloir { padding: 6px; } .couloir h3 { font-size: 15px; } .fiche-deck .listes { columns: 1; } .rang { grid-template-columns: 1fr; } .barre { grid-template-columns: 96px 1fr 88px; font-size: 14px; } .chaleur td { min-width: 74px; } header { position: static; padding: 12px 14px; } header nav { gap: 4px 0; } header nav a { padding: 4px 9px; font-size: .94em; } h2, h3, details { scroll-margin-top: 12px; } }
 .feuille { background: #fff; color: #111; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 900px; font-size: 14px; line-height: 1.4; }
@@ -531,7 +545,7 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
 @media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille.antiseche .colonnes { columns: 1; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
 @page { size: A4; margin: 10mm; }
 @media print {
-  header, footer, .sous-menu, .ecran, main:has(.fiche-deck) > :not(#analyse), h1, .sous, p:has(> button) { display: none !important; }
+  header, footer, .sous-menu, .ecran, .haut, #survol, main:has(.fiche-deck) > :not(#analyse), h1, .sous, p:has(> button) { display: none !important; }
   body { background: #fff; color: #111; } main { padding: 0; max-width: none; }
   .feuille { padding: 0; margin: 0; max-width: none; border-radius: 0; padding-right: 2px; font-size: 12px; line-height: 1.35; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .feuille:last-child { break-after: auto; } .fiche-deck { display: block; }
@@ -543,7 +557,29 @@ footer { text-align: center; color: #a898bd; font-size: 13px; padding: 30px 20px
 
 
 JS = """// Généré par site.py : ne pas modifier à la main.
-const cartes = [...document.querySelectorAll('.carte')].filter(c => c.querySelector('.visuel a img'));
+// ---------- Cartes : aperçu au survol d'un lien, carte en grand au clic ou au toucher ----------
+const LIEN = 'a[href^="https://ponyrec.net/cards/"]';
+const ADRESSE_VISUELS = document.currentScript.dataset.visuels;
+let attente;
+// visuels.js (image, nom et effet de chaque carte) n'est chargé qu'au premier besoin
+window.chargerVisuels = () => window.VISUELS ? Promise.resolve(window.VISUELS) : attente ??= new Promise(ok => {
+  const s = document.createElement('script');
+  s.src = ADRESSE_VISUELS;
+  s.onload = () => ok(window.VISUELS);
+  s.onerror = () => { attente = undefined; ok(null); };
+  document.head.append(s);
+});
+// Une carte affichée se lit dans la page ; un lien en texte se lit dans visuels.js
+function fiche(lien) {
+  const image = lien.querySelector('img'), bloc = lien.closest('.carte, li');
+  if (image) {
+    const t = classe => bloc?.querySelector('.' + classe)?.textContent ?? '';
+    return { image: image.src, alt: image.alt, nom: t('nom'), num: t('num'), effet: t('effet'), href: lien.href };
+  }
+  const v = window.VISUELS?.cartes[lien.href.split('/').pop()];
+  return v && { image: VISUELS.base + v[0], alt: `${v[1]} ${v[2]}`, nom: v[1], num: v[2], effet: v[3], paysage: v[4], href: lien.href };
+}
+
 const apercu = document.createElement('dialog');
 apercu.id = 'apercu';
 apercu.setAttribute('aria-label', 'Carte en grand');
@@ -553,26 +589,37 @@ apercu.innerHTML = `<img alt=""><p class="nom"></p><p class="num"></p><p class="
 <button type="button" data-pas="1" aria-label="Carte suivante">→</button>
 <button type="button" data-fermer>Fermer</button></div>`;
 document.body.append(apercu);
-let position = 0;
+let serie = [], position = 0;
 
 function montrer(i) {
-  position = (i + cartes.length) % cartes.length;
-  const carte = cartes[position], image = carte.querySelector('img'), grande = apercu.querySelector('img');
-  grande.src = image.src;
-  grande.alt = image.alt;
-  for (const classe of ['nom', 'num', 'effet'])
-    apercu.querySelector('.' + classe).textContent = carte.querySelector('.' + classe)?.textContent ?? '';
-  apercu.querySelector('a').href = carte.querySelector('.visuel a').href;
+  const voisine = pas => serie[(i + pas + serie.length) % serie.length];
+  position = (i + serie.length) % serie.length;
+  const carte = serie[position], grande = apercu.querySelector('img');
+  grande.src = carte.image;
+  grande.alt = carte.alt;
+  for (const classe of ['nom', 'num', 'effet']) apercu.querySelector('.' + classe).textContent = carte[classe];
+  apercu.querySelector('a').href = carte.href;
+  for (const b of apercu.querySelectorAll('[data-pas]')) b.hidden = serie.length < 2;
   // les deux voisines sont chargées d'avance : les flèches répondent tout de suite
-  for (const pas of [1, -1]) new Image().src = cartes[(position + pas + cartes.length) % cartes.length].querySelector('img').src;
+  for (const pas of [1, -1]) new Image().src = voisine(pas).image;
 }
 
-cartes.forEach((carte, i) => carte.querySelector('.visuel a').addEventListener('click', ev => {
-  if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;   // Ctrl+clic ouvre toujours PonyRec
+addEventListener('click', async ev => {
+  const lien = ev.target.closest?.(LIEN);
+  if (!lien || apercu.contains(lien) || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;   // Ctrl+clic ouvre toujours PonyRec
   ev.preventDefault();
-  montrer(i);
+  cacher();
+  const image = !!lien.querySelector('img');
+  if (!image) await chargerVisuels();
+  if (!fiche(lien)) { location.href = lien.href; return; }
+  // les flèches suivent les cartes visibles de la page, chacune une fois
+  const vues = new Map();
+  for (const l of document.querySelectorAll('main ' + LIEN))
+    if (!!l.querySelector('img') === image && (l === lien || (l.checkVisibility?.() ?? true)) && (l === lien || !vues.has(l.href))) vues.set(l.href, l);
+  serie = [...vues.values()].map(fiche).filter(Boolean);
+  montrer(serie.findIndex(c => c.href === lien.href));
   apercu.showModal();
-}));
+});
 apercu.addEventListener('click', ev => {
   const bouton = ev.target.closest('button');
   if (bouton?.dataset.pas) montrer(position + Number(bouton.dataset.pas));
@@ -582,6 +629,66 @@ apercu.addEventListener('keydown', ev => {
   if (ev.key === 'ArrowLeft') montrer(position - 1);
   if (ev.key === 'ArrowRight') montrer(position + 1);
 });
+let doigt;
+apercu.addEventListener('touchstart', ev => { doigt = ev.touches.length === 1 ? ev.touches[0] : null; }, { passive: true });
+apercu.addEventListener('touchend', ev => {   // balayer à gauche ou à droite change de carte
+  if (!doigt) return;
+  const dx = ev.changedTouches[0].clientX - doigt.clientX, dy = ev.changedTouches[0].clientY - doigt.clientY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) montrer(position + (dx < 0 ? 1 : -1));
+});
+
+const survol = document.createElement('div');
+survol.id = 'survol';
+survol.setAttribute('aria-hidden', 'true');
+survol.innerHTML = '<img alt=""><p></p>';
+document.body.append(survol);
+let vise, minuteur;
+
+function cacher() { vise = null; clearTimeout(minuteur); survol.classList.remove('visible'); }
+
+function survoler(lien) {
+  if (lien === vise || !lien || lien.querySelector('img') || apercu.contains(lien)) return;
+  cacher();
+  vise = lien;
+  const debut = performance.now();
+  chargerVisuels().then(() => {
+    const carte = vise === lien && fiche(lien);
+    if (!carte) return;
+    const image = survol.querySelector('img');
+    image.hidden = false;
+    image.removeAttribute('src');   // jamais l'image de la carte d'avant
+    image.src = carte.image;
+    survol.querySelector('p').textContent = carte.effet;
+    survol.classList.toggle('large', !!carte.paysage);
+    // petit délai : traverser la page avec la souris n'ouvre rien
+    minuteur = setTimeout(() => {
+      const r = lien.getClientRects()[0], w = survol.offsetWidth, h = survol.offsetHeight, borne = (v, max) => Math.max(8, Math.min(v, max - 8));
+      if (!r) return;
+      const x = r.right + 14 + w < innerWidth ? r.right + 14 : r.left - 14 - w;
+      survol.style.transform = `translate(${borne(x, innerWidth - w)}px, ${borne(r.top + r.height / 2 - h / 2, innerHeight - h)}px)`;
+      survol.classList.add('visible');
+    }, Math.max(0, 120 - (performance.now() - debut)));
+  });
+}
+survol.querySelector('img').addEventListener('error', ev => { ev.target.hidden = true; });   // hors ligne : le texte de la carte reste
+document.addEventListener('pointerover', ev => { if (ev.pointerType === 'mouse') { const l = ev.target.closest?.(LIEN); if (l) survoler(l); else if (vise) cacher(); } });
+document.addEventListener('focusin', ev => { if (ev.target.matches?.(LIEN + ':focus-visible')) survoler(ev.target); });
+document.addEventListener('focusout', cacher);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cacher(); });
+addEventListener('scroll', () => { if (vise) cacher(); }, { passive: true });
+
+// Pages longues : bouton pour remonter
+if (document.documentElement.scrollHeight > 4 * innerHeight) {
+  const haut = document.createElement('button');
+  haut.type = 'button';
+  haut.className = 'haut';
+  haut.innerHTML = '↑<span> Haut de page</span>';
+  haut.setAttribute('aria-label', 'Haut de page');
+  haut.hidden = true;
+  haut.addEventListener('click', () => scrollTo(0, 0));
+  document.body.append(haut);
+  addEventListener('scroll', () => { haut.hidden = scrollY < 1.5 * innerHeight; }, { passive: true });
+}
 
 for (const bouton of document.querySelectorAll('.copier')) {
   const libelle = bouton.textContent;
@@ -688,6 +795,50 @@ deplier();
 """
 
 
+NUMERO = re.compile(r"※?\b(?:(?:BP|SD)\d\d[A-F]?-[A-Z]{1,3}\d\d|PR\d\d)\b")
+SANS_LIEN = re.compile(r"(<(script|a|button|summary|h[1-4]|svg|nav|select|textarea|label)\b.*?</\2>|<table class=cartes-texte>.*?</table>|<div class=\"(?:num|sans-visuel)\">.*?</div>|<[^>]+>)", re.S)
+
+
+def lier_cartes(corps: str) -> str:
+    """Un numéro de carte cité dans un texte devient un lien : site.js affiche alors son visuel au survol."""
+    morceaux = SANS_LIEN.split(corps)                             # texte, balise, nom de balise, texte, …
+    lien = lambda m: f'<a class="lien-carte" href="https://ponyrec.net/cards/{NUMEROS[m[0]]}">{m[0]}</a>' if NUMEROS.get(m[0]) else m[0]
+    return "".join(NUMERO.sub(lien, x) if i % 3 == 0 else x if i % 3 == 1 else "" for i, x in enumerate(morceaux))
+
+
+def preparer_visuels(d: dict, images: dict) -> tuple:
+    """({numéro: identifiant}, visuels.js) : image, nom, numéro et effet de chaque carte citée sur le site public."""
+    cartes, numeros = {}, {}
+
+    def ajouter(c, nom="", paysage=0):
+        pid = c.get("ponyrec")
+        if not pid or str(pid) not in images:
+            return
+        numeros.setdefault(c["num"], pid)
+        effet = " · ".join(str(x) for x in (c.get("cout_insp"), c.get("effet")) if x)
+        if pid not in cartes or (effet and not cartes[pid][3]):
+            cartes[pid] = [images[str(pid)], nom or c["nom"], c["num"], effet, paysage]
+    for c in d["cartes_1"]:
+        ajouter(c)
+    for h in d["stories"]:
+        for c in h["cartes"]:
+            ajouter(c, f'{h["nom"]}, {c["nom"][0].lower()}{c["nom"][1:]}', 1)
+    for v in d["poneys"].values():
+        for c in v["cartes"]:
+            ajouter(c, paysage=int(c["type"] == "story"))
+    for x in d["chapitre_1"]:
+        ajouter(x["main_character"])
+        ajouter(x["scene"])
+    for g in d["extensions"]:
+        for c in g["cartes"]:
+            ajouter(c)
+    base = re.match(r"https://[^/]+/", next(iter(cartes.values()))[0])[0]
+    if autres := [c[0] for c in cartes.values() if not c[0].startswith(base)]:
+        sys.exit(f"Visuels sur un autre serveur : {autres[:3]}")
+    contenu = {"base": base, "cartes": {k: [c[0].removeprefix(base), *(c[1:] if c[4] else c[1:4])] for k, c in sorted(cartes.items())}}
+    return numeros, "window.VISUELS = " + json.dumps(contenu, ensure_ascii=False, separators=(",", ":")) + ";\n"
+
+
 def cartes_extensions(groupes: list, images: dict) -> str:
     """Grilles de cartes ajoutées sous le texte de files/extensions.md."""
     return "\n".join(f'<h2 id="{g["ancre"]}">{e(g["titre"])}</h2><p>{e(g["intro"])}</p>{grille(g["cartes"], images, details=True)}' for g in groupes)
@@ -731,9 +882,9 @@ def liste_chapitre_1(slug: str, images: dict) -> str:
     if slug not in CHAPITRE_1:
         return ""
     d = deck_chapitre_1(slug)
-    blocs = "".join(f'<details><summary>{e(s["titre"])} ({sum(c["qte"] for c in s["cartes"])})</summary>{grille(s["cartes"], images, details=True)}</details>' for s in d["sections"])
+    blocs = "".join(f'<details open><summary>{e(s["titre"])} ({sum(c["qte"] for c in s["cartes"])})</summary>{grille(s["cartes"], images, details=True, classe="grille deck")}</details>' for s in d["sections"])
     return (f'\n<h3>La liste (50 cartes)</h3>\n{bouton_copier(texte_deck(d))}<p><a href="analyse.html#chapitre1-{slug}">Voir ses chances et sa courbe dans l\'analyseur</a></p>{blocs}'
-            f'<details><summary>Main Character, Scènes et Story</summary>{grille([d["main_character"], d["scene"]], images)}'
+            f'<details open><summary>Main Character, Scènes et Story</summary>{grille([d["main_character"], d["scene"]], images, classe="grille deck")}'
             f'{grille([{**c, "nom": c["nom"] if c["nom"].startswith("Étape") else "Étape " + c["nom"]} for c in d["story"]["cartes"]], images, details=True, classe="grille paysage")}</details>')
 
 
@@ -798,8 +949,8 @@ def page_poney(slug: str, v: dict, images: dict) -> str:
               f'Story : {e(v["story"])}.</p>', bouton_copier(texte)]
     for t, titre in (("personnage", "Personnages"), ("objet", "Objets"), ("evenement", "Événements")):
         if cs := de_type(t):
-            corps.append(f'<details><summary>{titre} ({sum(c["qte"] for c in cs)})</summary>{grille(cs, images, details=True)}</details>')
-    corps.append(f'<details><summary>Main Character, Scènes et Story</summary>{grille(de_type("mc") + de_type("scene"), images, details=True)}'
+            corps.append(f'<details open><summary>{titre} ({sum(c["qte"] for c in cs)})</summary>{grille(cs, images, details=True, classe="grille deck")}</details>')
+    corps.append(f'<details open><summary>Main Character, Scènes et Story</summary>{grille(de_type("mc") + de_type("scene"), images, details=True, classe="grille deck")}'
                  f'{grille([{k: x for k, x in c.items() if k != "qte"} for c in de_type("story")], images, details=True, classe="grille paysage")}</details>')
     return "\n".join(corps)
 
@@ -865,7 +1016,7 @@ TABLE_CHIFFRES = ('<div class="tableau"><table><thead><tr><th>Deck</th><th>Perso
 def blocs_cartes(cartes: dict, starters: dict, stories: list, poneys: dict, images: dict) -> dict:
     boites = {s: [{**cartes[n], "qte": q} for n, q in v["cartes"].items()] for s, v in starters.items()}
     lignes = "".join(f'<tr><td>{GUIDE(s, starters[s]["nom"])}</td>{"".join(f"<td>{x}</td>" for x in chiffres(b))}</tr>' for s, b in boites.items())
-    contenu = "".join(f'<details><summary>Contenu du starter {e(starters[s]["nom"])}</summary>{tableau_cartes(b, True)}</details>' for s, b in boites.items())
+    contenu = "".join(f'<details><summary>Contenu du starter {e(starters[s]["nom"])}</summary>{grille(b, images, details=True, classe="grille deck")}</details>' for s, b in boites.items())
     histoires = "".join(f'<tr><td>{e(poneys[x["poney"] if x["poney"] != "twilight" else "twilight-sparkle"]["nom"])}</td><td><strong>{e(x["nom"])}</strong></td>'
                         f'<td>{"Starter" if x["cartes"][0]["num"].startswith("SD") else "Fantasy Wonderland"} ({x["cartes"][0]["num"]} à {x["cartes"][3]["num"]})</td>'
                         f'<td>{e(x["cartes"][1]["effet"])}</td><td>{e(x["cartes"][2]["effet"])}</td></tr>' for x in stories)
@@ -879,19 +1030,19 @@ def blocs_cartes(cartes: dict, starters: dict, stories: list, poneys: dict, imag
                        + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}{' garanti' + 's' * (int(c) > 1) if c.isdigit() else ''}</td></tr>" for a, b, c in taux) + "</tbody></table></div>"}
 
 
-def tableau_cartes(cartes: list, quantites: bool = False) -> str:
+def tableau_cartes(cartes: list) -> str:
     def filtre(c):                                               # lus par les filtres de la page Cartes (site.js)
         rarete = re.match(r"(?:.*-)?([A-Z]+)\d+$", c["num"])[1]
         poney = f' data-poney="{e(c["nom"])}"' if c["type"] == "personnage" else ""
         return f' data-type="{c["type"]}" data-cout="{valeurs(c)[0]}" data-rarete="{rarete}"{poney}'
-    lignes = "".join(f'<tr{"" if quantites else filtre(c)}>{f"<td>×{c["qte"]}</td>" if quantites else ""}<td><a href="https://ponyrec.net/cards/{c["ponyrec"]}">{e(c["nom"])}</a></td><td>{e(c["num"])}</td>'
+    lignes = "".join(f'<tr{filtre(c)}><td><a href="https://ponyrec.net/cards/{c["ponyrec"]}">{e(c["nom"])}</a></td><td>{e(c["num"])}</td>'
                      f'<td>{e(c["cout_insp"])}</td><td>{e(c["effet"]) or "Sans effet"}</td></tr>' for c in cartes)
-    return (f'<div class="tableau"><table{"" if quantites else " class=cartes-texte"}><thead><tr>{"<th>Nombre</th>" if quantites else ""}<th>Carte</th><th>Numéro</th><th>Coût/Insp.</th><th>Effet</th></tr></thead>'
+    return (f'<div class="tableau"><table class=cartes-texte><thead><tr><th>Carte</th><th>Numéro</th><th>Coût/Insp.</th><th>Effet</th></tr></thead>'
             f"<tbody>{lignes}</tbody></table></div>")
 
 
 def page_cartes(cartes: list) -> str:
-    """Toutes les cartes jouables du chapitre 1 en texte : pas d'image, donc page légère."""
+    """Toutes les cartes jouables du chapitre 1 en texte : page légère, le visuel ne se charge qu'au survol."""
     six = ["Twilight Sparkle", "Rainbow Dash", "Applejack", "Fluttershy", "Rarity", "Pinkie Pie"]
     persos = [c for c in cartes if c["type"] == "personnage"]
     groupes = [(n, [c for c in persos if c["nom"] == n]) for n in six]
@@ -909,7 +1060,7 @@ def page_cartes(cartes: list) -> str:
         sys.exit(f"Page Cartes : raretés à revoir dans les filtres, {presentes}")
     return f"""<h1>Les cartes en français</h1>
 <p class="sous">Les {len(cartes)} personnages, Événements et Objets du premier chapitre : les 6 starters (SD01), Fantasy Wonderland (BP01) et les promos (PR).</p>
-<p>Les cartes n'existent qu'en anglais. L'effet est résumé en français : en cas de doute, c'est le texte anglais de la carte qui compte. Touche un nom pour voir la carte sur PonyRec.
+<p>Les cartes n'existent qu'en anglais. L'effet est résumé en français : en cas de doute, c'est le texte anglais de la carte qui compte. Passe sur un nom, ou touche-le, pour voir la carte.
 <strong>2/4</strong> veut dire coût 2, Inspiration 4. Les mots comme Appear ou Farewell sont dans le <a href="lexique.html">lexique</a>, les Scènes et les histoires sur <a href="stories-scenes.html">leur page</a>.</p>
 <form class="recherche" role="search" hidden>
 <label>Chercher <input name="q" type="search" placeholder="pioche, Gummy, BP01-CR…" autocomplete="off"></label>
@@ -1152,7 +1303,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     if coin:
         for slug, (titre, corps) in coin.pages(images).items():
             pages[f"{slug}.html"] = page(titre, f"{slug}.html", corps, maj, "Page personnelle, jamais publiée.")
-    pages |= {"style.css": CSS, "site.js": JS, "essai.js": (ASSETS / "essai.js").read_text(encoding="utf-8")}
+    pages |= {"style.css": CSS, "site.js": JS, "visuels.js": VISUELS, "essai.js": (ASSETS / "essai.js").read_text(encoding="utf-8")}
     pages |= {f"outil-{s}.js": (ASSETS / f"outil-{s}.js").read_text(encoding="utf-8") for s, _ in OUTILS}
     pages |= {f: (ASSETS / f).read_bytes() for f in ICONES}
     if not coin:
@@ -1182,7 +1333,7 @@ def main() -> None:
          **{x: lire(f"{x}.json") for x in ("extensions", "starters", "stories", "meta", "videos")}}
     images = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     decks, listes = coin.sources() if coin else ([], [])
-    manquants = sorted(i for i in ids_utilises(decks + d["chapitre_1"], listes + d["extensions"] + list(d["poneys"].values())
+    manquants = sorted(i for i in ids_utilises(decks + d["chapitre_1"], listes + d["extensions"] + d["stories"] + [{"cartes": d["cartes_1"]}] + list(d["poneys"].values())
                                                + [{"cartes": cartes_deck(x)} for x in [*decks, *(x for _, _, x in d["essais"] + d["essais_coin"])]]) if str(i) not in images)
     for i in manquants:
         print(f"adresse d'image à lire : https://ponyrec.net/cards/{i}")
@@ -1190,6 +1341,8 @@ def main() -> None:
         with ThreadPoolExecutor(6) as pool:                      # quelques fiches à la fois, pour ne pas charger PonyRec
             images.update(zip(map(str, manquants), pool.map(url_image, manquants)))
 
+    global NUMEROS, VISUELS
+    NUMEROS, VISUELS = preparer_visuels(d, images)
     maj = datetime.date.today().strftime("%d/%m/%Y")
     public = construire(d, images, maj)
     verifier_public(public, coin)

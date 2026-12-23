@@ -1,5 +1,27 @@
 // Généré par site.py : ne pas modifier à la main.
-const cartes = [...document.querySelectorAll('.carte')].filter(c => c.querySelector('.visuel a img'));
+// ---------- Cartes : aperçu au survol d'un lien, carte en grand au clic ou au toucher ----------
+const LIEN = 'a[href^="https://ponyrec.net/cards/"]';
+const ADRESSE_VISUELS = document.currentScript.dataset.visuels;
+let attente;
+// visuels.js (image, nom et effet de chaque carte) n'est chargé qu'au premier besoin
+window.chargerVisuels = () => window.VISUELS ? Promise.resolve(window.VISUELS) : attente ??= new Promise(ok => {
+  const s = document.createElement('script');
+  s.src = ADRESSE_VISUELS;
+  s.onload = () => ok(window.VISUELS);
+  s.onerror = () => { attente = undefined; ok(null); };
+  document.head.append(s);
+});
+// Une carte affichée se lit dans la page ; un lien en texte se lit dans visuels.js
+function fiche(lien) {
+  const image = lien.querySelector('img'), bloc = lien.closest('.carte, li');
+  if (image) {
+    const t = classe => bloc?.querySelector('.' + classe)?.textContent ?? '';
+    return { image: image.src, alt: image.alt, nom: t('nom'), num: t('num'), effet: t('effet'), href: lien.href };
+  }
+  const v = window.VISUELS?.cartes[lien.href.split('/').pop()];
+  return v && { image: VISUELS.base + v[0], alt: `${v[1]} ${v[2]}`, nom: v[1], num: v[2], effet: v[3], paysage: v[4], href: lien.href };
+}
+
 const apercu = document.createElement('dialog');
 apercu.id = 'apercu';
 apercu.setAttribute('aria-label', 'Carte en grand');
@@ -9,26 +31,37 @@ apercu.innerHTML = `<img alt=""><p class="nom"></p><p class="num"></p><p class="
 <button type="button" data-pas="1" aria-label="Carte suivante">→</button>
 <button type="button" data-fermer>Fermer</button></div>`;
 document.body.append(apercu);
-let position = 0;
+let serie = [], position = 0;
 
 function montrer(i) {
-  position = (i + cartes.length) % cartes.length;
-  const carte = cartes[position], image = carte.querySelector('img'), grande = apercu.querySelector('img');
-  grande.src = image.src;
-  grande.alt = image.alt;
-  for (const classe of ['nom', 'num', 'effet'])
-    apercu.querySelector('.' + classe).textContent = carte.querySelector('.' + classe)?.textContent ?? '';
-  apercu.querySelector('a').href = carte.querySelector('.visuel a').href;
+  const voisine = pas => serie[(i + pas + serie.length) % serie.length];
+  position = (i + serie.length) % serie.length;
+  const carte = serie[position], grande = apercu.querySelector('img');
+  grande.src = carte.image;
+  grande.alt = carte.alt;
+  for (const classe of ['nom', 'num', 'effet']) apercu.querySelector('.' + classe).textContent = carte[classe];
+  apercu.querySelector('a').href = carte.href;
+  for (const b of apercu.querySelectorAll('[data-pas]')) b.hidden = serie.length < 2;
   // les deux voisines sont chargées d'avance : les flèches répondent tout de suite
-  for (const pas of [1, -1]) new Image().src = cartes[(position + pas + cartes.length) % cartes.length].querySelector('img').src;
+  for (const pas of [1, -1]) new Image().src = voisine(pas).image;
 }
 
-cartes.forEach((carte, i) => carte.querySelector('.visuel a').addEventListener('click', ev => {
-  if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;   // Ctrl+clic ouvre toujours PonyRec
+addEventListener('click', async ev => {
+  const lien = ev.target.closest?.(LIEN);
+  if (!lien || apercu.contains(lien) || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;   // Ctrl+clic ouvre toujours PonyRec
   ev.preventDefault();
-  montrer(i);
+  cacher();
+  const image = !!lien.querySelector('img');
+  if (!image) await chargerVisuels();
+  if (!fiche(lien)) { location.href = lien.href; return; }
+  // les flèches suivent les cartes visibles de la page, chacune une fois
+  const vues = new Map();
+  for (const l of document.querySelectorAll('main ' + LIEN))
+    if (!!l.querySelector('img') === image && (l === lien || (l.checkVisibility?.() ?? true)) && (l === lien || !vues.has(l.href))) vues.set(l.href, l);
+  serie = [...vues.values()].map(fiche).filter(Boolean);
+  montrer(serie.findIndex(c => c.href === lien.href));
   apercu.showModal();
-}));
+});
 apercu.addEventListener('click', ev => {
   const bouton = ev.target.closest('button');
   if (bouton?.dataset.pas) montrer(position + Number(bouton.dataset.pas));
@@ -38,6 +71,66 @@ apercu.addEventListener('keydown', ev => {
   if (ev.key === 'ArrowLeft') montrer(position - 1);
   if (ev.key === 'ArrowRight') montrer(position + 1);
 });
+let doigt;
+apercu.addEventListener('touchstart', ev => { doigt = ev.touches.length === 1 ? ev.touches[0] : null; }, { passive: true });
+apercu.addEventListener('touchend', ev => {   // balayer à gauche ou à droite change de carte
+  if (!doigt) return;
+  const dx = ev.changedTouches[0].clientX - doigt.clientX, dy = ev.changedTouches[0].clientY - doigt.clientY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) montrer(position + (dx < 0 ? 1 : -1));
+});
+
+const survol = document.createElement('div');
+survol.id = 'survol';
+survol.setAttribute('aria-hidden', 'true');
+survol.innerHTML = '<img alt=""><p></p>';
+document.body.append(survol);
+let vise, minuteur;
+
+function cacher() { vise = null; clearTimeout(minuteur); survol.classList.remove('visible'); }
+
+function survoler(lien) {
+  if (lien === vise || !lien || lien.querySelector('img') || apercu.contains(lien)) return;
+  cacher();
+  vise = lien;
+  const debut = performance.now();
+  chargerVisuels().then(() => {
+    const carte = vise === lien && fiche(lien);
+    if (!carte) return;
+    const image = survol.querySelector('img');
+    image.hidden = false;
+    image.removeAttribute('src');   // jamais l'image de la carte d'avant
+    image.src = carte.image;
+    survol.querySelector('p').textContent = carte.effet;
+    survol.classList.toggle('large', !!carte.paysage);
+    // petit délai : traverser la page avec la souris n'ouvre rien
+    minuteur = setTimeout(() => {
+      const r = lien.getClientRects()[0], w = survol.offsetWidth, h = survol.offsetHeight, borne = (v, max) => Math.max(8, Math.min(v, max - 8));
+      if (!r) return;
+      const x = r.right + 14 + w < innerWidth ? r.right + 14 : r.left - 14 - w;
+      survol.style.transform = `translate(${borne(x, innerWidth - w)}px, ${borne(r.top + r.height / 2 - h / 2, innerHeight - h)}px)`;
+      survol.classList.add('visible');
+    }, Math.max(0, 120 - (performance.now() - debut)));
+  });
+}
+survol.querySelector('img').addEventListener('error', ev => { ev.target.hidden = true; });   // hors ligne : le texte de la carte reste
+document.addEventListener('pointerover', ev => { if (ev.pointerType === 'mouse') { const l = ev.target.closest?.(LIEN); if (l) survoler(l); else if (vise) cacher(); } });
+document.addEventListener('focusin', ev => { if (ev.target.matches?.(LIEN + ':focus-visible')) survoler(ev.target); });
+document.addEventListener('focusout', cacher);
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cacher(); });
+addEventListener('scroll', () => { if (vise) cacher(); }, { passive: true });
+
+// Pages longues : bouton pour remonter
+if (document.documentElement.scrollHeight > 4 * innerHeight) {
+  const haut = document.createElement('button');
+  haut.type = 'button';
+  haut.className = 'haut';
+  haut.innerHTML = '↑<span> Haut de page</span>';
+  haut.setAttribute('aria-label', 'Haut de page');
+  haut.hidden = true;
+  haut.addEventListener('click', () => scrollTo(0, 0));
+  document.body.append(haut);
+  addEventListener('scroll', () => { haut.hidden = scrollY < 1.5 * innerHeight; }, { passive: true });
+}
 
 for (const bouton of document.querySelectorAll('.copier')) {
   const libelle = bouton.textContent;
