@@ -40,6 +40,7 @@ VISUELS = ""                                                  # contenu de visue
 NUMEROS = {}                                                  # {numéro de carte: identifiant PonyRec}
 COIN = None                                                   # module prive/coin.py pendant la génération du site privé
 CACHE = ASSETS / "ponyrec-images.json"
+STYLES = json.loads((ASSETS / "decks-style.json").read_text(encoding="utf-8"))   # couleurs, phrase et symbole original de chaque deck
 UA = {"User-Agent": "Mozilla/5.0 (mlp-tcg site.py)"}
 
 # Decks de la page « Main d'essai » : (clé, libellé, fichier[#clé dans le fichier])
@@ -49,7 +50,7 @@ ESSAIS = [(s, f"{nom} (chapitre 1)", f"decks-chapitre1.json#{s}") for s, nom in
 # Guides qui ont une version chapitre 1 (assets/decks-chapitre1.json)
 CHAPITRE_1 = ["rainbow-dash", "applejack", "fluttershy", "rarity", "twilight-sparkle", "pinkie-pie"]
 # Outils interactifs : assets/outil-<slug>.html (texte) et .js, sans donnée envoyée nulle part
-OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact")]
+OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact"), ("quiz", "Quel poney es-tu ?")]
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions fréquentes"),
             ("regles", "regles.md", "Règles"), ("lexique", "lexique.md", "Lexique anglais-français"),
             ("meta", "meta.md", "La méta du My Little Pony TCG"), ("competition", "competition.md", "Guide de la compétition"),
@@ -62,7 +63,7 @@ SOMMAIRES = {s for s, _, _ in PAGES_MD} - {"debuter"}
 NOM_SITE = "MLP TCG"
 # Menu : (page d'entrée, nom, pages de la 2e ligne). La page d'entrée est aussi la première du sous-menu.
 MENU = [("index.html", "Accueil", []),
-        ("debuter.html", "Apprendre", [("debuter.html", "Débuter"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"),
+        ("debuter.html", "Apprendre", [("debuter.html", "Débuter"), ("quiz.html", "Quiz"), ("aide-de-jeu.html", "Aide de jeu"), ("regles.html", "Règles"),
                                        ("faq.html", "FAQ"), ("lexique.html", "Lexique"), ("ressources.html", "Ressources")]),
         ("meta.html", "Decks et méta", [("meta.html", "Méta"), ("strategie.html", "Guides de deck"), ("ecole.html", "École"), ("essai.html", "Main d'essai"), ("analyse.html", "Analyseur")]),
         ("competition.html", "Compétition", [("competition.html", "Guide"), ("videos.html", "Vidéos"), ("tournoi.html", "Organiser"), ("partie.html", "Compagnon"), ("defi.html", "Défi du jour")]),
@@ -85,10 +86,11 @@ TITRES = {
     "ecole.html": "Stratégie My Little Pony TCG : 6 leçons avec exercices",
     "essai.html": "Main de départ My Little Pony TCG : simulateur",
     "competition.html": "Tournoi My Little Pony TCG : guide de la compétition",
-    "videos.html": "Vidéos My Little Pony TCG : finales et parties de tournoi",
+    "videos.html": "Vidéos My Little Pony TCG : règles, decks et tournois",
     "tournoi.html": "Organiser un tournoi My Little Pony TCG : outil gratuit",
     "analyse.html": "Analyseur de deck My Little Pony TCG en français",
     "partie.html": "Compteur de partie My Little Pony TCG et carnet",
+    "quiz.html": "Quel poney es-tu ? Quiz My Little Pony TCG",
     "defi.html": "Défi du jour My Little Pony TCG : les Inspo Boost",
     "cartes.html": "Cartes My Little Pony TCG en français : liste chapitre 1",
     "stories-scenes.html": "Histoires et Scènes du My Little Pony TCG",
@@ -111,10 +113,11 @@ DESCRIPTIONS = {
     "ecole.html": "Six leçons courtes avec exercices : couloirs, Promote ou Intervene, Inspo Boost, mulligan, construction de deck.",
     "essai.html": "Tire 5 cartes, garde-les ou fais un mulligan, et vois si ta main de départ est jouable. 6 decks au choix.",
     "competition.html": "Jouer en tournoi au My Little Pony TCG : scène actuelle, règles proposées, préparation et 10 cas d'arbitrage avec le numéro de la règle.",
-    "videos.html": "Les finales et parties de tournoi du My Little Pony TCG, présentées en français, triées par deck et avec les moments à voir.",
+    "videos.html": "Le My Little Pony TCG en mini-vidéos animées : règles, mulligan, méta. Et 18 parties et finales de joueurs, présentées en français et triées par deck.",
     "tournoi.html": "Rondes suisses, chrono, classement et top 8 pour ton tournoi My Little Pony TCG. Gratuit, en français, sans compte.",
     "analyse.html": "Colle ta liste : légalité, courbe, chances exactes, comparaison avec les decks de tournoi et feuille de deck à imprimer.",
     "partie.html": "Suis les étapes, les Plans et les tours sur ton téléphone, et garde tes statistiques de victoires par deck.",
+    "quiz.html": "Six questions sur ta façon de jouer pour trouver ton deck au My Little Pony TCG : Twilight, Rainbow Dash, Fluttershy, Applejack, Rarity ou Pinkie Pie.",
     "defi.html": "Chaque jour, trois Contacts à résoudre contre un adversaire parfait. Entraîne-toi à dépenser tes Inspo Boost au bon moment.",
     "cartes.html": "Les 257 personnages, Événements et Objets des starters et de Fantasy Wonderland, avec leur effet en français. Filtres par coût, type, poney et rareté.",
     "stories-scenes.html": "Les 12 histoires et les 12 Scènes du premier chapitre, leurs effets en français, et laquelle choisir pour ton deck.",
@@ -127,8 +130,8 @@ DESCRIPTIONS = {
 }
 
 RARETES = {
-    "Common": "#9e9e9e", "Uncommon": "#4caf50", "Silver Rare": "#78909c",
-    "Sapphire Rare": "#1e88e5", "Emerald Rare": "#00897b", "Gold Rare": "#f9a825",
+    "Common": "#6b6b6b", "Uncommon": "#2e7d32", "Silver Rare": "#546e7a",
+    "Sapphire Rare": "#1565c0", "Emerald Rare": "#00796b", "Gold Rare": "#8f5f00",
     "Colorful Rare": "#d81b60", "Ruby Rare": "#c62828", "Promo": "#8e24aa", "Token": "#6d4c41",
 }
 
@@ -310,7 +313,7 @@ ICONE = "data:image/svg+xml," + urllib.parse.quote('<svg xmlns="http://www.w3.or
 
 ICONES = ["icone-192.png", "icone-512.png"]                      # l'emoji licorne de la police libre Noto, pas un visuel du jeu
 MANIFESTE = {"name": f"{NOM_SITE} : règles, decks et outils", "short_name": NOM_SITE, "lang": "fr", "start_url": "index.html", "scope": "./", "id": "./",
-             "display": "standalone", "background_color": "#2b1f3d", "theme_color": "#1e1530",
+             "display": "standalone", "background_color": "#a99cf0", "theme_color": "#5c2f9c",
              "icons": [{"src": f, "sizes": f"{t}x{t}", "type": "image/png", "purpose": u} for f, t in zip(ICONES, (192, 512)) for u in ("any", "maskable")],
              "shortcuts": [{"name": n, "url": f} for f, n in (("partie.html", "Compagnon de partie"), ("tournoi.html", "Organiser un tournoi"), ("defi.html", "Défi du jour"))]}
 
@@ -321,6 +324,7 @@ PRECHARGE = json.dumps({"prefetch": [{"where": {"href_matches": "/*.html*"}, "ea
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
     corps = lier_cartes(corps)
+    corps = re.sub(r"<h([123])\b[^>]*>.*?</h\1>", lambda m: re.sub(r" (?=[:;?!»])|(?<=«) ", "&nbsp;", m[0]), corps)   # un titre ne se coupe pas avant « : »
     menus = MENU + ([COIN.MENU] if COIN else [])
     onglet = "strategie.html" if actif.startswith("poney-") else actif
     entree, nom, sous_pages = next((m for m in menus if onglet == m[0] or onglet in dict(m[2])), ("", "", []))
@@ -336,6 +340,8 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
     # Le site privé n'est pas en ligne : ni adresse de référence ni installation
     reference = '<meta name="robots" content="noindex">' if COIN else f'<link rel="canonical" href="{adresse}">\n<link rel="manifest" href="manifest.webmanifest">'
     marque = f"{NOM_SITE} 🔒 privé" if COIN else NOM_SITE
+    deck = actif.removeprefix("poney-").removesuffix(".html") if actif.startswith("poney-") else ""
+    classe, style = ("p-deck", couleurs(deck)) if deck else ("p-" + actif.removesuffix(".html"), "")
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -349,15 +355,17 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{adresse}">
-<meta name="theme-color" content="#1e1530">
+<meta name="theme-color" content="#5c2f9c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120d2e" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icone-192.png">
 <link rel="icon" href="{ICONE}">
-{avance}<link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
+{avance}<link rel="preload" href="manjari-gras.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
 <script src="site.js?v={empreinte(JS)}" data-visuels="visuels.js?v={empreinte(VISUELS)}" defer></script>
 <script type="speculationrules">{PRECHARGE}</script>
 {json_ld(titre, actif, description, rubrique)}
-</head><body>
-<header><a class="marque" href="index.html">🦄 {marque}</a><nav aria-label="Menu principal">{menu}</nav></header>
+</head><body class="{classe}"{style}>
+<header><a class="marque" href="index.html">{MARQUE}{marque}</a><nav aria-label="Menu principal">{menu}</nav></header>
 <main>
 {sous_menu}{corps}
 </main>
@@ -368,192 +376,8 @@ Visuels affichés depuis <a href="https://ponyrec.net/">PonyRec</a>, textes vér
 """
 
 
-CSS = """* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, "DejaVu Sans", Arial, sans-serif; background: #2b1f3d; color: #f4eefa; line-height: 1.5; }
-header { background: #1e1530; padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; position: sticky; top: 0; z-index: 2; }
-.marque { font-weight: bold; font-size: 20px; color: #f3c4ff; text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; gap: 6px; }
-nav a { color: #d9cbe6; text-decoration: none; padding: 4px 10px; border-radius: 14px; }
-nav a:hover, nav a.actif { background: #d81b60; color: #fff; }
-main { max-width: 1200px; margin: 0 auto; padding: 20px; overflow-wrap: anywhere; }
-table { overflow-wrap: normal; }
-h1 { color: #f3c4ff; margin: 10px 0 4px; }
-h2 { color: #f3c4ff; border-bottom: 2px solid #4a3866; padding-bottom: 4px; margin-top: 36px; }
-h3 { color: #ffb3d1; margin-top: 24px; }
-h4, h5 { color: #e8d5ff; }
-a { color: #8fd3ff; }
-code { background: #1e1530; padding: 1px 5px; border-radius: 4px; font-size: 90%; }
-.sous { color: #d9cbe6; margin-top: 0; }
-.tableau { overflow-x: auto; }
-table { border-collapse: collapse; margin: 10px 0; font-size: 15px; }
-th, td { border: 1px solid #4a3866; padding: 6px 10px; text-align: left; vertical-align: top; }
-th { background: #3a2a55; }
-.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; margin: 14px 0 22px; }
-.visuel { position: relative; aspect-ratio: 780 / 1075; }
-.paysage { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }   /* les cartes Story sont en paysage */
-.paysage .visuel { aspect-ratio: 1075 / 780; }
-.visuel img { background: #3a2a55; width: 100%; height: 100%; object-fit: contain; border-radius: 8px; display: block; box-shadow: 0 4px 12px #0008; }
-.sans-visuel { height: 100%; border-radius: 8px; border: 2px dashed #8a6fb0; background: #3a2a55; display: flex; flex-direction: column;
-               align-items: center; justify-content: center; text-align: center; padding: 8px; gap: 4px; }
-.sans-visuel span { font-weight: bold; }
-.sans-visuel small { color: #d9cbe6; font-size: 12px; }
-.qte { position: absolute; top: -8px; right: -8px; background: #d81b60; color: #fff; font-weight: bold; font-size: 17px;
-       padding: 2px 9px; border-radius: 14px; border: 3px solid #2b1f3d; }
-.nom { font-weight: bold; margin-top: 6px; font-size: 15px; }
-.num { font-size: 13px; color: #d9cbe6; }
-.rarete { font-size: 10px; color: #fff; padding: 1px 6px; border-radius: 8px; }
-.effet { font-size: 12.5px; color: #e8d5ff; margin-top: 3px; }
-.cadres { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
-.cadre { background: #3a2a55; border-radius: 12px; padding: 16px; }
-.cadre h3 { margin-top: 0; }
-.bandeau { background: #3a2a55; border-left: 4px solid #ff4081; padding: 10px 14px; border-radius: 6px; }
-main > h3 { font-size: 20px; }
-main > h4 { font-size: 16px; margin: 20px 0 0; }
-main > h3 + p { margin-top: 4px; max-width: 75ch; }
-.exercice { border-left: 4px solid #8fd3ff; }
-.exercice summary { font-size: 16px; font-weight: normal; color: #f4eefa; }
-.exercice summary::before { content: "À toi : "; font-weight: bold; color: #8fd3ff; }
-.exercice p { margin-bottom: 0; }
-.main-essai { list-style: none; padding: 0; }
-.main-essai .visuel { display: block; }
-.reglages { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
-select { font: inherit; color: #f4eefa; background: #3a2a55; border: 1px solid #8a6fb0; border-radius: 8px; padding: 8px 10px; }
-button:disabled { background: #4a3866; color: #b9a9cc; cursor: default; }
-.avis-essai { min-height: 1.5em; font-weight: bold; color: #8fd3ff; }
-.feuille.antiseche h3 { border-bottom: 1px solid #8e1450; }
-.feuille.antiseche .colonnes { display: block; columns: 2; column-gap: 24px; }
-.feuille.antiseche section { break-inside: avoid; margin-bottom: 14px; }
-.rangs { display: grid; gap: 10px; border: 2px dashed #8a6fb0; border-radius: 12px; padding: 14px; margin: 16px 0; }
-.rangs > p { margin: 0; color: #d9cbe6; }
-.rang { display: grid; grid-template-columns: 170px 1fr; gap: 14px; background: #33244b; border-radius: 10px; padding: 12px 14px; align-items: center; }
-.rang > div > strong { display: block; font-size: 18px; color: #f3c4ff; }
-.rang ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
-.rang li { background: #4a3866; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
-.rang li a { font-weight: bold; font-size: 16px; display: block; }
-.barres { margin: 16px 0; padding: 0; max-width: 720px; }
-.barres figcaption, .chaleur caption { font-weight: bold; text-align: left; margin-bottom: 8px; }
-.barre { display: grid; grid-template-columns: 140px 1fr 130px; gap: 10px; align-items: center; padding: 4px 0; }
-.barre:hover { background: #33244b; }
-.barre > span:nth-child(2) { border-left: 1px solid #8a6fb0; }
-.barre i { display: block; height: 20px; background: #e0559b; border-radius: 0 4px 4px 0; }
-.chaleur td { text-align: center; min-width: 110px; font-variant-numeric: tabular-nums; color: #fff; }
-.chaleur th small { display: block; font-weight: normal; color: #d9cbe6; }
-.recherche { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0 8px; }
-.recherche label { display: grid; gap: 4px; font-size: 14px; color: #d9cbe6; } .recherche label > * { font-size: 16px; min-height: 42px; } .recherche label:first-child { flex: 1 1 260px; } .recherche label > input[type=search] { width: 100%; max-width: none; font-size: 16px; }
-.compte { font-weight: bold; margin: 0 0 12px; }
-@media (max-width: 700px) { .recherche { display: grid; grid-template-columns: 1fr 1fr; } .recherche label { min-width: 0; } .recherche label:first-child, .recherche .effacer { grid-column: 1 / -1; } .recherche select { width: 100%; } }
-.panneau { background: #33244b; border-radius: 10px; padding: 14px 16px; margin: 14px 0; min-width: 0; }
-.panneau > h2 { margin-top: 0; }
-input:not([type=search]), textarea, select { font: inherit; color: #f4eefa; background: #3a2a55; border: 1px solid #8a6fb0; border-radius: 8px; padding: 7px 10px; max-width: 100%; }
-textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 14px; }
-button.discret { background: #4a3866; } button.discret:hover { background: #5c477d; }
-button:disabled { opacity: .45; cursor: not-allowed; }
-.joueurs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
-.joueurs li { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #3a2a55; border-radius: 8px; padding: 6px 10px; }
-.joueurs span { overflow-wrap: anywhere; } .joueurs button { padding: 4px 10px; font-size: 14px; }
-.match { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; } .num-table { min-width: 72px; color: #d9cbe6; }
-.match button { background: #4a3866; } .match button[aria-pressed=true] { background: #c2185b; font-weight: bold; } .match button:disabled { opacity: .8; }
-.chrono { font-size: 42px; font-weight: bold; font-variant-numeric: tabular-nums; margin: 8px 0; } .chrono:empty { display: none; } .chrono.fini { color: #ff9a9a; font-size: 26px; }
-.classement { overflow-x: auto; }
-.camps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.camp { border: 2px solid transparent; } .camp.actif { border-color: #ff4081; }
-.tour { font-size: 20px; font-weight: bold; } .avis-partie { min-height: 1.6em; color: #ffd98a; }
-.piste { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.piste button { width: 100%; min-height: 52px; padding: 6px 2px; background: #4a3866; font-weight: bold; }
-.couloirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.couloir { background: #33244b; border: 2px solid transparent; border-radius: 12px; padding: 10px; text-align: center; } .couloir.actif { border-color: #ff4081; } .couloir h3 { margin: 0 0 8px; }
-.force { border-radius: 10px; padding: 8px; margin: 6px 0; } .force strong { display: block; font-size: 34px; line-height: 1.1; } .force small { display: block; }
-.force.lui { background: #1f4468; } .force.moi { background: #7d1d4b; }
-.scenes-defi { white-space: pre-wrap; } .etat-defi { font-weight: bold; }
-.verdict { list-style: none; padding: 0; }
-.fiche-deck { display: none; } .champ { border-bottom: 1px solid #888; padding-bottom: 6px; } .fiche-deck .listes { columns: 2; } .fiche-deck li { break-inside: avoid; }
-.filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; } .filtres button { background: #4a3866; padding: 6px 12px; } .filtres button[aria-pressed=true] { background: #c2185b; }
-.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 18px; }
-.video { background: #33244b; border-radius: 12px; overflow: hidden; scroll-margin-top: 80px; } .video > div:last-child { padding: 4px 16px 14px; }
-.video h3 { margin: 10px 0 4px; } .video .infos { color: #d9cbe6; font-size: 14px; margin: 0; } .video ul { list-style: none; padding: 0; margin: 8px 0 0; } .video li { margin: 6px 0; }
-.affiche { position: relative; aspect-ratio: 16 / 9; display: grid; place-items: center; width: 100%; border-radius: 0; padding: 0; color: #fff; font-weight: bold; font-size: 21px; text-shadow: 0 1px 4px #000; background: linear-gradient(110deg, var(--a) 0 49.6%, #fff 49.6% 50.4%, var(--b) 50.4%); }
-.affiche:hover { background: linear-gradient(110deg, var(--a) 0 49.6%, #fff 49.6% 50.4%, var(--b) 50.4%); filter: brightness(1.12); }
-.affiche span { background: #000a; padding: 6px 14px; border-radius: 10px; } .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-.minute { background: #4a3866; padding: 2px 8px; font-size: 14px; margin-right: 6px; font-variant-numeric: tabular-nums; }
-.verticales { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; } .verticales figure { margin: 0; } .verticales video { width: 100%; aspect-ratio: 9 / 16; border-radius: 12px; background: #000; }
-input[type=search] { font: inherit; color: #f4eefa; background: #3a2a55; border: 1px solid #8a6fb0; border-radius: 8px; padding: 8px 12px; width: min(100%, 320px); }
-.cartes-texte { width: 100%; }
-.cartes-texte td:nth-child(2), .cartes-texte td:nth-child(3) { white-space: nowrap; }
-.sous-menu { border-bottom: 2px solid #4a3866; padding-bottom: 10px; margin-bottom: 16px; }
-.sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-.sommaire a { background: #3a2a55; color: #f4eefa; text-decoration: none; padding: 5px 12px; border-radius: 14px; font-size: 14px; }
-.sommaire a:hover { background: #d81b60; }
-h2, h3, details { scroll-margin-top: 80px; }
-a, button, select, summary, input { touch-action: manipulation; }   /* pas d'attente du double appui */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  #survol.visible { transition: opacity .12s; }
-  .visuel img { transition: transform .15s; }
-  @media (hover: hover) { .visuel a:hover img, a.visuel:hover img { transform: translateY(-4px); } }
-}
-
-button { font: inherit; color: #fff; background: #c2185b; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
-button:hover { background: #ad1457; }
-button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #8fd3ff; outline-offset: 2px; }
-[hidden] { display: none !important; }
-details { background: #33244b; border-radius: 10px; padding: 12px 16px; margin: 14px 0; }
-summary { cursor: pointer; font-weight: bold; font-size: 18px; color: #f3c4ff; }
-#apercu { border: 0; border-radius: 14px; background: #1e1530; color: #f4eefa; padding: 16px; max-width: min(94vw, 720px); max-height: 94vh; text-align: center; }
-#apercu::backdrop { background: #000c; }
-#apercu img { display: block; max-width: 100%; max-height: 68vh; margin: 0 auto 10px; border-radius: 12px; }
-#apercu p { margin: 4px 0; }
-#survol { position: fixed; top: 0; left: 0; z-index: 5; width: 276px; padding: 8px; border-radius: 14px; background: #1e1530; box-shadow: 0 8px 30px #000a; pointer-events: none; visibility: hidden; opacity: 0; }
-#survol.visible { visibility: visible; opacity: 1; } #survol.large { width: 376px; }
-#survol img { display: block; width: 100%; aspect-ratio: 780 / 1075; object-fit: contain; border-radius: 10px; background: #3a2a55; } #survol.large img { aspect-ratio: 1075 / 780; }
-#survol p { margin: 8px 4px 2px; font-size: 14px; line-height: 1.4; } #survol p:empty { display: none; }
-.lien-carte { color: inherit; text-decoration: underline dotted #8fd3ff; text-underline-offset: 3px; white-space: nowrap; } .lien-carte:hover { color: #8fd3ff; }
-.haut { position: fixed; right: 14px; bottom: 14px; z-index: 3; background: #4a3866; box-shadow: 0 2px 10px #0008; }
-.deck { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
-@media (max-width: 700px) { .deck { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 10px; } .deck .effet, .deck .rarete { display: none; } .deck .nom { font-size: 13px; line-height: 1.25; } .deck .num { font-size: 11.5px; } .haut { min-width: 44px; min-height: 44px; } .haut span { display: none; } }
-.commandes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin-top: 12px; }
-@media (max-width: 700px) { .camps { grid-template-columns: 1fr; } .couloirs { gap: 6px; } .couloir { padding: 6px; } .couloir h3 { font-size: 15px; } .fiche-deck .listes { columns: 1; } .rang { grid-template-columns: 1fr; } .barre { grid-template-columns: 96px 1fr 88px; font-size: 14px; } .chaleur td { min-width: 74px; } header { position: static; padding: 12px 14px; } header nav { gap: 4px 0; } header nav a { padding: 4px 9px; font-size: .94em; } h2, h3, details { scroll-margin-top: 12px; } }
-.feuille { background: #fff; color: #111; border-radius: 10px; padding: 20px; margin: 20px auto; max-width: 900px; font-size: 14px; line-height: 1.4; }
-.feuille h2, .feuille h3 { color: #8e1450; margin: 0 0 6px; }
-.feuille h2 { border-color: #8e1450; margin-bottom: 8px; }
-.feuille h2 small { color: #444; font-weight: normal; }
-.feuille p { margin: 6px 0; }
-.feuille ol, .feuille ul { margin: 4px 0; padding-left: 20px; }
-.feuille .but { background: #fde7f1; padding: 8px 12px; border-radius: 6px; }
-.feuille .notes { font-size: 12px; color: #444; }
-.feuille section { min-width: 0; }
-.feuille table { font-size: inherit; width: 100%; margin: 0; }
-.feuille th, .feuille td { border-color: #bbb; padding: 3px 8px; }
-.feuille th { background: #fde7f1; }
-.colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 24px; margin: 12px 0; }
-.feuille .phases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0; list-style-position: inside; }
-.phases > li { border: 2px solid #8e1450; border-radius: 8px; padding: 8px; }
-.phases ul { padding-left: 16px; list-style-position: outside; }
-.feuille svg { display: block; width: 100%; height: auto; }
-.feuille svg.defs { position: absolute; width: 0; height: 0; }
-.feuille text { font-size: 11px; fill: #111; }
-.feuille .petit { font-size: 10px; } .feuille .mini { font-size: 8.5px; }
-.feuille .gras { font-weight: bold; font-size: 11px; } .feuille .grand { font-weight: bold; font-size: 20px; }
-.feuille .moi-t { fill: #8e1450; font-weight: bold; } .feuille .lui-t { fill: #0d4f8b; font-weight: bold; } .feuille text.blanc { fill: #fff; font-weight: bold; }
-.feuille rect { stroke: #555; stroke-width: 1; fill: #fff; }
-.feuille rect.moi { fill: #fbd3e4; stroke: #8e1450; stroke-width: 1.5; } .feuille rect.lui { fill: #d3e6f8; stroke: #0d4f8b; stroke-width: 1.5; }
-.feuille rect.vide { stroke-dasharray: 4 3; } .feuille rect.plan { fill: #fff3c4; stroke: #8a6d00; } .feuille rect.pile, .feuille rect.dos { fill: #ddd; }
-.feuille rect.scene { fill: #d5f0dd; stroke: #1b6e37; } .feuille rect.dessin { fill: #eee; } .feuille rect.tag { fill: #8e1450; stroke: none; }
-.feuille rect.insp { fill: #fff; stroke: #8e1450; stroke-width: 2; } .feuille .cout { fill: #fff; stroke: #8e1450; stroke-width: 2; }
-.feuille circle.num { fill: #111; } .feuille .pion { fill: #8e1450; }
-.feuille .trait { stroke: #555; } .feuille .fort { stroke: #111; stroke-width: 3; } .feuille .fleche { stroke: #111; stroke-width: 2.5; }
-.feuille .croix { stroke: #c00; stroke-opacity: .45; stroke-width: 3; fill: none; }
-@media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille.antiseche .colonnes { columns: 1; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
-@page { size: A4; margin: 10mm; }
-@media print {
-  header, footer, .sous-menu, .ecran, .haut, #survol, main:has(.fiche-deck) > :not(#analyse), h1, .sous, p:has(> button) { display: none !important; }
-  body { background: #fff; color: #111; } main { padding: 0; max-width: none; }
-  .feuille { padding: 0; margin: 0; max-width: none; border-radius: 0; padding-right: 2px; font-size: 12px; line-height: 1.35; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .feuille:last-child { break-after: auto; } .fiche-deck { display: block; }
-  .feuille.antiseche { font-size: 13.5px; } .feuille.antiseche .colonnes { columns: 2; }
-  .colonnes { grid-template-columns: 1fr 1fr; } .feuille .phases { grid-template-columns: repeat(4, 1fr); }
-}
-footer { text-align: center; color: #a898bd; font-size: 13px; padding: 30px 20px; }
-"""
+MARQUE = (ASSETS / "marque.svg").read_text(encoding="utf-8")
+CSS = (ASSETS / "style.css").read_text(encoding="utf-8")
 
 
 JS = """// Généré par site.py : ne pas modifier à la main.
@@ -778,6 +602,28 @@ if (filtres) {
 }
 
 // Hors ligne (sw.js) : une copie du site est gardée après la première visite
+// ---------- Accueil et quiz : une gerbe d'étoiles, et le poney qui saute ----------
+const calme = matchMedia('(prefers-reduced-motion: reduce)');
+window.lancerEclats = (ou, n = 16) => {
+  if (calme.matches || !ou) return;
+  const teintes = ['#ff7d9c', '#ffab6b', '#ffd23f', '#8fe3a4', '#7cc8f5', '#b79af0'];
+  ou.style.position = 'relative';
+  for (let i = 0; i < n; i++) {
+    const x = document.createElement('span'), a = i / n * 2 * Math.PI, r = 110 + 90 * Math.random();
+    x.className = 'eclat'; x.style.cssText = `left:50%;top:40%;--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`;
+    x.innerHTML = `<svg viewBox="-12 -12 24 24"><path d="M0-10 3-3 10-3 5 2 6 9 0 5-6 9-5 2-10-3-3-3Z" fill="${teintes[i % 6]}"/></svg>`;
+    x.addEventListener('animationend', () => x.remove());
+    ou.append(x);
+  }
+};
+const poney = document.querySelector('.poney');
+poney?.addEventListener('click', () => {
+  if (calme.matches || poney.classList.contains('saute')) return;
+  poney.classList.add('saute');
+  lancerEclats(poney);
+  setTimeout(() => poney.classList.remove('saute'), 800);
+});
+
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // Bouton « Installer » de l'accueil : visible seulement si le navigateur propose l'installation (Chrome, Edge)
 const installer = document.querySelector('.installer');
@@ -853,17 +699,35 @@ def page_aide() -> str:
             + (ASSETS / "aide-de-jeu.html").read_text(encoding="utf-8"))
 
 
+def couleurs(slug: str) -> str:
+    """Attribut style qui donne à un bloc les couleurs d'un deck."""
+    s = STYLES[slug]
+    return f' style="--clair:{s["clair"]};--fonce:{s["fonce"]};--texte:{s["texte"]}"'
+
+
+def dessin(slug: str) -> str:
+    return f'<svg viewBox="-200 -200 400 400" aria-hidden="true" focusable="false">{STYLES[slug]["svg"]}</svg>'
+
+
+def symbole(slug: str) -> str:
+    return f'<span class="symbole"{couleurs(slug)}>{dessin(slug)}</span>'
+
+
+def tuile_deck(slug: str, nom: str, texte: str) -> str:
+    return f'<li class="tuile"{couleurs(slug)}><h3><a href="poney-{slug}.html">{e(nom)}</a></h3><p>{e(texte)}</p><div class="art">{dessin(slug)}</div></li>'
+
+
 def cadre(lien: str, titre: str, texte: str) -> str:
     return f'<div class="cadre"><h3><a href="{lien}">{e(titre)}</a></h3><p>{e(texte)}</p></div>'
 
 
 def page_strategie(poneys: dict) -> str:
-    fiches = "".join(cadre(f"poney-{slug}.html", v["nom"], markdown_intro(slug)) for slug, v in poneys.items())
+    fiches = "".join(tuile_deck(slug, v["nom"], markdown_intro(slug)) for slug, v in poneys.items())
     return f"""<h1>Les guides de deck</h1>
 <p class="sous">Sept decks, sept guides complets : comment le jouer, comment le battre, une liste de tournoi et une version jouable avec le chapitre 1.</p>
 <p class="bandeau"><strong>Tu joues en France ?</strong> Seuls les starters et Fantasy Wonderland y sont en vente. Dans chaque guide, va à « Version chapitre 1 » : la liste ne contient que ces cartes, plus une promo remplaçable chez Twilight.</p>
 <h2 id="poneys">Les 7 decks</h2>
-<div class="cadres">{fiches}</div>
+<ul class="tuiles">{fiches}</ul>
 <h2>Choisir et progresser</h2>
 <div class="cadres">{cadre("meta.html", "La méta", "Les decks les plus joués, en France et ailleurs, en schémas.")}
 {cadre("ecole.html", "École de stratégie", "Six leçons courtes, avec des exercices.")}
@@ -940,7 +804,7 @@ def page_poney(slug: str, v: dict, images: dict) -> str:
         sys.exit(f"listes-tournoi.json : {slug} a {total} cartes au lieu de 50")
     texte = f'{v["nom"]} – {v["joueur"]}, {v["place"]}, {v["tournoi"]}, {v["date"]}\n' + "\n".join(map(ligne, v["cartes"]))
     liens = [(identifiant(x), x) for x in re.findall(r"^## (.*)", md, re.M)]
-    corps = [f'<h1>Deck {e(v["nom"])} : le guide</h1>', markdown(intro), sommaire([liens[0], ("cles", "Cartes clés"), *liens[1:], ("liste", "Liste de tournoi")]),
+    corps = [f'<div class="tete-deck">{dessin(slug)}<div><h1>Deck {e(v["nom"])} : le guide</h1>{markdown(intro)}</div></div>', sommaire([liens[0], ("cles", "Cartes clés"), *liens[1:], ("liste", "Liste de tournoi")]),
              '<p class="sous">La liste, les résultats et les textes des cartes sont sourcés. Les conseils sont une analyse '
              "à partir de ces textes et des règles, pas encore testée en partie.</p>"]
     gagne, *autres = ("## " + suite).split("\n## ")
@@ -987,22 +851,26 @@ def page_essai(essais: list, images: dict) -> str:
 GUIDE = lambda slug, nom: f'<a href="poney-{slug}.html">{e(nom)}</a>'
 
 
+def tours(meta: dict, poneys: dict) -> str:
+    """Les decks de décembre en tours de château : la hauteur du mur est proportionnelle au nombre de decks."""
+    total, maxi = sum(meta["decembre"].values()), max(meta["decembre"].values())
+    murs = "".join(f'<li data-n="{n}"{couleurs(s)[:-1]};--n:{n / maxi:.3f}"><div class="colonne"><strong>{n}<small>{round(100 * n / total)} %</small></strong><i></i></div>'
+                   f'<a href="poney-{s}.html">{symbole(s)}{e(poneys[s]["nom"])}</a></li>' for s, n in sorted(meta["decembre"].items(), key=lambda x: -x[1]))
+    return f'<figure class="tours"><figcaption>Les {total} decks relevés en décembre, par Main Character</figcaption><ol>{murs}</ol></figure>'
+
+
 def blocs_meta(meta: dict, poneys: dict) -> dict:
     """Schémas de files/meta.md, en HTML et CSS : lisibles sans JavaScript et sur téléphone."""
     nom = lambda s: poneys[s]["nom"]
     rangs = "".join(f'<div class="rang"><div><strong>{e(x["rang"])}</strong>{e(x["texte"])}</div><ul>'
-                    + "".join(f"<li>{GUIDE(s, nom(s))}{e(t)}</li>" for s, t in x["poneys"]) + "</ul></div>" for x in meta["france"])
+                    + "".join(f"<li>{symbole(s)}{GUIDE(s, nom(s))}<span>{e(t)}</span></li>" for s, t in x["poneys"]) + "</ul></div>" for x in meta["france"])
     france = f'<div class="rangs"><p><strong>Estimation</strong>, décembre 2026 : starters et Fantasy Wonderland</p>{rangs}</div>'
-    total, maxi = sum(meta["decembre"].values()), max(meta["decembre"].values())
-    barres = "".join(f'<div class="barre" title="{e(nom(s))} : {n} decks sur {total}"><span>{GUIDE(s, nom(s))}</span><span><i style="width:{100 * n / maxi:.0f}%"></i></span>'
-                     f'<span>{round(100 * n / total)} % ({n})</span></div>' for s, n in meta["decembre"].items())
-    decembre = f'<figure class="barres"><figcaption>Part des {total} decks de décembre, par Main Character</figcaption>{barres}</figure>'
+    decembre = tours(meta, poneys)
 
     def case(s, saison):
         n, tout = saison["decks"].get(s, 0), sum(saison["decks"].values())
-        part = n / tout                                             # une seule teinte, du fond au rose : plus c'est rose, plus il est joué
-        couleur = "#" + "".join(f"{round(a + (b - a) * min(part / .45, 1)):02x}" for a, b in ((0x2b, 0xa8), (0x1f, 0x32), (0x3d, 0x71)))
-        return f'<td style="background:{couleur}" title="{n} decks sur {tout}">{round(100 * part)} %</td>'
+        part = n / tout                                             # une seule teinte : plus c'est rose, plus il est joué
+        return f'<td style="--p:{min(100, round(100 * part / .45))}" title="{n} decks sur {tout}">{round(100 * part)} %</td>'
     entete = "".join(f'<th scope="col">{e(x["nom"])}<small>{e(x["dates"])}, {sum(x["decks"].values())} decks</small></th>' for x in meta["saisons"])
     lignes = "".join(f'<tr><th scope="row">{GUIDE(s, nom(s))}</th>{"".join(case(s, x) for x in meta["saisons"])}</tr>' for s in meta["decembre"])
     saisons = (f'<div class="tableau"><table class="chaleur"><caption>Part des decks bien classés, par saison</caption><thead><tr><th scope="col">Deck</th>{entete}</tr></thead>'
@@ -1051,7 +919,8 @@ def page_cartes(cartes: list) -> str:
     groupes += [("Autres personnages", sorted((c for c in persos if c["nom"] not in six), key=lambda c: c["nom"])),
                 ("Événements", [c for c in cartes if c["type"] == "evenement"]), ("Objets", [c for c in cartes if c["type"] == "objet"])]
     tri = lambda g: g if g[0] == "Autres personnages" else (g[0], sorted(g[1], key=lambda c: (valeurs(c)[0], c["num"])))
-    sections = "".join(f'<section class="groupe-cartes"><h2 id="{identifiant(n)}">{e(n)} <small>({len(cs)})</small></h2>{tableau_cartes(cs)}</section>' for n, cs in map(tri, groupes))
+    deck = lambda n: identifiant(n) if n in six else ""
+    sections = "".join(f'<section class="groupe-cartes"{couleurs(deck(n)) if deck(n) else ""}><h2 id="{identifiant(n)}">{symbole(deck(n)) if deck(n) else ""}<span>{e(n)} <small>({len(cs)})</small></span></h2>{tableau_cartes(cs)}</section>' for n, cs in map(tri, groupes))
     options = lambda choix: "".join(f'<option value="{e(v)}">{e(t)}</option>' for v, t in choix)
     autres = sorted({c["nom"] for c in persos} - set(six))
     couts = sorted({valeurs(c)[0] for c in cartes})
@@ -1072,7 +941,7 @@ def page_cartes(cartes: list) -> str:
 <label>Rareté <select name="rarete"><option value="">Toutes</option>{options(raretes)}</select></label>
 <button type="button" class="effacer discret" hidden>Effacer les filtres</button></form>
 <p class="compte" aria-live="polite" hidden></p>
-{sommaire([(identifiant(n), n) for n, _ in groupes])}
+<div class="sommaire">{"".join(f'<a href="#{identifiant(n)}"{couleurs(deck(n)) if deck(n) else ""}>{e(n)}</a>' for n, _ in groupes)}</div>
 {sections}"""
 
 
@@ -1100,6 +969,7 @@ def page_mentions() -> str:
 
 
 COULEURS = {"applejack": "#b8560b", "rainbow-dash": "#1668a8", "twilight-sparkle": "#6b3fa0", "fluttershy": "#8a7413", "rarity": "#5b5f97", "pinkie-pie": "#b32a74"}
+LECTURE = '<svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d="M3 3 24 14 3 25Z" fill="#3d2150" stroke="#3d2150" stroke-width="4" stroke-linejoin="round"/></svg>'
 GROUPES_VIDEOS = [("finale", "Les finales", "Cinq dernières rondes de tournoi en Thaïlande, la scène la plus active que j'ai trouvée. Je ne dis pas qui gagne."),
                   ("tournoi", "En tournoi, avec commentaires", "Des joueurs filment leur tournoi local. Touche un minutage pour aller droit au moment."),
                   ("partie", "Parties pour apprendre", "Des duels complets, dont les six starters."),
@@ -1117,35 +987,45 @@ def page_videos(videos: list, poneys: dict, mini: list) -> str:
 
     def bloc(v):
         a, m, j = map(int, v["date"].split("-"))
-        coul = [COULEURS[s] for s in v["decks"]] or ["#4a3866", "#8e2a63"]
+        coul = [COULEURS[s] for s in v["decks"]] or ["#6b3fa0", "#c42a78"]
+        duel = [v["decks"][0], v["decks"][-1]] if v["decks"] else []
         titre = " contre ".join(map(nom, v["decks"])) or v["titre"]
         moments = "".join(f'<li><button type="button" class="minute" data-debut="{s}">{minute(s)}</button>{e(t)}</li>' for s, t in v["moments"])
         guides = ", ".join(dict.fromkeys(GUIDE(s, nom(s)) for s in v["decks"]))
         return (f'<article class="video" id="v-{v["id"]}" data-video="{v["id"]}" data-decks="{" ".join(v["decks"])}">'
-                f'<button type="button" class="affiche" data-debut="0" style="--a:{coul[0]};--b:{coul[-1]}" aria-label="Lire la vidéo : {e(v["titre"])}"><span>▶ {e(titre)}</span></button>'
+                f'<button type="button" class="affiche" data-debut="0" style="--a:{coul[0]};--b:{coul[-1]}" aria-label="Lire la vidéo : {e(v["titre"])}"><span class="duel">{"".join(map(dessin, duel))}</span><span class="lire">{LECTURE}</span><span class="titre-affiche">{e(titre)}</span></button>'
                 f'<div><h3>{e(v["titre"])}</h3><p class="infos">{e(v["chaine"])}, {j}{"er" if j == 1 else ""} {mois[m - 1]} {a}, {minute(v["duree"])}, en {v["langue"]}{", " + v["extension"] if v["extension"] else ""}</p>'
                 f'<p>{e(v["texte"])}</p>{f"<ul>{moments}</ul>" if moments else ""}'
                 f'<p class="infos">{f"Guides : {guides}. " if guides else ""}<a href="https://www.youtube.com/watch?v={v["id"]}">Voir sur YouTube</a></p></div></article>')
     groupes = "".join(f'<section class="groupe-videos"><h2 id="{g}">{e(t)}</h2><p>{e(x)}</p><div class="videos">{"".join(bloc(v) for v in videos if v["groupe"] == g)}</div></section>' for g, t, x in GROUPES_VIDEOS)
     boutons = '<button type="button" aria-pressed="true">Tous les decks</button>' + "".join(f'<button type="button" data-deck="{s}" aria-pressed="false">{e(nom(s))}</button>' for s in COULEURS)
-    courtes = "".join(f'<figure><video controls preload="none" playsinline poster="{m["fichier"]}.svg" src="{m["fichier"]}.mp4"></video><figcaption>{e(m["titre"])}</figcaption></figure>' for m in mini)
-    return f"""<h1>Tournois en vidéo</h1>
-<p class="sous">{len(videos)} vidéos choisies et présentées en français : les finales, les tournois commentés et les parties pour apprendre.</p>
-<p>Les vidéos appartiennent à leurs auteurs et s'affichent dans le lecteur YouTube. Il ne se charge que si tu touches une affiche. Abonne-toi à leurs chaînes : ce sont elles qui font vivre le jeu.</p>
-{sommaire([*((g, t) for g, t, _ in GROUPES_VIDEOS), *([("courtes", "Nos mini-vidéos")] if mini else [])])}
+    courtes = "".join(f'<figure><video controls preload="none" playsinline poster="{m["fichier"]}.jpg" src="{m["fichier"]}.mp4" aria-label="{e(m["titre"])}, avec musique et textes affichés"></video><figcaption><strong>{e(m["titre"])}</strong>{e(m["texte"])}</figcaption></figure>' for m in mini)
+    return f"""<h1>Vidéos</h1>
+<p class="sous">Le jeu en musique et en 30 secondes, puis {len(videos)} vidéos de joueurs choisies et présentées en français.</p>
+{f'<h2 id="courtes">Nos mini-vidéos</h2><p>Dessinées par ce site, à partager librement avec le lien.</p><div class="verticales">{courtes}</div>' if mini else ""}
+<h2>Les vidéos des joueurs</h2>
+<p>Elles appartiennent à leurs auteurs et s'affichent dans le lecteur YouTube. Le lecteur ne se charge que si tu touches une affiche. Abonne-toi à leurs chaînes : ce sont elles qui font vivre le jeu.</p>
+{sommaire([(g, t) for g, t, _ in GROUPES_VIDEOS])}
 <div class="filtres" hidden>{boutons}</div>
 {groupes}
-{f'<h2 id="courtes">Nos mini-vidéos</h2><p>Faites par ce site, à partager librement avec le lien.</p><div class="verticales">{courtes}</div>' if mini else ""}
 <h2>Regarder pour progresser</h2>
 <ol><li><strong>Coupe le son au premier passage,</strong> et mets en pause avant chaque Contact : où mettrais-tu tes Inspo Boost ?</li>
 <li><strong>Compte les actions.</strong> Il en faut 8 pour gagner sans effet de carte. Qui est en avance ?</li>
 <li><strong>Note la première erreur,</strong> pas la dernière. C'est souvent là que la partie bascule.</li></ol>"""
 
 
+def resultats_quiz() -> str:
+    """Les six résultats du quiz, cachés jusqu'à la dernière réponse."""
+    noms = {s: n.removesuffix(" (chapitre 1)") for s, n, _ in ESSAIS}
+    return "".join(f'<article class="resultat" data-deck="{s}" data-nom="{e(n)}"><div class="tete-deck"{couleurs(s)}>{dessin(s)}<div><h2>Tu es {e(n)} !</h2><p>{e(STYLES[s]["phrase"])}. {e(markdown_intro(s))}</p></div></div>'
+                   f'<p><a class="bouton" href="poney-{s}.html">Lire le guide de ce deck</a></p></article>' for s, n in noms.items())
+
+
 def page_outil(slug: str, titre: str, donnees: dict | None = None) -> str:
     js = (ASSETS / f"outil-{slug}.js").read_text(encoding="utf-8")
     bloc = f'<script type="application/json" id="donnees">{json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")}</script>\n' if donnees else ""
-    return f"<h1>{e(titre)}</h1>\n{(ASSETS / f'outil-{slug}.html').read_text(encoding='utf-8')}{bloc}<script src=\"outil-{slug}.js?v={empreinte(js)}\" defer></script>"
+    texte = (ASSETS / f"outil-{slug}.html").read_text(encoding="utf-8").replace("{{resultats}}", resultats_quiz())
+    return f"<h1>{e(titre)}</h1>\n{texte}{bloc}<script src=\"outil-{slug}.js?v={empreinte(js)}\" defer></script>"
 
 
 def donnees_analyse(cartes_1: list, stories: list, poneys: dict, decks: list, extensions: list) -> dict:
@@ -1187,50 +1067,43 @@ def plan_du_site(fichiers: list) -> str:
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{adresses}</urlset>\n'
 
 
-def page_accueil(maj: str) -> str:
-    return f"""<h1>My Little Pony TCG : le guide en français</h1>
-<p class="sous">Règles, decks, méta, cartes traduites et conseils d'achat pour le jeu de cartes My Little Pony de Kayou. Les cartes sont en anglais, ce site les explique en français.</p>
-<p class="bandeau"><strong>Jamais joué ?</strong> Commence par <a href="debuter.html">Débuter</a> : le jeu en 3 phrases et ta première partie pas à pas.</p>
-<h2>Apprendre à jouer</h2>
-<div class="cadres">
-{cadre("aide-de-jeu.html", "Aide de jeu", "Les règles en 2 pages à imprimer, avec des schémas.")}
-{cadre("regles.html", "Règles détaillées", "Avec les numéros du règlement officiel.")}
-{cadre("faq.html", "Questions fréquentes", "Les réponses aux doutes qu'on a en pleine partie.")}
-{cadre("lexique.html", "Lexique", "Tous les mots anglais des cartes, traduits et expliqués.")}
-</div>
-<h2>Choisir et jouer un deck</h2>
-<div class="cadres">
-{cadre("meta.html", "La méta", "Les decks les plus forts en France, et avec toutes les extensions.")}
-{cadre("strategie.html", "Les 7 guides de deck", "Main de départ, déroulé, erreurs, et une liste jouable avec le chapitre 1.")}
-{cadre("ecole.html", "École de stratégie", "Six leçons courtes, avec des exercices.")}
-{cadre("essai.html", "Main d'essai", "Tire 5 cartes : garder ou mulligan ?")}
-</div>
-<h2>Jouer en compétition</h2>
-<div class="cadres">
-{cadre("competition.html", "Guide de la compétition", "Se préparer, organiser un tournoi, et 10 cas d'arbitrage.")}
-{cadre("videos.html", "Tournois en vidéo", "Les finales et les parties commentées, présentées en français.")}
-{cadre("analyse.html", "Analyseur de deck", "Ta liste est-elle légale, régulière, et loin des decks de tournoi ?")}
-{cadre("defi.html", "Défi du jour", "Trois Contacts à résoudre contre un adversaire parfait.")}
-{cadre("partie.html", "Compagnon de partie", "Les étapes, les Plans et tes statistiques, sur ton téléphone.")}
-{cadre("tournoi.html", "Organiser un tournoi", "Rondes suisses, chrono et classement, sans compte.")}
-</div>
-<h2>Connaître les cartes</h2>
-<div class="cadres">
-{cadre("cartes.html", "Les cartes en français", "Les effets des starters et de Fantasy Wonderland, avec recherche et filtres.")}
-{cadre("stories-scenes.html", "Histoires et Scènes", "Les 12 histoires comparées, et laquelle choisir.")}
-{cadre("raretes.html", "Raretés", "Ce que veut dire chaque code, et les chances en booster.")}
-{cadre("extensions.html", "Extensions", "Ce qui est sorti, ce qui arrive, et les cartes à connaître.")}
-</div>
-<h2>Acheter</h2>
-<div class="cadres">
-{cadre("starters.html", "Les 6 starters comparés", "Le contenu exact de chaque boîte, et laquelle prendre.")}
-{cadre("acheter.html", "Acheter en France", "Prix relevés, et le piège des cartes de collection.")}
-{cadre("ressources.html", "Ressources", "Vidéos, outils et guides ailleurs sur le web.")}
-</div>
-<h2>Sans réseau, en boutique</h2>
+CHEMINS = [("Apprendre", "#ff7d9c", [("debuter", "Débuter", "le jeu en 3 phrases"), ("aide-de-jeu", "Aide de jeu", "2 pages à imprimer"), ("regles", "Règles détaillées", "avec les numéros officiels"),
+                                     ("faq", "Questions fréquentes", "les doutes en pleine partie"), ("lexique", "Lexique", "les mots anglais des cartes")]),
+           ("Progresser", "#ffab6b", [("strategie", "Les 7 guides de deck", "main de départ, erreurs, listes"), ("ecole", "École de stratégie", "six leçons et des exercices"),
+                                      ("essai", "Main d'essai", "garder ou mulligan ?"), ("analyse", "Analyseur de deck", "légal ? régulier ?"), ("defi", "Défi du jour", "trois Contacts à résoudre")]),
+           ("Jouer en tournoi", "#7cc8f5", [("competition", "Guide de la compétition", "et 10 cas d'arbitrage"), ("tournoi", "Organiser un tournoi", "rondes suisses et chrono"),
+                                            ("partie", "Compagnon de partie", "étapes, Plans, statistiques"), ("videos", "Vidéos", "les nôtres et celles des joueurs"), ("meta", "La méta", "en France et ailleurs")]),
+           ("Cartes et achats", "#8fe3a4", [("cartes", "Les cartes en français", "257 effets, avec filtres"), ("stories-scenes", "Histoires et Scènes", "laquelle choisir"), ("raretes", "Raretés", "les chances en booster"),
+                                            ("extensions", "Extensions", "sorties et à venir"), ("starters", "Les 6 starters", "lequel prendre"), ("acheter", "Acheter en France", "prix, et cartes à éviter"),
+                                            ("ressources", "Ressources", "ailleurs sur le web")])]
+
+
+def page_accueil(maj: str, meta: dict, poneys: dict, videos: str) -> str:
+    six = [s for s, _, _ in ESSAIS]
+    tuiles = "".join(tuile_deck(s, poneys[s]["nom"], STYLES[s]["phrase"] + ".") for s in six)
+    eventail = "".join(f'<span style="--i:{i};{couleurs(s)[8:]}>{dessin(s)}</span>' for i, s in enumerate(six))
+    chemins = "".join(f'<div style="--c:{c}"><h3>{e(t)}</h3><ul>{"".join(f"""<li><a href="{f}.html">{e(n)}</a><span>{e(x)}</span></li>""" for f, n, x in l)}</ul></div>' for t, c, l in CHEMINS)
+    return f"""<section class="heros"><div class="mots"><h1>My Little Pony TCG</h1>
+<p class="sous">Le guide en français du jeu de cartes de Kayou&nbsp;: règles, decks, méta et cartes traduites.</p>
+<p class="boutons"><a class="bouton" href="debuter.html">Apprendre à jouer</a> <a class="bouton clair" href="quiz.html">Quel poney es-tu ?</a></p></div>
+{(ASSETS / "scene-accueil.html").read_text(encoding="utf-8")}</section>
+<section class="apres-heros"><div><h2>Choisis ton deck</h2><p>Six poneys, six façons de jouer. Chaque guide explique comment gagner avec, et comment le battre.</p>
+<ul class="tuiles serrees">{tuiles}</ul></div></section>
+<section><h2>Jamais joué ?</h2><div class="debut"><video controls preload="none" playsinline poster="{videos}mini-tcg.jpg" src="{videos}mini-tcg.mp4" aria-label="Le My Little Pony TCG en 25 secondes, avec musique et textes affichés"></video>
+<div><ol><li><span>Raconte une <strong>histoire en 4 étapes</strong> : le premier à l'étape IV gagne.</span></li>
+<li><span>Pour avancer, il faut un personnage <strong>sans adversaire en face</strong>, dans l'un des 3 couloirs.</span></li>
+<li><span>Face à face, celui qui a le plus d'<strong>Inspiration</strong> reste. L'autre part.</span></li></ol>
+<p><a class="bouton" href="debuter.html">Ta première partie, pas à pas</a></p></div></div></section>
+<section><h2>Joue tout de suite</h2><div class="jeux">
+<div class="jeu quiz"><h2>Quel poney es-tu ?</h2><p>Six questions, et le deck qui te ressemble.</p><a class="bouton clair" href="quiz.html">Faire le quiz</a><div class="eventail" aria-hidden="true">{eventail}</div></div>
+<div class="jeu defi"><h2>Le défi du jour</h2><p>Trois Contacts à résoudre contre un adversaire parfait. Le même pour tout le monde.</p><a class="bouton clair" href="defi.html">Relever le défi</a></div></div></section>
+<section><h2>Qui domine en ce moment ?</h2><p>Decks de tournoi et de communauté relevés par <a href="https://dreamtcg.vercel.app/meta/">DreamTCG</a>, surtout en Thaïlande. En France, la situation est différente : <a href="meta.html">lis la page Méta</a>.</p>
+{tours(meta, poneys)}</section>
+<section><h2>Tout le site</h2><div class="chemins">{chemins}</div></section>
+<section><h2>Sans réseau, en boutique</h2>
 <p>Après une première visite, les règles, les guides et les outils s'ouvrent aussi sans réseau. Seuls les visuels des cartes et les vidéos en ont besoin.</p>
 <p>Pour l'avoir comme une appli : sur Android, menu ⋮ puis « Ajouter à l'écran d'accueil » ; sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». <button type="button" class="installer" hidden>Installer MLP TCG</button></p>
-<p>Dernière mise à jour : {maj}.</p>"""
+<p>Dernière mise à jour : {maj}.</p></section>"""
 
 
 def charger_coin():
@@ -1274,13 +1147,13 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     global COIN
     COIN = coin
     poneys, extensions, cartes_1 = d["poneys"], d["extensions"], d["cartes_1"]
-    pages = {"index.html": page("Accueil", "index.html", page_accueil(maj), maj)}
+    pages = {"index.html": page("Accueil", "index.html", page_accueil(maj, d["meta"], poneys, "../../docs/" if coin else ""), maj)}
     references = [(f"chapitre1-{s}", f'{x["main_character"]["nom"]}, chapitre 1', x) for s, x in zip(CHAPITRE_1, d["chapitre_1"])]
     # Les vidéos ne sont pas copiées dans le site privé, qui lit celles de docs/
     mini = [{**m, "fichier": ("../../docs/" if coin else "") + m["fichier"]} for m in d["mini"]]
     for f, titre, corps in [("strategie.html", "Les guides de deck", page_strategie(poneys)),
                             ("cartes.html", "Les cartes en français", page_cartes(cartes_1)), ("mentions.html", "Mentions légales", page_mentions()),
-                            ("videos.html", "Tournois en vidéo", page_videos(d["videos"], poneys, mini)),
+                            ("videos.html", "Vidéos", page_videos(d["videos"], poneys, mini)),
                             *((f"{s}.html", n, page_outil(s, n, donnees_analyse(cartes_1, d["stories"], poneys, references, extensions) if s == "analyse" else None)) for s, n in OUTILS),
                             ("essai.html", "Main d'essai", page_essai(d["essais"] + (d["essais_coin"] if coin else []), images)),
                             ("aide-de-jeu.html", "Aide de jeu", page_aide())]:
@@ -1307,7 +1180,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
             pages[f"{slug}.html"] = page(titre, f"{slug}.html", corps, maj, "Page personnelle, jamais publiée.")
     pages |= {"style.css": CSS, "site.js": JS, "visuels.js": VISUELS, "essai.js": (ASSETS / "essai.js").read_text(encoding="utf-8")}
     pages |= {f"outil-{s}.js": (ASSETS / f"outil-{s}.js").read_text(encoding="utf-8") for s, _ in OUTILS}
-    pages |= {f: (ASSETS / f).read_bytes() for f in ICONES}
+    pages |= {f: (ASSETS / f).read_bytes() for f in (*ICONES, "manjari-gras.woff2", "ciel.svg")}
     if not coin:
         pages["manifest.webmanifest"] = json.dumps(MANIFESTE, ensure_ascii=False, indent=1) + "\n"
         # La liste des fichiers gardés hors ligne, avec leur empreinte (tout sauf les vidéos et le plan du site)

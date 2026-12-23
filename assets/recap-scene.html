@@ -3,7 +3,7 @@
 <style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
 <script>
 const W = 1080, H = 1920, g = document.getElementById('c').getContext('2d'), PI = Math.PI, TAU = 2 * PI;
-const Q = new URLSearchParams(location.search), SITE = Q.get('site') || 'alexpluch.github.io/mlp-tcg', VIDEO = Q.get('video') || 'tcg';   // tcg, poney ou meta
+const Q = new URLSearchParams(location.search), SITE = Q.get('site') || 'alexpluch.github.io/mlp-tcg', VIDEO = Q.get('video') || 'tcg';   // tcg, poney, meta, regles, mulligan ou decks
 const DUREE = 26, POLICE = 'Manjari, Ubuntu, sans-serif';
 const borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
 const prog = (t, a, d) => borne((t - a) / d), doux = k => k * k * (3 - 2 * k), sortie = k => 1 - (1 - k) ** 3;
@@ -146,8 +146,8 @@ function starter(t) {   // 19 à 22 s
   const k = rebond(prog(u, 0, .4)); place(W / 2, 1290, k, 0, () => { g.shadowColor = '#4a1f6655'; g.shadowBlur = 30; g.shadowOffsetY = 16; boite(-215, -120, 430, 330, 28, '#c2408a'); g.shadowColor = 'transparent'; boite(-215, -120, 430, 74, [28, 28, 0, 0], '#e56fa6'); etoile(0, 78, 78, '#ffe07a', Math.sin(t * 3) * .12); }); paillettes(t, 26, 300, 600, 1300);
 }
 
-function fin(t, l1 = 'Tout est expliqué', l2 = 'en français') {   // 22 à 26 s
-  const u = t - 22; paysage(t, { arc: doux(prog(u, .1, 1)), defile: 200, ch: .9, haut: ['#5d4fb8', '#a879d6', '#ffb0cb', '#ffe3bd'] }); paillettes(t, 40, 500, 0, 900);
+function fin(t, l1 = 'Tout est expliqué', l2 = 'en français', debut = 22) {   // les 4 dernières secondes
+  const u = t - debut; paysage(t, { arc: doux(prog(u, .1, 1)), defile: 200, ch: .9, haut: ['#5d4fb8', '#a879d6', '#ffb0cb', '#ffe3bd'] }); paillettes(t, 40, 500, 0, 900);
   texte(l1, 330, 100, { t: u, a: .15 }); texte(l2, 446, l2.length > 16 ? 84 : 100, { t: u, a: .4, c: '#c2307e' });
   poney(mix(-320, 540, sortie(prog(u, .1, 1.7))) + 14 * Math.sin(t * 2), 1560, 1.02, t * 1.9);
   const k = rebond(prog(u, .8, .5)); place(W / 2, 592, k, 0, () => { g.shadowColor = '#4a1f6655'; g.shadowBlur = 26; g.shadowOffsetY = 10; boite(-430, -62, 860, 124, 62, '#fff'); g.shadowColor = 'transparent'; g.font = `700 54px ${POLICE}`; g.fillStyle = '#5b2a72'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SITE, 0, 6); });
@@ -157,7 +157,7 @@ function fin(t, l1 = 'Tout est expliqué', l2 = 'en français') {   // 22 à 26 
 function titre(t, l1 = 'Le My Little Pony TCG', l2 = 'en 25 secondes', haut) {   // 0 à 4 s
   paysage(t, { arc: doux(prog(t, 0, 1.1)), defile: 200, ...(haut && { haut }) }); paillettes(t, 40, 20, 0, 1000);
   const a = PI + PI * doux(prog(t, 0, 1.1)); if (t < 1.4) { const x = W / 2 + 415 * Math.cos(a), y = 1260 + 415 * Math.sin(a); for (let i = 0; i < 12; i++) eclat(x + 70 * (alea(i + Math.floor(t * 20)) - .5) * 2, y + 140 * (alea(i * 3 + Math.floor(t * 20)) - .5), 30 * alea(i + 2), 1.4 - t, '#fffbe0'); }
-  texte(l1, 350, l1.length > 19 ? 96 : 108, { t, a: -.25 }); texte(l2, 480, l2.length > 16 ? 90 : 112, { t, a: .35, c: '#c2307e' });
+  texte(l1, 350, l1.length > 19 ? 96 : 108, { t, a: -.25 }); texte(l2, 480, l2.length > 22 ? 78 : l2.length > 16 ? 90 : 112, { t, a: .35, c: '#c2307e' });
   poney(mix(-300, 1420, prog(t, .1, 3.9)), 1560, 1.02, t * 1.9); for (let i = 0; i < 14; i++) { const q = (t * 1.3 + i / 14) % 1; etoile(mix(-300, 1420, prog(t, .1, 3.9)) - 250 - 260 * q, 1500 + 90 * Math.sin(i * 5) - 40 * q, 20 * (1 - q), ARC[i % 6], i + t); }
 }
 
@@ -204,6 +204,81 @@ function france(t) {   // 16 à 22 s
   jet(W / 2, 626, prog(u, 2.75, .8), 420, 26); const k = prog(u, .6, .4); g.globalAlpha = k; boite(W / 2 - 400, 1462, 800, 104, 40, '#2b1f3dd9'); ecrit('Mon estimation : aucun résultat', W / 2, 1496, 38, '#fff'); ecrit('de tournoi français trouvé', W / 2, 1540, 38, '#fff'); g.globalAlpha = 1;
 }
 
+// ---------- Outils des vidéos « regles », « mulligan » et « decks » ----------
+function rayons(t, i, cy = 900) {
+  const d = DECKS[i], f = g.createRadialGradient(W / 2, cy, 60, W / 2, cy, 1250); f.addColorStop(0, d[3]); f.addColorStop(1, d[4]); g.fillStyle = f; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(W / 2, cy); g.rotate(t * .16); g.fillStyle = '#ffffff20'; for (let k = 0; k < 14; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 1700, k * TAU / 14, (k + .5) * TAU / 14); g.fill(); } g.restore(); paillettes(t, 34, i * 40);
+}
+// Tampon : arrive en grand, frappe, et tout l'écran tremble un peu (voir secousse)
+function tampon(s, x, y, taille, k, fond, incl = -.06) {
+  if (k <= 0) return; const e = k < 1 ? mix(2.6, 1, k * k) : 1; g.font = `700 ${taille}px ${POLICE}`; const l = g.measureText(s).width;
+  place(x, y, e, incl, () => { g.shadowColor = '#2b104066'; g.shadowBlur = 24; g.shadowOffsetY = 12; boite(-l / 2 - 52, -taille * .78, l + 104, taille * 1.56, taille * .5, '#fff'); g.shadowColor = 'transparent'; boite(-l / 2 - 38, -taille * .78 + 14, l + 76, taille * 1.56 - 28, taille * .4, fond); ecrit(s, 0, taille * .08, taille, '#fff'); }, borne(k * 3));
+}
+const secousse = v => { if (v > 0 && v < .35) g.translate(16 * Math.sin(v * 95) * (1 - v / .35), 12 * Math.cos(v * 80) * (1 - v / .35)); };
+const croix = (x, y, r, k, c = '#e0304f') => { g.save(); g.lineCap = 'round'; for (const [q, s] of [[0, 1], [.5, -1]]) { const m = sortie(borne((k - q) * 2)); if (m > 0) for (const [e, z] of [['#fff', r * .5], [c, r * .3]]) { g.strokeStyle = e; g.lineWidth = z; g.beginPath(); g.moveTo(x - s * r, y - r); g.lineTo(x - s * r + 2 * s * r * m, y - r + 2 * r * m); g.stroke(); } } g.restore(); };
+function dos(x, y, e, r, c = '#7a4fc4') { place(x, y, e, r, () => { g.shadowColor = '#2b104055'; g.shadowBlur = 20; g.shadowOffsetY = 10; boite(-110, -152, 220, 304, 26, '#fff'); g.shadowColor = 'transparent'; boite(-96, -138, 192, 276, 18, c); g.strokeStyle = '#ffffff66'; g.lineWidth = 7; g.beginPath(); g.arc(0, 0, 62, 0, TAU); g.stroke(); etoile(0, 0, 36, '#ffe07a'); }); }
+const defile = (x, y, r, k, sens = 1) => ({ x: x + sens * 520 * k * k, y: y - 340 * k + 260 * k * k, r: r + sens * 2.2 * k, a: 1 - k * k });
+
+// Vidéo « regles » : 4,5 s par règle, à partir de 4 s. La question, la scène jouée, puis la réponse à 2 s
+const REGLES = [
+  ['Tu gagnes un Contact.', 'Tu avances ton histoire ?', 'NON !', 'Il reste en place, sans action.', '404.3.4a', 0], ["Égalité d'Inspiration ?", 'Qui reste en jeu ?', 'PERSONNE !', 'Les deux personnages partent.', '404.3.3', 3],
+  ['Tu peux regarder', 'tes propres Plans ?', 'NON !', "Cachés, sauf effet d'une carte.", '304.3', 1], ['Il répond à ton boost.', 'Tu en rajoutes ?', 'TROP TARD !', "Fais tous tes boosts d'abord.", '404.3.1 et 404.3.2', 5],
+  ['Plus de Scènes à ajouter.', 'Tu as perdu ?', 'NON !', "Seul le Main Deck vide fait perdre.", '402.3 et 104.2', 4]];
+const JEU = [
+  (u, t) => { const k = rebond(prog(u, .1, .4)), choc = u - .95, p = borne(choc / .6), h = choc < 0 ? 60 * Math.max(0, 1 - Math.abs(choc + .1) / .16) : 0, f = defile(540, 740, 0, p); g.save(); g.globalAlpha = f.a; carte(f.x, f.y + h, 1.05 * k, f.r, '#7fb6f0', 3); g.restore(); jet(540, 920, prog(u, .95, .6), 330);
+    const essai = Math.sin(PI * prog(u, 1.55, .5)); carte(540, 1050 - h - 90 * essai, 1.05 * k * (1 + .08 * Math.sin(PI * prog(choc, 0, .4))), 0, '#f08fbc', 5); if (u > 1.45) { const a = prog(u, 1.45, .3); g.save(); g.globalAlpha = a; g.strokeStyle = '#ffe07a'; g.lineWidth = 26; g.lineCap = 'round'; g.lineJoin = 'round'; const y = 660 + 10 * Math.sin(t * 9); g.beginPath(); g.moveTo(540, y + 210); g.lineTo(540, y + 20); g.moveTo(480, y + 80); g.lineTo(540, y + 20); g.lineTo(600, y + 80); g.stroke(); g.restore(); croix(540, 770, 76, prog(u, 2.1, .35)); } },
+  (u, t) => { const k = rebond(prog(u, .1, .4)), v = u - 1.9, p = borne(v / .8), h = v < 0 ? 26 * Math.sin(t * 22) * prog(u, 1.1, .7) + 40 * prog(u, 1.6, .3) : 40, a = defile(540, 740 + h, 0, p, 1), b = defile(540, 1110 - h, 0, p, -1); for (const [q, c] of [[a, '#7fb6f0'], [b, '#f08fbc']]) { g.save(); g.globalAlpha = q.a; carte(q.x, q.y, 1.05 * k, q.r, c, 4); g.restore(); } jet(540, 925, prog(u, 1.9, .8), 430, 28); if (v < 0) ecrit('=', 540, 935, 150 * rebond(prog(u, .7, .4)), '#fff', '#b8560b'); },
+  (u, t) => { for (let i = 0; i < 4; i++) { const k = rebond(prog(u, .1 + i * .1, .4)), x = 180 + i * 240, v = Math.sin(PI * prog(u, .8 + i * .22, .4)); dos(x, 930 - 50 * v, .94 * k, .05 * Math.sin(t * 8 + i) * v); ecrit(['I', 'II', 'III', 'IV'][i], x, 1130, 60 * k, '#fff', '#1668a8'); }
+    const x = mix(60, 900, doux(prog(u, .7, 1.1))), y = 900 + 26 * Math.sin(t * 5), a = 1 - prog(u, 2.1, .3); if (u > .6 && a > 0) { g.save(); g.globalAlpha = a; g.lineCap = 'round'; g.strokeStyle = '#7a3a10'; g.lineWidth = 34; g.beginPath(); g.moveTo(x + 74, y + 74); g.lineTo(x + 160, y + 160); g.stroke(); rond(x, y, 104, '#ffffff55'); g.strokeStyle = '#ffd23f'; g.lineWidth = 24; g.beginPath(); g.arc(x, y, 104, 0, TAU); g.stroke(); g.restore(); }
+    for (let i = 0; i < 4; i++) { const k = rebond(prog(u, 2 + i * .08, .35)); place(180 + i * 240, 930, k, 0, () => { g.strokeStyle = '#fff'; g.lineWidth = 20; g.beginPath(); g.arc(0, -26, 36, PI, TAU); g.stroke(); boite(-60, -26, 120, 96, 22, '#ffd23f'); rond(0, 16, 13, '#7a3a10'); }); } },
+  (u, t) => { const k = rebond(prog(u, .1, .4)), moi = u < .7 ? 5 : u < .95 ? 6 : 7, lui = u < 1.35 ? 6 : u < 1.6 ? 7 : 8, b = s => 1 + .18 * Math.sin(PI * borne(s / .22)); carte(300, 895, 1.35 * k * b(u - .7) * b(u - .95), -.05, '#f08fbc', moi); carte(780, 895, 1.35 * k * b(u - 1.35) * b(u - 1.6), .05, '#7fb6f0', lui); ecrit('Toi', 300, 1160, 64, '#fff', '#b32a74'); ecrit('En face', 780, 1160, 64, '#fff', '#1668a8');
+    for (const [x, a] of [[300, .7], [300, .95], [780, 1.35], [780, 1.6]]) { const p = prog(u, a, .7); if (p > 0 && p < 1) { g.globalAlpha = 1 - p * p; ecrit('+1', x + 90, 800 - 190 * sortie(p), 110, '#ffe07a', '#7a2a5c'); g.globalAlpha = 1; } } },
+  (u, t) => { const n = Math.max(0, 5 - Math.floor(prog(u, .4, 1.1) * 5.01)); g.setLineDash([22, 18]); g.strokeStyle = '#ffffffaa'; g.lineWidth = 8; g.strokeRect(195, 790, 210, 290); g.setLineDash([]); for (let i = 0; i < n; i++) dos(300 + i * 5, 935 - i * 9, .95 * rebond(prog(u, .1, .4)), 0, '#4fae83'); for (let j = 0; j < 5; j++) { const p = prog(u, .4 + j * .22, .5); if (p > 0 && p < 1) { const f = defile(300, 900, 0, p, -1); g.save(); g.globalAlpha = f.a; dos(f.x, f.y, .95, f.r, '#4fae83'); g.restore(); } }
+    for (let i = 0; i < 7; i++) dos(760 + i * 5, 960 - i * 9 - (u > 2.1 ? 24 * Math.abs(Math.sin((u - 2.1) * 6)) * (1 - prog(u, 2.1, 1.4)) : 0), .95 * rebond(prog(u, .1 + i * .03, .4)), 0); ecrit('Scene Deck', 300, 1160, 58, '#fff', '#5b5f97'); ecrit('Main Deck', 775, 1160, 58, '#fff', '#5b5f97'); if (u > 2.2) etoile(775, 730, 46 * rebond(prog(u, 2.2, .4)), '#ffe07a', Math.sin(t * 5) * .2); }];
+function regle(i, t) {
+  const u = t - 4 - 4.5 * i, [l1, l2, rep, detail, num, fond] = REGLES[i], v = u - 2; g.save(); rayons(t, fond); secousse(v - .16);
+  const k = rebond(prog(u, 0, .4)); rond(W / 2, 250, 78 * k, '#ffd95e'); ecrit(i + 1, W / 2, 260, 100 * k, '#5b2a72');
+  texte(l1, 400, 82, { t: u, a: .05, c: '#fff', bord: DECKS[fond][4] }); texte(l2, 505, l2.length > 22 ? 80 : 88, { t: u, a: .3, c: '#ffe58f', bord: DECKS[fond][4] }); JEU[i](u, t);
+  tampon(rep, W / 2, 1350, 128, prog(v, 0, .18), '#e0304f'); texte(detail, 1500, 62, { t: v, a: .3, c: DECKS[fond][4], esp: .03 }); if (v > .7) { g.globalAlpha = prog(v, .7, .3); ecrit(`Règle officielle ${num}`, W / 2, 1590, 38, '#fff', DECKS[fond][4]); g.globalAlpha = 1; } jet(W / 2, 1350, prog(v, .15, .7), 520, 26); g.restore();
+}
+
+// Vidéo « mulligan » : 6 s pour choisir, 4,5 s de réponse
+const MAINS = [[[7, 'Twilight', 1], [2, 'Twilight', 1], [1, 'Found Scroll', 0], [1, 'Deliver letters', 0], [4, 'Twilight', 1]], [[3, 'Twilight', 1], [2, 'Twilight', 1], [3, 'Twilight', 1], [1, 'Found Scroll', 0], [2, 'Twilight', 1]]];
+function carteMain(x, y, e, r, [cout, nom, perso], face, eclaire) {
+  place(x, y, e, r, () => { g.scale(Math.max(.02, Math.abs(face * 2 - 1)), 1); if (face < .5) return dos(0, 0, 1, 0); g.shadowColor = '#2b104055'; g.shadowBlur = 22; g.shadowOffsetY = 12; boite(-110, -152, 220, 304, 26, eclaire ? '#ffd23f' : '#fff'); g.shadowColor = 'transparent'; boite(-97, -139, 194, 278, 17, perso ? '#a67be8' : '#ffb35c'); ecrit(cout, 0, -34, 150, '#fff', perso ? '#5b2f9e' : '#a8500b'); boite(-97, 60, 194, 79, [0, 0, 17, 17], '#fff'); ecrit(nom, 0, 86, nom.length > 10 ? 28 : 36, '#3d2150'); ecrit(perso ? 'Personnage' : 'Événement', 0, 118, 25, perso ? '#5b2f9e' : '#a8500b'); });
+}
+function main(n, t) {
+  const u = t - (n ? 14.5 : 4), garde = n === 1, v = u - 6; g.save(); rayons(t, n ? 5 : 0, 960); secousse(v - .16); const fonce = DECKS[n ? 5 : 0][4]; texte(`Main n° ${n + 1}`, 290, 116, { t: u, a: .05, c: '#fff', bord: fonce }); if (v < 0) texte('Tu gardes, ou tu mulligans ?', 420, 70, { t: u, a: 1.1, c: '#ffe58f', bord: fonce });
+  MAINS[n].forEach((c, i) => { const p = sortie(prog(u, .25 + i * .16, .5)), a = (i - 2) * .13, part = !garde ? doux(prog(v, .35 + i * .07, .55)) : 0, bon = garde && c[2] && c[0] <= 3, saut = bon ? -46 * Math.abs(Math.sin(PI * borne((v - .4 - i * .12) / .5))) : 0;
+    const x = mix(mix(1240, 540 + (i - 2) * 200, p), 540, part), y = mix(mix(1900, 800 + 26 * (i - 2) ** 2, p), 1980, part) + saut + 8 * Math.sin(t * 2.4 + i); carteMain(x, y, .96, mix(mix(1.6, a, p), 0, part), c, part ? 1 - part : prog(u, .55 + i * .16, .35), bon && v > .4); });
+  if (v < 0 && u > 2.7) { const q = u - 3, reste = 3 - Math.floor(Math.max(0, q)), k = q - Math.floor(q); place(W / 2, 1290, rebond(prog(u, 2.7, .3)), 0, () => { rond(0, 0, 176, '#ffffff33'); g.strokeStyle = '#ffd95e'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 160, -PI / 2, -PI / 2 + TAU * (1 - borne(q / 3))); g.stroke(); const e = q < 0 ? 1 : 1 + .5 * (1 - sortie(borne(k * 3))); place(0, 14, e, 0, () => ecrit(reste, 0, 0, 210, '#fff', fonce)); }); }
+  tampon(garde ? 'TU GARDES !' : 'MULLIGAN !', W / 2, garde ? 1270 : 860, 134, prog(v, 0, .18), garde ? '#1f9d63' : '#e0304f'); jet(W / 2, garde ? 1270 : 860, prog(v, .15, .8), 560, 28);
+  const l = garde ? ['Quatre personnages à 3 ou moins,', 'dont deux à 2. Tu joues dès le début.'] : ['Un seul personnage à 3 ou moins :', 'tu laisserais deux couloirs vides.']; l.forEach((s, i) => texte(s, (garde ? 1460 : 1090) + i * 84, 54, { t: v, a: .9 + i * .35, c: fonce, esp: .03 })); g.restore();
+}
+function repere(t) {   // 25 à 29,5 s
+  const u = t - 25; paysage(t, { ch: 0, haut: ['#7d74dc', '#c79be8', '#ffc6d6', '#ffeccb'] }); texte('Le repère', 280, 128, { t: u, a: .05 }); texte('2 personnages à 3 ou moins,', 420, 66, { t: u, a: .3, c: '#fff', bord: '#7a4a9c' }); texte('dont un à 1 ou 2', 510, 66, { t: u, a: .6, c: '#fff', bord: '#7a4a9c' });
+  [[2, -1], [3, 1]].forEach(([c, s]) => { const k = rebond(prog(u, .6 + (s > 0) * .2, .45)); carteMain(540 + s * 150, 780, 1.12 * k, s * .07 + .02 * Math.sin(t * 4 + s), [c, 'Twilight', 1], 1, true); });
+  [['Au départ', 65, '#b79af0', 1.3], ['Avec le mulligan', 89, '#ffd23f', 1.7]].forEach(([nom, n, c, a], i) => { const p = sortie(prog(u, a, 1)), y = 1090 + i * 200; if (u < a) return; ecrit(nom, 300, y, 52, '#5b2a72', '#fff'); boite(80, y + 40, 920, 92, 46, '#ffffffcc'); boite(80, y + 40, Math.max(92, 920 * n / 100 * p), 92, 46, c); ecrit(`${Math.round(n * p)} %`, 80 + 920 * n / 100 * Math.max(.2, p) - 100, y + 92, 66, '#3d2150'); });
+  if (u > 1.9) { g.globalAlpha = prog(u, 1.9, .4); ecrit('Chances de main jouable, deck Twilight chapitre 1', W / 2, 1500, 40, '#17352a'); g.globalAlpha = 1; }
+}
+
+// Vidéo « decks » : le trio le plus joué, 4,5 s chacun à partir de 4 s, puis le podium
+const FORCES = { 'Rainbow Dash': ['Elle change de couloir', 'et agit là où tu as un vide'], 'Applejack': ['Une Scène debout ?', 'Elle a +2 Inspiration'], 'Twilight Sparkle': ['Un Événement en défausse ?', 'Ses cartes deviennent plus fortes'], 'Fluttershy': ['Ses animaux partent,', 'puis reviennent de la défausse'], 'Rarity': ['Tu retires son Plan ?', "C'est toi qui perds une carte"], 'Pinkie Pie': ['Ses Objets restent en jeu', 'et grossissent à chaque tour'] };
+const rang = q => NB[q] ?? NB[0];
+function trio(q, t) {   // q : 2 (3e), 1 puis 0 (1er)
+  const [d, n] = rang(q), i = DECKS.indexOf(d), u = t - 4 - 4.5 * (2 - q); g.save(); rayons(t, i, 860); secousse(u - 1.36); const k = rebond(prog(u, .1, .45));
+  place(210, 330, k, -.1, () => { etoile(0, 0, 150, q ? (q === 1 ? '#e6e6f5' : '#f0b07a') : '#ffd23f', t * .4, 12, .82); ecrit(q ? `${q + 1}e` : '1er', 0, 12, 120, '#5b2a72'); });
+  texte(d[0], 330, d[0].length > 13 ? 84 : 104, { t: u, a: .15, c: d[4], x: 680 }); rond(540, 830, 330 * k, '#ffffff33'); place(540, 830 + 22 * Math.sin(t * 3), 1.6 * k, .06 * Math.sin(t * 4), () => SYMBOLES[d[2]](t));
+  tampon(`${n} decks sur ${TOTAL}`, W / 2, 1230, 92, prog(u, 1.2, .18), d[4], -.03); jet(W / 2, 1230, prog(u, 1.36, .7), 520, 26);
+  const [a, b] = FORCES[d[0]]; texte(a, 1420, 70, { t: u, a: 1.9, c: d[4] }); texte(b, 1520, b.length > 28 ? 58 : 66, { t: u, a: 2.3, c: '#fff', bord: d[4], esp: .035 }); g.restore();
+}
+function podium(t) {   // 17,5 à 22 s
+  const u = t - 17.5; paysage(t, { ch: 0, defile: 30, haut: ['#5d4fb8', '#a879d6', '#ffb0cb', '#ffe3bd'] }); texte('Le trio de décembre', 270, 102, { t: u, a: .05 }); texte('les decks les plus joués', 385, 64, { t: u, a: .35, c: '#fff', bord: '#7a4a9c' });
+  [[2, 850, 330, .4], [1, 230, 450, .7], [0, 540, 610, 1.05]].forEach(([q, x, h, a]) => { const [d, n] = rang(q), k = rebond(prog(u, a, .5)), y = 1470 - h * k; if (k <= 0) return; g.fillStyle = degrade(y, 1470, d[3], d[4]); g.beginPath(); g.roundRect(x - 145, y, 290, 1470 - y, [28, 28, 0, 0]); g.fill(); ecrit(q + 1, x, y + 90, 130 * k, '#fff', d[4]); place(x, y - 150 + 12 * Math.sin(t * 4 + q), rebond(prog(u, a + .25, .4)), 0, () => { rond(0, 0, 122, d[4]); place(0, 0, .62, 0, () => SYMBOLES[d[2]](t)); }); d[0].split(' ').forEach((s, j) => ecrit(s, x, 1530 + j * 56, 52, d[4], '#fff')); });
+  if (u > 1.5) for (let i = 0; i < 70; i++) { const p = u - 1.5 - alea(i) * .5; if (p > 0) place(540 + (alea(i + 9) - .5) * 1300 * Math.min(1, p * 1.4), 520 - 420 * p + 560 * p * p, 1, p * 7 * (alea(i + 4) - .5), () => boite(-13, -8, 26, 16, 4, ARC[i % 6])); }
+  g.globalAlpha = prog(u, .8, .4); boite(130, 1690, 820, 66, 33, '#2b1f3dd9'); ecrit(`Source : DreamTCG, ${TOTAL} decks, surtout en Thaïlande`, W / 2, 1726, 34, '#fff'); g.globalAlpha = 1;
+}
+
 // Passage d'une scène à l'autre : un iris en étoile, bordé d'arc-en-ciel
 function vers(t, a, d, avant, apres, x = W / 2, y = 960) {
   const k = prog(t, a - d / 2, d); if (k <= 0) return avant(); if (k >= 1) return apres();
@@ -216,6 +291,9 @@ function render(t) {
     tcg: () => [[0, () => titre(t)], [4, () => but(t)], ...DECKS.map((_, i) => [D0 + i * DD, () => deck(i, t)]), [19, () => starter(t)], [22, () => fin(t)]],
     poney: () => [[0, () => titre(t, 'Quel poney es-tu ?', '6 questions, 6 decks', ['#4b3aa8', '#9a63d0', '#ff9fc4', '#ffdcb0'])], ...QUIZ.map((_, i) => [4 + 3 * i, () => quiz(i, t)]), [22, () => fin(t, 'Alors, tu es qui ?', 'Dis-le en commentaire')]],
     meta: () => [[0, () => titre(t, 'La méta', 'de décembre', ['#4f86d9', '#9fc0f5', '#ffc9dd', '#ffe9c4'])], [4, () => tours(t)], [11.5, () => pinkie(t)], [16, () => france(t)], [22, () => fin(t, '7 guides de deck')]],
+    regles: () => [[0, () => titre(t, '5 règles', "qu'on oublie tout le temps", ['#c2408a', '#f08fb4', '#ffc9b8', '#ffeec9'])], ...REGLES.map((_, i) => [4 + 4.5 * i, () => regle(i, t)]), [26.5, () => fin(t, 'Toutes les règles', 'en français', 26.5)]],
+    mulligan: () => [[0, () => titre(t, 'Garder', 'ou mulligan ?', ['#3f3a9c', '#7f66d6', '#f2a6cf', '#ffe0bd'])], [4, () => main(0, t)], [14.5, () => main(1, t)], [25, () => repere(t)], [29.5, () => fin(t, 'Entraîne-toi', 'avec 6 decks', 29.5)]],
+    decks: () => [[0, () => titre(t, 'Les 3 decks', 'les plus joués', ['#2f7fc4', '#8fc4f2', '#ffd0dd', '#ffeec4'])], ...[2, 1, 0].map((q, i) => [4 + 4.5 * i, () => trio(q, t)]), [17.5, () => podium(t)], [22, () => fin(t, '7 guides de deck')]],
   }[VIDEO]();
   let i = S.findLastIndex(s => t >= s[0]); const d = .5, suiv = S[i + 1];
   if (suiv && t > suiv[0] - d / 2) vers(t, suiv[0], d, S[i][1], suiv[1], W / 2, 860); else if (i && t < S[i][0] + d / 2) vers(t, S[i][0], d, S[i - 1][1], S[i][1], W / 2, 860); else S[i][1]();

@@ -4,7 +4,6 @@
 !/CLAUDE.md
 !/wanted.py
 !/site.py
-!/mini_videos.py
 !/recap_video.py
 !/files/
 !/assets/
@@ -28,3 +27,5 @@
 # Sauf l'icône du site (emoji de la police libre Noto, pas un visuel du jeu)
 !/assets/icone-*.png
 !/docs/icone-*.png
+# Couvertures de nos mini-vidéos : dessins originaux du site
+!/docs/mini-*.jpg

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Vidéos récap verticales (1080 × 1920, 26 s) dans une ambiance de conte, pour TikTok, Reels et Shorts.
+"""Vidéos récap verticales (1080 × 1920, 26 à 34 s) dans une ambiance de conte, pour TikTok, Reels et Shorts.
 
   1. ouvre assets/recap-scene.html dans plusieurs Chrome sans fenêtre : render(t) y dessine chaque image ;
   2. compose une valse originale de boîte à musique (numpy), calée sur les changements de scène ;
-  3. assemble avec ffmpeg et écrit output/recap-<nom>.mp4, .jpg (couverture) et .txt (texte à coller).
+  3. assemble avec ffmpeg et écrit output/recap-<nom>.mp4, .jpg (couverture) et .txt (texte à coller) ;
+  4. écrit la version légère du site : docs/mini-<nom>.mp4 (720 × 1280) et .jpg.
 
 Tout est dessiné et composé ici : aucun personnage, logo, visuel de carte ni musique de Hasbro ou Kayou.
-Vidéos : tcg (le jeu en 25 s), poney (quel poney es-tu ?), meta (chiffres de assets/meta.json).
-Usage : python3 -I recap_video.py [--dry-run] [--seulement meta]
+Vidéos : tcg (le jeu en 25 s), poney (quel poney es-tu ?), meta et decks (chiffres de assets/meta.json),
+         regles (5 règles qu'on oublie), mulligan (garder ou mulligan ?).
+Usage : python3 -I recap_video.py [--dry-run] [--seulement meta] [--site-seulement]
 Dépendances déjà présentes : google-chrome, ffmpeg, node (pour piloter Chrome), python3-numpy.
 """
 import argparse
@@ -22,8 +24,9 @@ from urllib.parse import quote
 
 RACINE = Path(__file__).resolve().parent
 SCENE, SORTIE = RACINE / "assets" / "recap-scene.html", RACINE / "output"
+DOCS = RACINE / "docs"
 SITE = "alexpluch.github.io/mlp-tcg"            # à changer en même temps que SITE dans site.py
-DUREE, IPS, CHROMES = 26, 30, 6
+IPS, CHROMES = 30, 5
 NOMS = {"twilight-sparkle": "Twilight Sparkle", "rainbow-dash": "Rainbow Dash", "fluttershy": "Fluttershy", "applejack": "Applejack", "rarity": "Rarity", "pinkie-pie": "Pinkie Pie"}
 # Rangs français dessinés par FRANCE dans la scène : à changer aux deux endroits
 FRANCE = [["twilight-sparkle"], ["rainbow-dash", "fluttershy", "applejack"], ["rarity", "pinkie-pie"]]
@@ -74,7 +77,43 @@ Site de fan, non officiel.
 
 #MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #Meta #JeuDeCartes
 """},
+    "regles": {
+        "ton": 3, "duree": 30.5, "coupes": [4 + 4.5 * i for i in range(6)], "coups": [4.95, 9.4, 15.4, 23.0], "eclats": [6 + 4.5 * i for i in range(5)], "suite": (20, "poney", "tcg"),
+        "texte": """5 règles du My Little Pony TCG qu'on oublie tout le temps 🙈 Tu les avais toutes ?
+Dis ton score sur 5 en commentaire 👇
+
+Vérifiées dans le règlement officiel v1.3.0. Toutes les règles en français : {site}/regles.html
+Site de fan, non officiel.
+
+#MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #JeuDeCartes #Regles
+"""},
+    "mulligan": {
+        "ton": -3, "duree": 33.5, "coupes": [4, 14.5, 25, 29.5], "coups": [7, 8, 9, 17.5, 18.5, 19.5], "eclats": [10, 20.5], "suite": (22, "meta", "poney"),
+        "texte": """Tu gardes ou tu renvoies ? ⏱️ Réponds avant la fin du compte à rebours !
+Le repère : 2 personnages à 3 ou moins, dont un à 1 ou 2.
+
+Entraîne-toi avec 6 decks, gratuitement : {site}/essai.html
+Site de fan, non officiel.
+
+#MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #JeuDeCartes #Quiz
+"""},
+    "decks": {
+        "ton": 5, "coupes": [4, 8.5, 13, 17.5, 22], "coups": [5.3, 9.8, 14.3, 17.9, 18.2, 18.6], "eclats": [5.3, 9.8, 14.3, 19], "suite": (17, "tcg", "meta"),
+        "texte": """Les 3 decks les plus joués au My Little Pony TCG en décembre 🏆 Le tien est dedans ?
+{total} decks relevés par DreamTCG, tournois et communauté, surtout en Thaïlande. Petit échantillon, donc une tendance. Decks comptés par personnage principal : 2 des {premier} Rainbow Dash sont en fait des decks à Presents.
+
+Comment les jouer, comment les battre : {site}/strategie.html
+Site de fan, non officiel.
+
+#MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #Meta #Decklist
+"""},
 }
+# « suite » : musique bâtie avec les mesures de deux autres vidéos, puis une fin commune (sol, do)
+for _v in VIDEOS.values():
+    if "suite" in _v:
+        n, *noms = _v["suite"]
+        _v["mesures"] = [m for x in noms for m in VIDEOS[x]["mesures"][:-1]][:n - 2] + [sol, do]
+        _v["air"] = [m for x in noms for m in VIDEOS[x]["air"][:-1]][:n - 2] + [[(0, 91), (1, 86), (2, 83)], [(0, 96)]]
 
 CAPTURE = r"""
 const { spawn } = require('node:child_process'), { writeFileSync, mkdirSync, readFileSync, existsSync } = require('node:fs');
@@ -102,7 +141,8 @@ def musique(chemin: Path, v: dict) -> None:
     """Valse à 120 : une mesure dure 1,5 s, et chaque coupe de l'image tombe sur un premier temps."""
     import numpy as np
     f, noire = 44100, .5
-    n = (DUREE + 3) * f
+    duree = v.get("duree", 26)
+    n = int((duree + 3) * f)
     sec, echo = np.zeros((2, n)), np.zeros((2, n))
     hz = lambda m: 440 * 2 ** ((m + v["ton"] - 69) / 12)
     rng = np.random.default_rng(11)
@@ -164,16 +204,25 @@ def musique(chemin: Path, v: dict) -> None:
         rep = rng.normal(0, 1, d) * np.exp(-np.arange(d) / f * 4.2)
         taille = n + d
         sec[c] += np.fft.irfft(np.fft.rfft(echo[c], taille) * np.fft.rfft(rep / np.sqrt((rep ** 2).sum()), taille), taille)[:n] * .8
-    piste = sec[:, :DUREE * f]
-    piste *= np.minimum(1, (DUREE * f - np.arange(DUREE * f)) / (1.0 * f))
+    fin = int(duree * f)
+    piste = sec[:, :fin]
+    piste *= np.minimum(1, (fin - np.arange(fin)) / (1.0 * f))
     piste = np.tanh(piste / abs(piste).max() * 1.5) * .82
     with wave.open(str(chemin), "wb") as w:
         w.setnchannels(2), w.setsampwidth(2), w.setframerate(f)
         w.writeframes((piste.T * 32767).astype("<i2").tobytes())
 
 
+def version_site(nom: str) -> None:
+    """Version légère pour docs/ : 720 × 1280, et la couverture à la même taille."""
+    source, cible = SORTIE / f"recap-{nom}.mp4", DOCS / f"mini-{nom}.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-vf", "scale=720:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
+                    "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(cible)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source.with_suffix(".jpg")), "-vf", "scale=540:-2", "-q:v", "5", str(cible.with_suffix(".jpg"))], check=True)
+
+
 def produire(nom: str, adresse: str, texte: str) -> None:
-    cible, total, debut = SORTIE / f"recap-{nom}.mp4", DUREE * IPS, time.time()
+    cible, total, debut = SORTIE / f"recap-{nom}.mp4", int(VIDEOS[nom].get("duree", 26) * IPS), time.time()
     with tempfile.TemporaryDirectory(prefix="recap-", ignore_cleanup_errors=True) as d:
         dossier = Path(d)
         (dossier / "capture.cjs").write_text(CAPTURE, encoding="utf-8")
@@ -186,6 +235,7 @@ def produire(nom: str, adresse: str, texte: str) -> None:
                         "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-movflags", "+faststart", "-shortest", str(cible)], check=True)
         cible.with_suffix(".jpg").write_bytes((dossier / f"{int(2.2 * IPS):04d}.jpg").read_bytes())
     cible.with_suffix(".txt").write_text(texte, encoding="utf-8")
+    version_site(nom)
     print(f"ok : {cible} ({cible.stat().st_size / 1e6:.1f} Mo, {time.time() - debut:.0f} s de calcul)")
 
 
@@ -193,18 +243,24 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--seulement", choices=VIDEOS)
+    p.add_argument("--site-seulement", action="store_true", help="refait seulement docs/mini-*.mp4 à partir de output/")
     a = p.parse_args()
     meta = json.loads((RACINE / "assets" / "meta.json").read_text(encoding="utf-8"))
     decks = meta["decembre"]
     if [[x[0] for x in r["poneys"]] for r in meta["france"]] != FRANCE:
         sys.exit("Le classement français de assets/meta.json a changé : adapter FRANCE ici et dans assets/recap-scene.html")
+    if (trio := sorted(decks.values(), reverse=True)[:4])[2] == trio[3]:
+        sys.exit("Vidéo « decks » : égalité à la 3e place, le podium est à revoir")
     SORTIE.mkdir(exist_ok=True)
     for nom in [a.seulement] if a.seulement else VIDEOS:
         adresse = f"{SCENE.as_uri()}?video={nom}&site={quote(SITE)}&decks={quote(','.join(f'{NOMS[k]}:{n}' for k, n in decks.items()))}"
         texte = VIDEOS[nom]["texte"].format(site=SITE, total=sum(decks.values()), premier=decks["rainbow-dash"])
-        print(f"{nom} : {DUREE * IPS} images, {DUREE} s → output/recap-{nom}.mp4, .jpg et .txt")
+        duree = VIDEOS[nom].get("duree", 26)
+        print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt et docs/mini-{nom}.mp4, .jpg")
         if a.dry_run:
             print(f"  aperçu : {adresse}&t=8")
+        elif a.site_seulement:
+            version_site(nom)
         else:
             produire(nom, adresse, texte)
     if a.dry_run:

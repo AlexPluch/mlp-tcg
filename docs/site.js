@@ -220,6 +220,28 @@ if (filtres) {
 }
 
 // Hors ligne (sw.js) : une copie du site est gardée après la première visite
+// ---------- Accueil et quiz : une gerbe d'étoiles, et le poney qui saute ----------
+const calme = matchMedia('(prefers-reduced-motion: reduce)');
+window.lancerEclats = (ou, n = 16) => {
+  if (calme.matches || !ou) return;
+  const teintes = ['#ff7d9c', '#ffab6b', '#ffd23f', '#8fe3a4', '#7cc8f5', '#b79af0'];
+  ou.style.position = 'relative';
+  for (let i = 0; i < n; i++) {
+    const x = document.createElement('span'), a = i / n * 2 * Math.PI, r = 110 + 90 * Math.random();
+    x.className = 'eclat'; x.style.cssText = `left:50%;top:40%;--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r}px`;
+    x.innerHTML = `<svg viewBox="-12 -12 24 24"><path d="M0-10 3-3 10-3 5 2 6 9 0 5-6 9-5 2-10-3-3-3Z" fill="${teintes[i % 6]}"/></svg>`;
+    x.addEventListener('animationend', () => x.remove());
+    ou.append(x);
+  }
+};
+const poney = document.querySelector('.poney');
+poney?.addEventListener('click', () => {
+  if (calme.matches || poney.classList.contains('saute')) return;
+  poney.classList.add('saute');
+  lancerEclats(poney);
+  setTimeout(() => poney.classList.remove('saute'), 800);
+});
+
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 // Bouton « Installer » de l'accueil : visible seulement si le navigateur propose l'installation (Chrome, Edge)
 const installer = document.querySelector('.installer');
