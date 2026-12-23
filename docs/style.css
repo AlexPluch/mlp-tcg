@@ -68,7 +68,10 @@ button:disabled { background: #4a3866; color: #b9a9cc; cursor: default; }
 .barre i { display: block; height: 20px; background: #e0559b; border-radius: 0 4px 4px 0; }
 .chaleur td { text-align: center; min-width: 110px; font-variant-numeric: tabular-nums; color: #fff; }
 .chaleur th small { display: block; font-weight: normal; color: #d9cbe6; }
-.recherche { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.recherche { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0 8px; }
+.recherche label { display: grid; gap: 4px; font-size: 14px; color: #d9cbe6; } .recherche label > * { font-size: 16px; min-height: 42px; } .recherche label:first-child { flex: 1 1 260px; } .recherche label > input[type=search] { width: 100%; max-width: none; font-size: 16px; }
+.compte { font-weight: bold; margin: 0 0 12px; }
+@media (max-width: 700px) { .recherche { display: grid; grid-template-columns: 1fr 1fr; } .recherche label { min-width: 0; } .recherche label:first-child, .recherche .effacer { grid-column: 1 / -1; } .recherche select { width: 100%; } }
 .panneau { background: #33244b; border-radius: 10px; padding: 14px 16px; margin: 14px 0; min-width: 0; }
 .panneau > h2 { margin-top: 0; }
 input:not([type=search]), textarea, select { font: inherit; color: #f4eefa; background: #3a2a55; border: 1px solid #8a6fb0; border-radius: 8px; padding: 7px 10px; max-width: 100%; }

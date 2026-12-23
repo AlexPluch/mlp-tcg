@@ -114,7 +114,7 @@ DESCRIPTIONS = {
     "analyse.html": "Colle ta liste : légalité, courbe, chances exactes, comparaison avec les decks de tournoi et feuille de deck à imprimer.",
     "partie.html": "Suis les étapes, les Plans et les tours sur ton téléphone, et garde tes statistiques de victoires par deck.",
     "defi.html": "Chaque jour, trois Contacts à résoudre contre un adversaire parfait. Entraîne-toi à dépenser tes Inspo Boost au bon moment.",
-    "cartes.html": "Les 257 personnages, Événements et Objets des starters et de Fantasy Wonderland, avec leur effet en français. Recherche par nom ou effet.",
+    "cartes.html": "Les 257 personnages, Événements et Objets des starters et de Fantasy Wonderland, avec leur effet en français. Filtres par coût, type, poney et rareté.",
     "stories-scenes.html": "Les 12 histoires et les 12 Scènes du premier chapitre, leurs effets en français, et laquelle choisir pour ton deck.",
     "raretes.html": "C, U, SPR, ER, SR, GR, CR, RR et Shining : ce que veut dire chaque code, et les chances de les trouver en booster.",
     "extensions.html": "Fantasy Wonderland, Discord, Nightmare Night, Hearth's Warming Eve, The Coronation : dates, nouveautés et cartes à connaître.",
@@ -435,7 +435,10 @@ button:disabled { background: #4a3866; color: #b9a9cc; cursor: default; }
 .barre i { display: block; height: 20px; background: #e0559b; border-radius: 0 4px 4px 0; }
 .chaleur td { text-align: center; min-width: 110px; font-variant-numeric: tabular-nums; color: #fff; }
 .chaleur th small { display: block; font-weight: normal; color: #d9cbe6; }
-.recherche { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0; }
+.recherche { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 16px 0 8px; }
+.recherche label { display: grid; gap: 4px; font-size: 14px; color: #d9cbe6; } .recherche label > * { font-size: 16px; min-height: 42px; } .recherche label:first-child { flex: 1 1 260px; } .recherche label > input[type=search] { width: 100%; max-width: none; font-size: 16px; }
+.compte { font-weight: bold; margin: 0 0 12px; }
+@media (max-width: 700px) { .recherche { display: grid; grid-template-columns: 1fr 1fr; } .recherche label { min-width: 0; } .recherche label:first-child, .recherche .effacer { grid-column: 1 / -1; } .recherche select { width: 100%; } }
 .panneau { background: #33244b; border-radius: 10px; padding: 14px 16px; margin: 14px 0; min-width: 0; }
 .panneau > h2 { margin-top: 0; }
 input:not([type=search]), textarea, select { font: inherit; color: #f4eefa; background: #3a2a55; border: 1px solid #8a6fb0; border-radius: 8px; padding: 7px 10px; max-width: 100%; }
@@ -599,21 +602,45 @@ for (const bouton of document.querySelectorAll('.imprimer')) {
   bouton.addEventListener('click', () => print());
 }
 
-// Page « Cartes en français » : filtre les lignes par nom, numéro ou effet, sans tenir compte des accents
+// Page « Cartes en français » : recherche (nom, numéro, effet, sans tenir compte des accents) et filtres, gardés dans l'adresse
 const recherche = document.querySelector('.recherche');
 if (recherche) {
   const simple = t => t.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase();
   const lignes = [...document.querySelectorAll('.cartes-texte tbody tr')].map(tr => [tr, simple(tr.textContent)]);
-  const champ = recherche.querySelector('input'), compte = recherche.querySelector('output');
-  recherche.hidden = false;
-  recherche.addEventListener('submit', ev => ev.preventDefault());
-  champ.addEventListener('input', () => {
-    const mots = simple(champ.value).split(/\\s+/).filter(Boolean);
+  const groupes = [...document.querySelectorAll('.groupe-cartes')].map(s => [s, document.querySelector(`.sommaire a[href="#${s.querySelector('h2').id}"]`)]);
+  const champs = [...recherche.querySelectorAll('input, select')], compte = document.querySelector('.compte');
+  const valeur = nom => recherche.elements[nom].value;
+  function filtrer() {
+    const mots = simple(valeur('q')).split(/\\s+/).filter(Boolean), cout = valeur('cout');
+    const garde = d => (!valeur('type') || d.type === valeur('type')) && (!valeur('poney') || d.poney === valeur('poney')) &&
+      (!valeur('rarete') || d.rarete === valeur('rarete')) && (!cout || (cout[0] === 'm' ? +d.cout <= +cout.slice(1) : d.cout === cout));
     let n = 0;
-    for (const [tr, texte] of lignes) { tr.hidden = !mots.every(m => texte.includes(m)); n += !tr.hidden; }
-    for (const s of document.querySelectorAll('.groupe-cartes')) s.hidden = !s.querySelector('tbody tr:not([hidden])');
-    compte.textContent = mots.length ? `${n} carte${n > 1 ? 's' : ''}` : '';
-  });
+    for (const [tr, texte] of lignes) { tr.hidden = !(garde(tr.dataset) && mots.every(m => texte.includes(m))); n += !tr.hidden; }
+    for (const [s, lien] of groupes) {
+      const total = s.querySelectorAll('tbody tr').length, vues = s.querySelectorAll('tbody tr:not([hidden])').length;
+      s.hidden = !vues;
+      if (lien) lien.hidden = !vues;
+      s.querySelector('h2 small').textContent = vues < total ? `(${vues} sur ${total})` : `(${total})`;
+    }
+    const actif = champs.some(c => c.value.trim());
+    compte.textContent = !actif ? `${lignes.length} cartes` : n ? `${n} carte${n > 1 ? 's' : ''} sur ${lignes.length}` : 'Aucune carte. Enlève un filtre ou change la recherche.';
+    recherche.querySelector('.effacer').hidden = !actif;
+  }
+  function noter() {   // l'adresse suit les filtres : on peut la partager ou revenir en arrière
+    const p = new URLSearchParams(champs.filter(c => c.value.trim()).map(c => [c.name, c.value.trim()]));
+    history.replaceState(null, '', location.pathname + (p.size ? '?' + p : ''));
+  }
+  for (const [nom, v] of new URLSearchParams(location.search)) {
+    const c = champs.find(x => x.name === nom);
+    if (c && (c.type === 'search' || [...c.options].some(o => o.value === v))) c.value = v;
+  }
+  recherche.hidden = compte.hidden = false;
+  recherche.addEventListener('submit', ev => ev.preventDefault());
+  recherche.addEventListener('input', filtrer);
+  recherche.addEventListener('change', noter);
+  recherche.querySelector('.effacer').addEventListener('click', () => { for (const c of champs) c.value = ''; filtrer(); noter(); champs[0].focus(); });
+  addEventListener('pageshow', filtrer);   // retour arrière : le navigateur a pu remettre les anciens choix
+  filtrer();
 }
 
 // Page Vidéos : le lecteur YouTube n'est chargé qu'au clic ; les minutages le lancent au bon moment
@@ -853,7 +880,11 @@ def blocs_cartes(cartes: dict, starters: dict, stories: list, poneys: dict, imag
 
 
 def tableau_cartes(cartes: list, quantites: bool = False) -> str:
-    lignes = "".join(f'<tr>{f"<td>×{c["qte"]}</td>" if quantites else ""}<td><a href="https://ponyrec.net/cards/{c["ponyrec"]}">{e(c["nom"])}</a></td><td>{e(c["num"])}</td>'
+    def filtre(c):                                               # lus par les filtres de la page Cartes (site.js)
+        rarete = re.match(r"(?:.*-)?([A-Z]+)\d+$", c["num"])[1]
+        poney = f' data-poney="{e(c["nom"])}"' if c["type"] == "personnage" else ""
+        return f' data-type="{c["type"]}" data-cout="{valeurs(c)[0]}" data-rarete="{rarete}"{poney}'
+    lignes = "".join(f'<tr{"" if quantites else filtre(c)}>{f"<td>×{c["qte"]}</td>" if quantites else ""}<td><a href="https://ponyrec.net/cards/{c["ponyrec"]}">{e(c["nom"])}</a></td><td>{e(c["num"])}</td>'
                      f'<td>{e(c["cout_insp"])}</td><td>{e(c["effet"]) or "Sans effet"}</td></tr>' for c in cartes)
     return (f'<div class="tableau"><table{"" if quantites else " class=cartes-texte"}><thead><tr>{"<th>Nombre</th>" if quantites else ""}<th>Carte</th><th>Numéro</th><th>Coût/Insp.</th><th>Effet</th></tr></thead>'
             f"<tbody>{lignes}</tbody></table></div>")
@@ -868,11 +899,26 @@ def page_cartes(cartes: list) -> str:
                 ("Événements", [c for c in cartes if c["type"] == "evenement"]), ("Objets", [c for c in cartes if c["type"] == "objet"])]
     tri = lambda g: g if g[0] == "Autres personnages" else (g[0], sorted(g[1], key=lambda c: (valeurs(c)[0], c["num"])))
     sections = "".join(f'<section class="groupe-cartes"><h2 id="{identifiant(n)}">{e(n)} <small>({len(cs)})</small></h2>{tableau_cartes(cs)}</section>' for n, cs in map(tri, groupes))
+    options = lambda choix: "".join(f'<option value="{e(v)}">{e(t)}</option>' for v, t in choix)
+    autres = sorted({c["nom"] for c in persos} - set(six))
+    couts = sorted({valeurs(c)[0] for c in cartes})
+    presentes = {re.match(r"(?:.*-)?([A-Z]+)\d+$", c["num"])[1] for c in cartes}
+    raretes = [(k, f"{k} ({n})") for k, n in (("C", "Common"), ("U", "Uncommon"), ("SPR", "Sapphire Rare"), ("SR", "Silver Rare"), ("GR", "Gold Rare"),
+                                             ("CR", "Colorful Rare"), ("PR", "promo"))]
+    if presentes != {k for k, _ in raretes}:
+        sys.exit(f"Page Cartes : raretés à revoir dans les filtres, {presentes}")
     return f"""<h1>Les cartes en français</h1>
 <p class="sous">Les {len(cartes)} personnages, Événements et Objets du premier chapitre : les 6 starters (SD01), Fantasy Wonderland (BP01) et les promos (PR).</p>
 <p>Les cartes n'existent qu'en anglais. L'effet est résumé en français : en cas de doute, c'est le texte anglais de la carte qui compte. Touche un nom pour voir la carte sur PonyRec.
 <strong>2/4</strong> veut dire coût 2, Inspiration 4. Les mots comme Appear ou Farewell sont dans le <a href="lexique.html">lexique</a>, les Scènes et les histoires sur <a href="stories-scenes.html">leur page</a>.</p>
-<form class="recherche" role="search" hidden><label for="q">Chercher :</label><input id="q" type="search" placeholder="pioche, Gummy, BP01-CR…" autocomplete="off"><output aria-live="polite"></output></form>
+<form class="recherche" role="search" hidden>
+<label>Chercher <input name="q" type="search" placeholder="pioche, Gummy, BP01-CR…" autocomplete="off"></label>
+<label>Type <select name="type"><option value="">Tous</option>{options([("personnage", "Personnages"), ("evenement", "Événements"), ("objet", "Objets")])}</select></label>
+<label>Personnage <select name="poney"><option value="">Tous</option><optgroup label="Les six poneys">{options((n, n) for n in six)}</optgroup><optgroup label="Les autres">{options((n, n) for n in autres)}</optgroup></select></label>
+<label>Coût <select name="cout"><option value="">Tous</option><optgroup label="Au plus">{options((f"m{n}", f"{n} ou moins") for n in couts[1:-1])}</optgroup><optgroup label="Exactement">{options((str(n), str(n)) for n in couts)}</optgroup></select></label>
+<label>Rareté <select name="rarete"><option value="">Toutes</option>{options(raretes)}</select></label>
+<button type="button" class="effacer discret" hidden>Effacer les filtres</button></form>
+<p class="compte" aria-live="polite" hidden></p>
 {sommaire([(identifiant(n), n) for n, _ in groupes])}
 {sections}"""
 
@@ -1017,7 +1063,7 @@ def page_accueil(maj: str) -> str:
 </div>
 <h2>Connaître les cartes</h2>
 <div class="cadres">
-{cadre("cartes.html", "Les cartes en français", "Les effets des starters et de Fantasy Wonderland, avec une recherche.")}
+{cadre("cartes.html", "Les cartes en français", "Les effets des starters et de Fantasy Wonderland, avec recherche et filtres.")}
 {cadre("stories-scenes.html", "Histoires et Scènes", "Les 12 histoires comparées, et laquelle choisir.")}
 {cadre("raretes.html", "Raretés", "Ce que veut dire chaque code, et les chances en booster.")}
 {cadre("extensions.html", "Extensions", "Ce qui est sorti, ce qui arrive, et les cartes à connaître.")}

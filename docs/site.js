@@ -58,21 +58,45 @@ for (const bouton of document.querySelectorAll('.imprimer')) {
   bouton.addEventListener('click', () => print());
 }
 
-// Page « Cartes en français » : filtre les lignes par nom, numéro ou effet, sans tenir compte des accents
+// Page « Cartes en français » : recherche (nom, numéro, effet, sans tenir compte des accents) et filtres, gardés dans l'adresse
 const recherche = document.querySelector('.recherche');
 if (recherche) {
   const simple = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const lignes = [...document.querySelectorAll('.cartes-texte tbody tr')].map(tr => [tr, simple(tr.textContent)]);
-  const champ = recherche.querySelector('input'), compte = recherche.querySelector('output');
-  recherche.hidden = false;
-  recherche.addEventListener('submit', ev => ev.preventDefault());
-  champ.addEventListener('input', () => {
-    const mots = simple(champ.value).split(/\s+/).filter(Boolean);
+  const groupes = [...document.querySelectorAll('.groupe-cartes')].map(s => [s, document.querySelector(`.sommaire a[href="#${s.querySelector('h2').id}"]`)]);
+  const champs = [...recherche.querySelectorAll('input, select')], compte = document.querySelector('.compte');
+  const valeur = nom => recherche.elements[nom].value;
+  function filtrer() {
+    const mots = simple(valeur('q')).split(/\s+/).filter(Boolean), cout = valeur('cout');
+    const garde = d => (!valeur('type') || d.type === valeur('type')) && (!valeur('poney') || d.poney === valeur('poney')) &&
+      (!valeur('rarete') || d.rarete === valeur('rarete')) && (!cout || (cout[0] === 'm' ? +d.cout <= +cout.slice(1) : d.cout === cout));
     let n = 0;
-    for (const [tr, texte] of lignes) { tr.hidden = !mots.every(m => texte.includes(m)); n += !tr.hidden; }
-    for (const s of document.querySelectorAll('.groupe-cartes')) s.hidden = !s.querySelector('tbody tr:not([hidden])');
-    compte.textContent = mots.length ? `${n} carte${n > 1 ? 's' : ''}` : '';
-  });
+    for (const [tr, texte] of lignes) { tr.hidden = !(garde(tr.dataset) && mots.every(m => texte.includes(m))); n += !tr.hidden; }
+    for (const [s, lien] of groupes) {
+      const total = s.querySelectorAll('tbody tr').length, vues = s.querySelectorAll('tbody tr:not([hidden])').length;
+      s.hidden = !vues;
+      if (lien) lien.hidden = !vues;
+      s.querySelector('h2 small').textContent = vues < total ? `(${vues} sur ${total})` : `(${total})`;
+    }
+    const actif = champs.some(c => c.value.trim());
+    compte.textContent = !actif ? `${lignes.length} cartes` : n ? `${n} carte${n > 1 ? 's' : ''} sur ${lignes.length}` : 'Aucune carte. Enlève un filtre ou change la recherche.';
+    recherche.querySelector('.effacer').hidden = !actif;
+  }
+  function noter() {   // l'adresse suit les filtres : on peut la partager ou revenir en arrière
+    const p = new URLSearchParams(champs.filter(c => c.value.trim()).map(c => [c.name, c.value.trim()]));
+    history.replaceState(null, '', location.pathname + (p.size ? '?' + p : ''));
+  }
+  for (const [nom, v] of new URLSearchParams(location.search)) {
+    const c = champs.find(x => x.name === nom);
+    if (c && (c.type === 'search' || [...c.options].some(o => o.value === v))) c.value = v;
+  }
+  recherche.hidden = compte.hidden = false;
+  recherche.addEventListener('submit', ev => ev.preventDefault());
+  recherche.addEventListener('input', filtrer);
+  recherche.addEventListener('change', noter);
+  recherche.querySelector('.effacer').addEventListener('click', () => { for (const c of champs) c.value = ''; filtrer(); noter(); champs[0].focus(); });
+  addEventListener('pageshow', filtrer);   // retour arrière : le navigateur a pu remettre les anciens choix
+  filtrer();
 }
 
 // Page Vidéos : le lecteur YouTube n'est chargé qu'au clic ; les minutages le lancent au bon moment
