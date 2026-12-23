@@ -752,6 +752,8 @@ if (recherche) {
 
 // Page Vidéos : le lecteur YouTube n'est chargé qu'au clic ; les minutages le lancent au bon moment
 function lire(bloc, debut) {
+  // Page ouverte depuis le disque (site privé) : sans adresse web, YouTube refuse le lecteur (erreur 153), on ouvre donc son site
+  if (location.protocol === 'file:') { open(`https://www.youtube.com/watch?v=${bloc.dataset.video}&t=${debut}s`, '_blank', 'noopener'); return; }
   const cadre = document.createElement('iframe');
   cadre.src = `https://www.youtube-nocookie.com/embed/${bloc.dataset.video}?autoplay=1&rel=0&start=${debut}`;
   cadre.title = bloc.querySelector('h3').textContent;
