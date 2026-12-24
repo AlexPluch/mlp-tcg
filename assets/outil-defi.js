@@ -83,7 +83,7 @@
   }
 
   function finir() {
-    const parfait = score === d.v, z = $('.bilan-defi'), texte = `Défi du Contact MLP TCG, ${mode === 'jour' ? new Date().toLocaleDateString('fr-FR') : 'au hasard'}\n${coups.map(c => c.bon ? '🟩' : '🟥').join('')} ${signe(score)} (le mieux : ${signe(d.v)})\n${location.origin}${location.pathname}`;
+    const parfait = score === d.v, z = $('.bilan-defi'), texte = `Défi du Contact, Poney TCG, ${mode === 'jour' ? new Date().toLocaleDateString('fr-FR') : 'au hasard'}\n${coups.map(c => c.bon ? '🟩' : '🟥').join('')} ${signe(score)} (le mieux : ${signe(d.v)})\n${location.origin}${location.pathname}`;
     z.append(el('p', { className: 'bandeau', textContent: parfait ? `🏆 Parfait : ${signe(score)}, c'est le meilleur score garanti.` : `Ton score : ${signe(score)}. Le meilleur score garanti était ${signe(d.v)}.` }));
     const l = el('ul');
     coups.forEach((c, k) => l.append(el('li', { textContent: `Couloir ${NOMS[k]} : ${c.k ? `+${c.k}` : 'aucun boost'}. ${c.bon ? 'Bon choix.' : `Il valait mieux ${c.mieux ? `+${c.mieux}` : 'ne rien dépenser'} (${c.perte} point${s(c.perte)} de perdu${s(c.perte)}).`}` })));

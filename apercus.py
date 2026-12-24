@@ -39,7 +39,7 @@ def pages() -> dict:
     for s, v in styles.items():
         bande = f'--bande:{v["bandeau"]};' if "bandeau" in v else ""
         corps[s] = (f'<div class="deck-lien" style="--clair:{v["clair"]};--fonce:{v["fonce"]};{bande}"><svg viewBox="-200 -200 400 400">{v["svg"]}</svg>'
-                    f'<div><h1>Deck {html.escape(noms[s])}</h1><p>{html.escape(v["phrase"])}. Le guide en français.</p><div class="marque">{marque}MLP TCG</div></div></div>')
+                    f'<div><h1>Deck {html.escape(noms[s])}</h1><p>{html.escape(v["phrase"])}. Le guide en français.</p><div class="marque">{marque}Poney TCG</div></div></div>')
     return corps
 
 

@@ -62,7 +62,7 @@ REDIRECTIONS = {"lexique.html": "regles.html#lexique-les-mots-des-cartes", "ache
                 "raretes.html": "extensions.html#l-echelle-des-raretes", "ressources.html": "videos.html#chaines-et-conseils-a-regarder"}
 # pages longues : sommaire des sections « ## » (toutes les pages Markdown, sauf la plus courte)
 SOMMAIRES = {s for s, _, _ in PAGES_MD} - {"debuter"}
-NOM_SITE = "MLP TCG"
+NOM_SITE = "Poney TCG"
 CHAINE = "https://www.youtube.com/@poneytcg"                      # la chaîne du site, citée en pied de page et dans les données structurées
 # Menu : (page d'entrée, nom, pages de la 2e ligne). La page d'entrée est aussi la première du sous-menu.
 MENU = [("index.html", "Accueil", []),
@@ -300,7 +300,7 @@ def liens_menu(entrees: list, actif: str) -> str:
 def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
     """Données structurées : le site sur l'accueil, le fil d'Ariane et l'article ailleurs."""
     if fichier == "index.html":
-        objets = [{"@type": "WebSite", "name": NOM_SITE, "alternateName": ["Poney TCG", "My Little Pony TCG en français", "Mon Petit Poney TCG"], "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#site"}},
+        objets = [{"@type": "WebSite", "name": NOM_SITE, "alternateName": ["MLP TCG", "My Little Pony TCG en français", "Mon Petit Poney TCG"], "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#site"}},
                   {"@type": "Organization", "@id": SITE + "#site", "name": NOM_SITE, "url": SITE, "logo": SITE + "icone-512.png", "sameAs": [CHAINE]}]
     else:
         fil = [("Accueil", ""), *([rubrique] if rubrique and rubrique[1] != fichier else []), (titre, fichier)]
@@ -1360,7 +1360,7 @@ def page_accueil(maj: str, meta: dict, poneys: dict, videos: str) -> str:
 <section><h2>Tout le site</h2><div class="chemins">{chemins}</div></section>
 <section><h2>Sans réseau, en boutique</h2>
 <p>Après une première visite, les règles, les guides et les outils s'ouvrent aussi sans réseau. Seuls les visuels des cartes et les vidéos en ont besoin.</p>
-<p>Pour l'avoir comme une appli : sur Android, menu ⋮ puis « Ajouter à l'écran d'accueil » ; sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». <button type="button" class="installer" hidden>Installer MLP TCG</button></p>
+<p>Pour l'avoir comme une appli : sur Android, menu ⋮ puis « Ajouter à l'écran d'accueil » ; sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». <button type="button" class="installer" hidden>Installer Poney TCG</button></p>
 </section>"""
 
 
@@ -1474,7 +1474,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
         liste = json.dumps(gardes, separators=(",", ":"))
         pages["sitemap.xml"] = plan_du_site([f for f in pages if f not in REDIRECTIONS], d["dates"])
         pages["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n"
-        pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", "Page introuvable – MLP TCG").replace("__RECHERCHE__", version).replace("__DATE_FR__", maj).replace("__DATE_ISO__", datetime.date.today().isoformat())
+        pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", f"Page introuvable – {NOM_SITE}").replace("__RECHERCHE__", version).replace("__DATE_FR__", maj).replace("__DATE_ISO__", datetime.date.today().isoformat())
         pages["sw.js"] = modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste))
         pages["CNAME"] = urllib.parse.urlparse(SITE).hostname + "\n"
         pages[".nojekyll"] = ""                                   # GitHub Pages sert les fichiers tels quels
