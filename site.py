@@ -473,7 +473,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 </main>
 <footer>Mis à jour le {maj} · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
 Visuels affichés depuis <a href="https://ponyrec.net/">PonyRec</a>, textes vérifiés sur le
-<a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="mentions.html">Mentions légales</a></footer>
+<a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="mentions.html#ecrire-et-proposer-du-contenu">Écrire et proposer du contenu</a>. <a href="mentions.html">Mentions légales</a></footer>
 </body></html>
 """
 
@@ -1101,13 +1101,21 @@ def page_mentions() -> str:
 <p>Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet la loi française du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur ne publie pas son identité complète et indique ici celle de l'hébergeur.</p>
 <h2>L'hébergeur</h2>
 <p>GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages">GitHub Pages</a>).</p>
-<h2>Écrire</h2>
-<p>Pour une erreur, une demande de retrait ou un résultat de tournoi : les <a href="https://github.com/AlexPluch/mlp-tcg/issues">signalements du dépôt GitHub</a>, visibles de tous, avec un compte GitHub gratuit.</p>
+<h2>Écrire et proposer du contenu</h2>
+<p>Une seule adresse : <strong><a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a></strong>. Une erreur, une demande de retrait ou une idée : tout est bienvenu.</p>
+<p>Ce qui aide le plus :</p>
+<ul><li>un <strong>résultat de tournoi en France</strong> : la date, le lieu, le nombre de joueurs et les decks ;</li>
+<li>un <strong>lieu où jouer</strong> : une boutique, un club, un rendez-vous régulier ;</li>
+<li>une <strong>decklist</strong> ou un conseil testé en partie ;</li>
+<li>une <strong>vidéo en français</strong> sur le jeu.</li></ul>
+<p>Dis sous quel pseudo te citer, ou si tu préfères ne pas l'être. Je relis et je vérifie avant de publier, et je ne peux pas tout retenir. N'envoie pas de scans de cartes : ce site n'héberge aucun visuel du jeu.</p>
+<p>Tu as un compte GitHub ? Les <a href="https://github.com/AlexPluch/mlp-tcg/issues">signalements du dépôt</a> marchent aussi, mais ils sont visibles de tous.</p>
 <h2>Ce qui passe par d'autres serveurs</h2>
 <p>Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
 <ul><li><strong>GitHub</strong> enregistre l'adresse IP des visiteurs pour des raisons de sécurité : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>, en anglais.</li>
 <li><strong>PonyRec</strong> fournit les images des cartes.</li>
-<li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a>. Le lecteur est en mode « nocookie », et YouTube sait alors que tu viens de ce site. YouTube peut afficher ses propres publicités dans son lecteur : ce site ne les choisit pas et n'en tire aucun revenu.</li></ul>
+<li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a>. Le lecteur est en mode « nocookie », et YouTube sait alors que tu viens de ce site. YouTube peut afficher ses propres publicités dans son lecteur : ce site ne les choisit pas et n'en tire aucun revenu.</li>
+<li><strong>OVHcloud</strong> et <strong>Microsoft</strong> acheminent et gardent les messages envoyés à l'adresse de contact. Ton adresse sert à te répondre, à rien d'autre, et je supprime tes messages si tu le demandes.</li></ul>
 <h2>Ce qui reste sur ton appareil</h2>
 <p>Après ta première visite, ton navigateur garde une copie des pages, pour que le site marche sans réseau. Elle ne contient rien sur toi.</p>
 <p>L'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection gardent leurs données dans ton navigateur, pour que tu les retrouves. Rien n'est envoyé. La recherche du site se fait aussi sur ton appareil : les mots que tu y tapes ne sont pas envoyés. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » les suppriment, comme l'effacement des données du site dans ton navigateur.</p>
@@ -1121,7 +1129,7 @@ LECTURE = '<svg viewBox="0 0 26 28" aria-hidden="true" focusable="false"><path d
 GROUPES_VIDEOS = [("finale", "Les finales", "Cinq dernières rondes de tournoi en Thaïlande, la scène la plus active que j'ai trouvée. Je ne dis pas qui gagne."),
                   ("tournoi", "En tournoi, avec commentaires", "Des joueurs filment leur tournoi local. Touche un minutage pour aller droit au moment."),
                   ("partie", "Parties pour apprendre", "Des duels complets, dont les six starters."),
-                  ("francais", "En français", "Il y en a très peu. Tu en connais une autre ? Dis-le moi.")]
+                  ("francais", "En français", "Il y en a très peu. Tu en connais une autre ? Écris-moi, l'adresse est en bas de page.")]
 
 
 def minute(s: int) -> str:

@@ -64,4 +64,4 @@ Une projection à partir des chiffres ci-dessus, valable **si** les extensions a
 
 ## Tu as joué un tournoi en France ?
 
-Un résultat, même entre 6 joueurs en boutique, vaut mieux que mon estimation. Écris-le dans les [signalements du site](https://github.com/AlexPluch/mlp-tcg/issues) (compte GitHub gratuit) : je mettrai ce classement à jour avec de vrais chiffres.
+Un résultat, même entre 6 joueurs en boutique, vaut mieux que mon estimation. [Envoie-le-moi](mentions.html#ecrire-et-proposer-du-contenu) : je mettrai ce classement à jour avec de vrais chiffres.

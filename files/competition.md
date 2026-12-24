@@ -13,7 +13,7 @@ Tu veux jouer sérieusement, ou monter un tournoi dans ta ville ? Cette page ras
 | New York Comic Con 2026 | Un tournoi de 16 joueurs à élimination directe, avec des boosters ouverts sur place | [Comics Beat](https://www.comicsbeat.com/nycc-26-hasbro-and-kayou-my-little-pony-tcg-set-exclusives-experiences/) |
 | États-Unis | Un programme officiel annoncé pour 2026, sans détail trouvé | [Collector's Edge](https://collectorsedge.co.uk/pages/how-to-play-my-little-pony-tcg) |
 
-Tu organises un tournoi en France, ou tu en connais un ? [Signale-le ici](https://github.com/AlexPluch/mlp-tcg/issues) : je l'ajouterai, avec les résultats et les listes.
+Tu organises un tournoi en France, ou tu en connais un ? [Signale-le ici](mentions.html#ecrire-et-proposer-du-contenu) : je l'ajouterai, avec les résultats et les listes.
 
 ## Quelles règles de tournoi ?
 
