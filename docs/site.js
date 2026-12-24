@@ -212,17 +212,35 @@ if (recherche) {
 }
 
 // Page Vidéos : le lecteur YouTube n'est chargé qu'au clic ; les minutages le lancent au bon moment
+let accordYouTube = false;                                       // jamais enregistré : redemandé à chaque visite
 function lire(bloc, debut) {
   // Page ouverte depuis le disque (site privé) : sans adresse web, YouTube refuse le lecteur (erreur 153), on ouvre donc son site
   if (location.protocol === 'file:') { open(`https://www.youtube.com/watch?v=${bloc.dataset.video}&t=${debut}s`, '_blank', 'noopener'); return; }
+  if (!accordYouTube) { demander(bloc, debut); return; }
   const cadre = document.createElement('iframe');
   cadre.src = `https://www.youtube-nocookie.com/embed/${bloc.dataset.video}?autoplay=1&rel=0&start=${debut}`;
   cadre.title = bloc.querySelector('h3').textContent;
   cadre.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   cadre.allowFullscreen = true;
   cadre.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube refuse un lecteur sans origine
-  bloc.querySelector('.affiche, iframe').replaceWith(cadre);
+  bloc.querySelector('.accord')?.remove();
+  const place = bloc.querySelector('.affiche, iframe');
+  place.hidden = false;
+  place.replaceWith(cadre);
   cadre.focus();
+}
+function demander(bloc, debut) {
+  document.querySelectorAll('.accord').forEach(a => { a.parentElement.querySelector('.affiche').hidden = false; a.remove(); });
+  const affiche = bloc.querySelector('.affiche'), avis = document.createElement('div');
+  avis.className = 'accord';
+  avis.innerHTML = `<p><strong>Lire avec YouTube ?</strong> YouTube verra ton adresse IP et peut garder des informations sur ton appareil, pour son lecteur et ses publicités. <a href="https://policies.google.com/privacy?hl=fr">Ses règles</a></p>
+<p><button type="button">Accepter et lire</button> <button type="button" class="discret">Non merci</button></p>`;
+  const [oui, non] = avis.querySelectorAll('button');
+  oui.addEventListener('click', () => { accordYouTube = true; lire(bloc, debut); });
+  non.addEventListener('click', () => { avis.remove(); affiche.hidden = false; affiche.focus(); });
+  affiche.hidden = true;
+  affiche.before(avis);
+  oui.focus();
 }
 for (const bouton of document.querySelectorAll('[data-debut]'))
   bouton.addEventListener('click', () => lire(bouton.closest('.video'), bouton.dataset.debut));

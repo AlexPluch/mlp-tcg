@@ -122,7 +122,7 @@ DESCRIPTIONS = {
     "stories-scenes.html": "Les 12 histoires et les 12 Scènes du premier chapitre, leurs effets en français, et laquelle choisir pour ton deck.",
     "extensions.html": "Dates de sortie des extensions du My Little Pony TCG, codes de rareté (SPR, GR, CR, Shining) et chances en booster.",
     "starters.html": "Où acheter le My Little Pony TCG en France, quel starter choisir parmi les 6, à quel prix, et les cartes Kayou qui ne se jouent pas.",
-    "mentions.html": "Qui fait ce site, qui l'héberge, et ce qui se passe avec tes données.",
+    "mentions.html": "Qui édite poneytcg.fr, comment écrire ou proposer du contenu, qui héberge le site et ce que deviennent tes données.",
 }
 
 RARETES = {
@@ -696,17 +696,35 @@ if (recherche) {
 }
 
 // Page Vidéos : le lecteur YouTube n'est chargé qu'au clic ; les minutages le lancent au bon moment
+let accordYouTube = false;                                       // jamais enregistré : redemandé à chaque visite
 function lire(bloc, debut) {
   // Page ouverte depuis le disque (site privé) : sans adresse web, YouTube refuse le lecteur (erreur 153), on ouvre donc son site
   if (location.protocol === 'file:') { open(`https://www.youtube.com/watch?v=${bloc.dataset.video}&t=${debut}s`, '_blank', 'noopener'); return; }
+  if (!accordYouTube) { demander(bloc, debut); return; }
   const cadre = document.createElement('iframe');
   cadre.src = `https://www.youtube-nocookie.com/embed/${bloc.dataset.video}?autoplay=1&rel=0&start=${debut}`;
   cadre.title = bloc.querySelector('h3').textContent;
   cadre.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
   cadre.allowFullscreen = true;
   cadre.referrerPolicy = 'strict-origin-when-cross-origin';   // YouTube refuse un lecteur sans origine
-  bloc.querySelector('.affiche, iframe').replaceWith(cadre);
+  bloc.querySelector('.accord')?.remove();
+  const place = bloc.querySelector('.affiche, iframe');
+  place.hidden = false;
+  place.replaceWith(cadre);
   cadre.focus();
+}
+function demander(bloc, debut) {
+  document.querySelectorAll('.accord').forEach(a => { a.parentElement.querySelector('.affiche').hidden = false; a.remove(); });
+  const affiche = bloc.querySelector('.affiche'), avis = document.createElement('div');
+  avis.className = 'accord';
+  avis.innerHTML = `<p><strong>Lire avec YouTube ?</strong> YouTube verra ton adresse IP et peut garder des informations sur ton appareil, pour son lecteur et ses publicités. <a href="https://policies.google.com/privacy?hl=fr">Ses règles</a></p>
+<p><button type="button">Accepter et lire</button> <button type="button" class="discret">Non merci</button></p>`;
+  const [oui, non] = avis.querySelectorAll('button');
+  oui.addEventListener('click', () => { accordYouTube = true; lire(bloc, debut); });
+  non.addEventListener('click', () => { avis.remove(); affiche.hidden = false; affiche.focus(); });
+  affiche.hidden = true;
+  affiche.before(avis);
+  oui.focus();
 }
 for (const bouton of document.querySelectorAll('[data-debut]'))
   bouton.addEventListener('click', () => lire(bouton.closest('.video'), bouton.dataset.debut));
@@ -1096,11 +1114,12 @@ def page_cartes(cartes: list) -> str:
 def page_mentions() -> str:
     """Mentions légales et vie privée. À revoir si l'hébergeur, le domaine ou un service externe change."""
     return """<h1>Mentions légales et vie privée</h1>
-<p class="sous">En bref : pas de compte, pas de publicité ajoutée par ce site, pas de mesure d'audience, pas de cookie.</p>
+<p class="sous">En bref : pas de compte, pas de publicité ajoutée par ce site, pas de mesure d'audience, et aucun cookie déposé par ce site.</p>
 <h2>L'éditeur</h2>
-<p>Ce site est édité par un particulier, à titre non professionnel et gratuit. Comme le permet la loi française du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur ne publie pas son identité complète et indique ici celle de l'hébergeur.</p>
+<p>poneytcg.fr est un site de fan gratuit, édité par un particulier à titre non professionnel. Comme le permet l'article 1-1 de la loi du 21 juin 2004 pour la confiance dans l'économie numérique, l'éditeur ne publie pas son identité et indique ici celle de l'hébergeur.</p>
+<p>Pour toute question, une demande de retrait ou un droit de réponse : <strong><a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a></strong>.</p>
 <h2>L'hébergeur</h2>
-<p>GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages">GitHub Pages</a>).</p>
+<p>GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis (service <a href="https://docs.github.com/en/pages">GitHub Pages</a>). Le contacter : <a href="https://support.github.com/">support.github.com</a>.</p>
 <h2>Écrire et proposer du contenu</h2>
 <p>Une seule adresse : <strong><a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a></strong>. Une erreur, une demande de retrait ou une idée : tout est bienvenu.</p>
 <p>Ce qui aide le plus :</p>
@@ -1110,18 +1129,30 @@ def page_mentions() -> str:
 <li>une <strong>vidéo en français</strong> sur le jeu.</li></ul>
 <p>Dis sous quel pseudo te citer, ou si tu préfères ne pas l'être. Je relis et je vérifie avant de publier, et je ne peux pas tout retenir. N'envoie pas de scans de cartes : ce site n'héberge aucun visuel du jeu.</p>
 <p>Tu as un compte GitHub ? Les <a href="https://github.com/AlexPluch/mlp-tcg/issues">signalements du dépôt</a> marchent aussi, mais ils sont visibles de tous.</p>
+<h2>Tes données quand tu m'écris</h2>
+<p>Rien ne t'oblige à m'écrire, et ton adresse e-mail suffit pour que je te réponde.</p>
+<ul><li><strong>Qui s'en occupe :</strong> l'éditeur du site, à l'adresse <a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a>.</li>
+<li><strong>Pour quoi faire :</strong> te répondre, et publier ce que tu proposes si tu es d'accord. Jamais de publicité, de revente ni de liste de diffusion.</li>
+<li><strong>Sur quelle base :</strong> mon intérêt légitime à répondre aux messages reçus, et ton accord pour publier ton pseudo. Tu peux le retirer quand tu veux.</li>
+<li><strong>Qui les voit :</strong> moi, et les services qui acheminent et gardent les messages : OVHcloud (France) et Microsoft (États-Unis).</li>
+<li><strong>Combien de temps :</strong> un an au plus après notre dernier échange, puis je supprime les messages.</li>
+<li><strong>Tes droits :</strong> demander à voir tes données, à les corriger, à les effacer ou à en limiter l'usage, et t'opposer à cet usage. Écris-moi : je réponds en un mois au plus. Si ma réponse ne te convient pas, tu peux <a href="https://www.cnil.fr/fr/plaintes">te plaindre à la CNIL</a>.</li></ul>
+<p>Tu as moins de 15 ans ? Demande à un parent avant de m'écrire, et ne donne ni ton nom complet, ni ton adresse, ni ton école.</p>
 <h2>Ce qui passe par d'autres serveurs</h2>
-<p>Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site.</p>
-<ul><li><strong>GitHub</strong> enregistre l'adresse IP des visiteurs pour des raisons de sécurité : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>, en anglais.</li>
+<p>Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site. Le site demande au navigateur de ne pas leur dire quelle page tu regardes.</p>
+<ul><li><strong>GitHub</strong> (États-Unis) héberge les pages et reçoit l'adresse IP des visiteurs. Il déclare suivre le cadre de protection des données entre l'Union européenne et les États-Unis : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>, en anglais.</li>
 <li><strong>PonyRec</strong> fournit les images des cartes.</li>
-<li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a>. Le lecteur est en mode « nocookie », et YouTube sait alors que tu viens de ce site. YouTube peut afficher ses propres publicités dans son lecteur : ce site ne les choisit pas et n'en tire aucun revenu.</li>
-<li><strong>OVHcloud</strong> et <strong>Microsoft</strong> acheminent et gardent les messages envoyés à l'adresse de contact. Ton adresse sert à te répondre, à rien d'autre, et je supprime tes messages si tu le demandes.</li></ul>
+<li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a> et que tu acceptes le message affiché avant. YouTube sait alors que tu viens de ce site, peut garder des informations sur ton appareil et afficher ses propres publicités : ce site ne les choisit pas et n'en tire aucun revenu. Voir <a href="https://policies.google.com/privacy?hl=fr">les règles de confidentialité de Google</a>. Pour changer d'avis, recharge la page : ton accord n'est pas gardé.</li></ul>
 <h2>Ce qui reste sur ton appareil</h2>
-<p>Après ta première visite, ton navigateur garde une copie des pages, pour que le site marche sans réseau. Elle ne contient rien sur toi.</p>
-<p>L'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection gardent leurs données dans ton navigateur, pour que tu les retrouves. Rien n'est envoyé. La recherche du site se fait aussi sur ton appareil : les mots que tu y tapes ne sont pas envoyés. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » les suppriment, comme l'effacement des données du site dans ton navigateur.</p>
-<p>Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. </p>
+<p>Ces données servent seulement à faire marcher ce que tu utilises. Elles ne me sont jamais envoyées et ne servent pas à te suivre : c'est pourquoi le site n'affiche pas de bandeau de cookies.</p>
+<ul><li><strong>Une copie des pages,</strong> après ta première visite, pour que le site marche sans réseau. Elle ne contient rien sur toi.</li>
+<li><strong>Tes données de jeu :</strong> l'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection les gardent pour que tu les retrouves. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » les suppriment, comme l'effacement des données du site dans ton navigateur.</li></ul>
+<p>La recherche du site se fait aussi sur ton appareil : les mots que tu y tapes ne sont pas envoyés.</p>
 <h2>Droits et marques</h2>
-<p>Site de fan gratuit et non officiel, ni publié ni approuvé par Hasbro ou Kayou. My Little Pony, ses personnages, les visuels et les textes des cartes appartiennent à Hasbro et Kayou. Les prix cités sont relevés à la main et donnés à titre indicatif.</p>"""
+<p>Site non officiel, ni publié, ni approuvé, ni financé par Hasbro ou Kayou. My Little Pony, ses personnages, les visuels et les textes des cartes appartiennent à Hasbro et Kayou. Les vidéos des joueurs appartiennent à leurs auteurs.</p>
+<p>Les textes, les dessins et les mini-vidéos de poneytcg.fr sont des créations du site. Tu peux partager les mini-vidéos et imprimer l'aide de jeu librement ; pour reprendre un guide ailleurs, cite le site avec un lien. Un contenu t'appartient et tu veux le faire retirer ? Écris à <a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a>, avec le lien de la page.</p>
+<p>Les prix cités sont relevés à la main et donnés à titre indicatif. Ce site ne vend rien et ne touche rien sur les achats faits dans les boutiques citées.</p>
+<p class="infos">Page revue le 24 décembre 2026.</p>"""
 
 
 COULEURS = {"applejack": "#b8560b", "rainbow-dash": "#1668a8", "twilight-sparkle": "#6b3fa0", "fluttershy": "#8a7413", "rarity": "#5b5f97", "pinkie-pie": "#b32a74"}
@@ -1163,7 +1194,7 @@ def page_videos(videos: list, poneys: dict, mini: list) -> str:
 {sommaire([*([("courtes", "Nos mini-vidéos")] if mini else []), ("joueurs", "Vidéos des joueurs"), *ailleurs])}
 {f'<h2 id="courtes">Nos mini-vidéos</h2><p>Dessinées par ce site, à partager librement avec le lien.</p><div class="verticales">{courtes}</div>' if mini else ""}
 <h2 id="joueurs">Les vidéos des joueurs</h2>
-<p>Elles appartiennent à leurs auteurs et s'affichent dans le lecteur YouTube. Le lecteur ne se charge que si tu touches une affiche. Abonne-toi à leurs chaînes : ce sont elles qui font vivre le jeu.</p>
+<p>Elles appartiennent à leurs auteurs et s'affichent dans le lecteur YouTube. Le lecteur ne se charge que si tu touches une affiche et que tu l'acceptes. Abonne-toi à leurs chaînes : ce sont elles qui font vivre le jeu.</p>
 {sommaire([(g, t) for g, t, _ in GROUPES_VIDEOS])}
 <div class="filtres" hidden>{boutons}</div>
 {groupes}
