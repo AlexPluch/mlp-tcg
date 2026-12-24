@@ -306,4 +306,6 @@ footer::before { content: ""; position: absolute; inset: auto 0 100%; height: 46
 #chercher li a { display: block; padding: 9px 10px; border-radius: 14px; color: var(--encre); text-decoration: none; } #chercher li a:is(:hover, :focus-visible) { background: var(--puce); }
 #chercher li strong { color: var(--lien); text-decoration: underline; text-underline-offset: 3px; } #chercher li small { margin-left: 10px; color: var(--doux); font-size: 14px; } #chercher li span { display: block; font-size: 15px; line-height: 1.45; }
 #chercher mark { background: var(--soleil); color: #3d2150; border-radius: 4px; padding: 0 2px; } #chercher .toutes { display: inline-block; margin: 4px 10px 8px; }
+/* Petits téléphones : les 5 rubriques tiennent sur une ligne dès 320 px, sans réduire la hauteur à toucher */
+@media (max-width: 374px) { header nav { flex-wrap: nowrap; justify-content: space-between; } header nav a { padding-inline: calc(5vw - 10px); font-size: clamp(14px, 4.18vw, 15.04px); } }
 @media (max-width: 700px) { header nav { order: 3; flex-basis: 100%; } .loupe { min-width: 44px; min-height: 44px; margin-block: -4px; justify-content: center; padding: 0; border-radius: 50%; } .loupe span { display: none; } #chercher { margin-top: 12px; max-height: calc(100dvh - 24px); } }
