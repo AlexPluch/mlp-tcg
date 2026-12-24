@@ -25,7 +25,7 @@ from urllib.parse import quote
 RACINE = Path(__file__).resolve().parent
 SCENE, SORTIE = RACINE / "assets" / "recap-scene.html", RACINE / "output"
 DOCS = RACINE / "docs"
-SITE = "alexpluch.github.io/mlp-tcg"            # à changer en même temps que SITE dans site.py
+SITE = "poneytcg.fr"                             # à changer en même temps que SITE dans site.py
 IPS, CHROMES = 30, 5
 NOMS = {"twilight-sparkle": "Twilight Sparkle", "rainbow-dash": "Rainbow Dash", "fluttershy": "Fluttershy", "applejack": "Applejack", "rarity": "Rarity", "pinkie-pie": "Pinkie Pie"}
 # Rangs français dessinés par FRANCE dans la scène : à changer aux deux endroits

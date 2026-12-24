@@ -73,8 +73,8 @@ MENU = [("index.html", "Accueil", []),
 # Pages sans lien dans le menu, rangées sous une autre (les guides poney-* vont sous « Guides »)
 SOUS = {"quiz.html": "debuter.html"}
 
-# Adresse du site : ligne à changer si un nom de domaine est choisi (le domaine se déclare aussi dans GitHub Pages)
-SITE = "https://alexpluch.github.io/mlp-tcg/"
+# Adresse du site. docs/CNAME, qui déclare le domaine à GitHub Pages, en est tiré ; l'adresse des vidéos est dans recap_video.py
+SITE = "https://poneytcg.fr/"
 # <title> des pages, écrit pour la recherche Google (60 caractères environ) ; à défaut : « titre – My Little Pony TCG »
 TITRES = {
     "index.html": "My Little Pony TCG : le guide complet en français",
@@ -1402,6 +1402,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
         pages["sitemap.xml"] = plan_du_site([f for f in pages if f not in REDIRECTIONS])
         pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", "Page introuvable – MLP TCG").replace("__RECHERCHE__", version)
         pages["sw.js"] = modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste))
+        pages["CNAME"] = urllib.parse.urlparse(SITE).hostname + "\n"
         pages[".nojekyll"] = ""                                   # GitHub Pages sert les fichiers tels quels
     COIN = None
     return pages

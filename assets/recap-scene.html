@@ -3,7 +3,7 @@
 <style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
 <script>
 const W = 1080, H = 1920, g = document.getElementById('c').getContext('2d'), PI = Math.PI, TAU = 2 * PI;
-const Q = new URLSearchParams(location.search), SITE = Q.get('site') || 'alexpluch.github.io/mlp-tcg', VIDEO = Q.get('video') || 'tcg';   // tcg, poney, meta, regles, mulligan ou decks
+const Q = new URLSearchParams(location.search), SITE = Q.get('site') || 'poneytcg.fr', VIDEO = Q.get('video') || 'tcg';   // tcg, poney, meta, regles, mulligan ou decks
 const DUREE = 26, POLICE = 'Manjari, Ubuntu, sans-serif';
 const borne = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k;
 const prog = (t, a, d) => borne((t - a) / d), doux = k => k * k * (3 - 2 * k), sortie = k => 1 - (1 - k) ** 3;

@@ -54,7 +54,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Ne pas publier ni revendre les visuels Kayou/Hasbro : usage perso (listes d'échange) seulement. Le site les affiche depuis PonyRec, il ne les héberge pas.
 
 ## Publication
-- Dépôt public `AlexPluch/mlp-tcg`, site https://alexpluch.github.io/mlp-tcg/ (Pages sur `main` / `docs`). Mise à jour : `python3 -I site.py`, commit, puis push avec l'accord d'Alexandre.
+- Dépôt public `AlexPluch/mlp-tcg`, site https://poneytcg.fr/ (Pages sur `main` / `docs`, domaine déclaré par `docs/CNAME`, écrit par `site.py` d'après `SITE` : ne pas l'enlever ; l'ancienne adresse https://alexpluch.github.io/mlp-tcg/ y renvoie). Mise à jour : `python3 -I site.py`, commit, puis push avec l'accord d'Alexandre.
 
 ## Suivi
 - Suivi : `About.md` dans ce dossier (état, décisions et leur raison).
