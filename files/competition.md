@@ -1,6 +1,6 @@
-# Compétition
+# Guide des tournois
 
-Tu veux jouer sérieusement, ou monter un tournoi dans ta ville ? Cette page rassemble ce qui existe, ce qu'il faut préparer et les litiges les plus courants, avec le numéro de la règle.
+Tu veux jouer sérieusement, ou monter un tournoi dans ta ville ? Cette page rassemble ce qui existe, ce qu'il faut préparer et comment lancer un tournoi. Pour un litige à table, va à [Questions et litiges](faq.html#erreurs-en-tournoi-appeler-l-arbitre).
 
 ## Où en est le tournoi en France ?
 
@@ -56,52 +56,6 @@ Voici un modèle prêt à annoncer. C'est ma proposition, à partir des usages d
 2. Annonce chaque étape à voix haute : « je pioche », « j'ajoute une Scène », « Contact ».
 3. Annonce tes Inspo Boost un par un, et dis « j'ai fini » : c'est là que l'autre commence (404.3.1).
 4. Laisse l'adversaire lire tes cartes. Elles sont en anglais, et souvent nouvelles pour lui.
-
-## Appeler l'arbitre : 10 cas réels
-
-Appelle avant de réparer vous-mêmes. Les cas 1 et 2 viennent d'erreurs vues ou faciles à faire en tournoi. La réparation est une proposition : le règlement donne la règle, pas la sanction.
-
-### 1. Il a mélangé sa main au deck pendant le mulligan
-
-La main va **sous** le deck, dans l'ordre qu'on veut, sans mélanger (103.4.1a). Réparation proposée : l'adversaire coupe, puis on repioche 5 cartes. On voit ce cas [dans cette vidéo](videos.html#v-s0iPDCaFsg0).
-
-### 2. Il a regardé un de ses Plans
-
-Interdit, même pour ses propres Plans (304.3). Réparation proposée : la carte reste en place, avertissement.
-
-### 3. Il a oublié d'ajouter sa Scène
-
-L'ajout est obligatoire en début de tour (402.3). S'il n'a encore rien joué, il l'ajoute. Sinon, l'organisateur tranche.
-
-### 4. Les deux personnages ont la même Inspiration
-
-Les deux sont perdants et partent (404.3.3). Personne ne fait d'action dans ce couloir.
-
-### 5. Il gagne le Contact et veut faire Promote
-
-Non : le vainqueur reste en place et ne fait pas d'action (404.3.4a). Il faut un couloir vide en face.
-
-### 6. Il répond à mon Inspo Boost, puis je veux en ajouter
-
-Trop tard. Le joueur actif finit tous ses boosts d'abord, puis l'adversaire fait les siens (404.3.1 et 404.3.2).
-
-### 7. Il veut faire Promote alors que j'ai encore un Plan sur l'étape
-
-Impossible : c'est mon Plan de même numéro que **son** étape suivante qui bloque (404.4.1).
-
-### 8. Il choisit quel Plan retirer avec Intervene
-
-Non, c'est toujours celui de l'étape la plus basse (404.4.2), sauf effet de carte.
-
-### 9. Il doit piocher et son deck est vide
-
-Il perd aussitôt (104.2 et 402.2). Un Scene Deck vide ne fait pas perdre : on saute l'étape (402.3).
-
-### 10. Les deux joueurs gagnent en même temps
-
-La partie est nulle (104).
-
-D'autres questions ? La [FAQ](faq.html) et les [règles détaillées](regles.html) ont le reste.
 
 ## Lancer un tournoi dans ta boutique
 

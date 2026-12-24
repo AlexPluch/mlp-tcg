@@ -31,8 +31,10 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Tout script qui modifie quelque chose propose `--dry-run`.
 - Une decklist modifiée dans `prive/files/deck-<poney>.md` doit l'être aussi dans `prive/assets/deck-<poney>.json` (le site affiche le JSON), et la version visée dans `prive/assets/deck-<poney>-v2.json` (page Main d'essai). Quand une v2 est montée, revoir aussi `ESSAIS` dans `prive/coin.py`, le guide et l'antisèche.
 - `prive/coin.py` lit des repères dans les fiches de deck : « **Plan de jeu », et les titres « Banc », « Mise à jour possible », « Version visée », « Liste d'achats ». Ne pas les renommer sans adapter `REPLIS` / `page_deck`.
-- FAQ (`files/faq.md`) : `## ` = thème (repris dans le sommaire), `### ` = question ; chaque réponse cite le numéro de la règle officielle quand elle existe.
-- Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `TITRES` (titre Google, 60 caractères environ), `DESCRIPTIONS` et `MENU` de `site.py` (2e ligne comprise). Le sitemap suit tout seul.
+- FAQ (`files/faq.md`) : `## ` = thème (repris dans le sommaire), `### ` = question ; chaque réponse cite le numéro de la règle officielle quand elle existe. Les litiges de tournoi y sont aussi : pas de deuxième liste dans `competition.md`.
+- Nouvelle page Markdown : l'ajouter dans `PAGES_MD`, `TITRES` (titre Google, 60 caractères environ), `DESCRIPTIONS` et `MENU` de `site.py` (2e ligne comprise), et dans `CHEMINS` (accueil). Le sitemap suit tout seul.
+- Menu : 5 rubriques, 5 pages au plus par rubrique (il tient sur une ligne au téléphone). Avant d'ajouter une page, voir si une page existante peut l'accueillir. Page hors menu : `SOUS`. Page fusionnée ou renommée : garder l'ancienne adresse dans `REDIRECTIONS`.
+- Page Vidéos et ressources : sa fin vient de `files/ressources.md`.
 - Les pages publiques s'adressent à tous : pas de « mes decks », pas de prénom, pas de version personnelle (« v1.1 »). Les listes « chapitre 1 » des guides sont dans `assets/decks-chapitre1.json`, indépendantes des decks montés.
 - Une ligne `{{nom}}` dans une page Markdown est remplacée par un schéma ou un tableau calculé (`blocs_meta`, `blocs_cartes`). Les chiffres de la méta sont dans `assets/meta.json`.
 - La méta France est une **estimation** : le dire sur la page tant qu'il n'y a pas de résultats français, et ne jamais inventer de pourcentages.
@@ -42,7 +44,7 @@ My Little Pony TCG (Kayou) : decks, règles, conseils de jeu, listes d'échange 
 - Stratégie : séparer ce qui est sourcé (textes, règles, listes) de l'analyse, et dire quand elle n'est pas testée en partie.
 - Aperçu des cartes : un numéro cité dans un texte (`BP01-CR07`) devient tout seul un lien (`lier_cartes`), et `site.js` montre le visuel au survol, la carte en grand au clic. Les données viennent de `docs/visuels.js` (`preparer_visuels`), chargé au premier besoin. Une carte sans identifiant PonyRec reste en texte. Decklists : `classe="grille deck"`.
 - Page Cartes : les filtres (type, personnage, coût, rareté) lisent les attributs `data-*` écrits par `tableau_cartes` et sont gardés dans l'adresse (`cartes.html?poney=Rarity&cout=m2`, `m` = au plus). Ne pas renommer ces paramètres : des liens partagés les utilisent.
-- Page Extensions : texte dans `files/extensions.md`, cartes dans `assets/extensions.json` (numéro, ID PonyRec et effet vérifiés sur la carte).
+- Page Extensions et raretés : texte dans `files/extensions.md`, cartes dans `assets/extensions.json` (numéro, ID PonyRec et effet vérifiés sur la carte). Un groupe avec `deck` s'affiche dans le guide de ce deck, le groupe sans `deck` à la place de `{{retraits}}`.
 - `docs/` est généré : ne pas le modifier à la main, relancer `site.py`.
 - Dépôt public : `.gitignore` en liste blanche ; jamais de visuel (`assets/cartes/`, `*.webp`, `*.png`) dans git. Exceptions : `icone-*.png`, l'icône du site (emoji de la police libre Noto), `docs/mini-*.jpg`, les couvertures de nos vidéos, et `docs/apercu-*.jpg`, les aperçus des liens (dessins originaux).
 

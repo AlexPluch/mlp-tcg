@@ -17,7 +17,7 @@ Tu n'as jamais joué au My Little Pony TCG de Kayou ? Tout ce qu'il faut pour ta
 
 ## Les 6 mots à connaître
 
-Les cartes sont en anglais. Avec ces mots, tu peux déjà jouer. Tous les autres sont dans le [lexique](lexique.html).
+Les cartes sont en anglais. Avec ces mots, tu peux déjà jouer. Tous les autres sont dans le [lexique](regles.html#lexique-les-mots-des-cartes).
 
 | Mot | Sens |
 |---|---|
@@ -30,20 +30,15 @@ Les cartes sont en anglais. Avec ces mots, tu peux déjà jouer. Tous les autres
 
 ## Quel deck prendre ?
 
-| Deck | Style | Pour toi si… |
-|---|---|---|
-| [Twilight Sparkle](poney-twilight-sparkle.html) | Pioche, bonus d'un tour, retraits | tu aimes choisir le bon moment pour jouer une carte |
-| [Rainbow Dash](poney-rainbow-dash.html) | Vitesse et petits retraits | tu aimes attaquer dès le début |
-| [Fluttershy](poney-fluttershy.html) | Animaux et grosse défense | tu préfères tenir, puis renverser la partie |
-| [Applejack](poney-applejack.html) | Bonus tant qu'une Scène reste debout | tu aimes gérer une réserve |
-| [Pinkie Pie](poney-pinkie-pie.html) | Objets posés sur les personnages | tu préfères des bonus qui restent visibles sur la table |
-| [Rarity](poney-rarity.html) | Pièges et effets en partant | tu aimes surprendre l'adversaire |
+- **Le plus rapide :** le [quiz « Quel poney es-tu ? »](quiz.html), six questions sur ta façon de jouer.
+- **Le plus complet :** le [comparatif des 6 starters](starters.html#quel-starter-choisir), avec le style de chacun.
+- **Les plus simples à lire :** [Applejack](poney-applejack.html) et [Fluttershy](poney-fluttershy.html).
 
-Le [comparatif des 6 starters](starters.html) entre dans le détail. Quand tu connais les règles, passe à l'[école de stratégie](ecole.html).
+Quand tu connais les règles, passe à l'[école de stratégie](ecole.html).
 
 ## Avoir ton propre deck
 
 - **Un starter suffit pour jouer.** C'est un deck complet de 70 cartes, avec un tapis en papier et les règles au dos ([détail chez Cottier TCG](https://cottiertcg.com.au/blog/my-little-pony-tcg-starter-decks-compared)).
 - Choisis le poney que tu préfères : deux starters différents font une partie à deux.
 - Joue quelques parties avant d'acheter des boosters. Tu sauras alors quelles cartes te manquent.
-- Avant de payer, lis le [guide d'achat](acheter.html) : toutes les cartes My Little Pony de Kayou ne sont pas jouables.
+- Avant de payer, regarde [ce qui est jouable ou pas](starters.html#jouable-ou-pas) : toutes les cartes My Little Pony de Kayou ne sont pas jouables.

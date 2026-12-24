@@ -1,4 +1,6 @@
-# Questions fréquentes
+# Questions et litiges
+
+Les doutes qu'on a en pleine partie, puis [quoi faire en cas d'erreur](#erreurs-en-tournoi-appeler-l-arbitre) quand on joue en tournoi.
 
 Les numéros entre parenthèses renvoient au [règlement officiel v1.3.0](https://cdn.shopify.com/s/files/1/0957/9574/0955/files/MLP_TCG_Comprehensive_Regulation_v1.3.0.pdf?v=1779849947) (PDF, en anglais). Si une carte contredit une règle, c'est la carte qui l'emporte (101.1).
 
@@ -70,6 +72,12 @@ Son effet *Pre-plan* ne se déclenche pas. Il ne marche que si la carte était u
 ### En combien de temps gagne-t-on ?
 Sans effet de carte, il faut 8 actions : 4 Intervene pour retirer les Plans adverses et 4 Promote pour avancer. On peut faire jusqu'à 3 actions par tour, une par couloir.
 
+### Puis-je choisir quel Plan retirer avec Intervene ?
+Non, c'est toujours celui de l'étape la plus basse (404.4.2), sauf effet de carte.
+
+### Et si les deux joueurs gagnent en même temps ?
+La partie est nulle (104).
+
 ## Les cartes
 
 ### Que veulent dire les crochets 「 」 ?
@@ -91,4 +99,20 @@ Ce sont les jetons des extensions Nightmare Night et Hearth's Warming Eve ([dét
 Oui. Aucune rotation ni liste de cartes bannies n'est annoncée pour la version anglaise au 22 décembre 2026. Il faut seulement respecter les règles de construction : 50 cartes et 4 exemplaires maximum par numéro (102.1).
 
 ### Que se passe-t-il si mon deck est vide ?
-Main Deck vide : tu perds dès que tu dois piocher (104.2). Scene Deck vide : rien de grave, tu n'ajoutes plus de Scène (402.3).
+Main Deck vide : tu perds dès que tu dois piocher (104.2 et 402.2). Scene Deck vide : rien de grave, tu n'ajoutes plus de Scène (402.3).
+
+## Erreurs en tournoi : appeler l'arbitre
+
+Appelle avant de réparer vous-mêmes. La réparation est une proposition de ce site : le règlement donne la règle, pas la sanction.
+
+### Il a mélangé sa main au deck pendant le mulligan
+
+La main va **sous** le deck, dans l'ordre qu'on veut, sans mélanger (103.4.1a). Réparation proposée : l'adversaire coupe, puis on repioche 5 cartes. On voit ce cas [dans cette vidéo](videos.html#v-s0iPDCaFsg0).
+
+### Il a regardé un de ses Plans
+
+Interdit, même pour ses propres Plans (304.3). Réparation proposée : la carte reste en place, avertissement.
+
+### Il a oublié d'ajouter sa Scène
+
+L'ajout est obligatoire en début de tour (402.3). S'il n'a encore rien joué, il l'ajoute. Sinon, l'organisateur tranche.
