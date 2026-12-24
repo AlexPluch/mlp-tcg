@@ -63,6 +63,7 @@ REDIRECTIONS = {"lexique.html": "regles.html#lexique-les-mots-des-cartes", "ache
 # pages longues : sommaire des sections « ## » (toutes les pages Markdown, sauf la plus courte)
 SOMMAIRES = {s for s, _, _ in PAGES_MD} - {"debuter"}
 NOM_SITE = "MLP TCG"
+CHAINE = "https://www.youtube.com/@poneytcg"                      # la chaîne du site, citée en pied de page et dans les données structurées
 # Menu : (page d'entrée, nom, pages de la 2e ligne). La page d'entrée est aussi la première du sous-menu.
 MENU = [("index.html", "Accueil", []),
         ("debuter.html", "Apprendre", [("debuter.html", "Débuter"), ("regles.html", "Règles et lexique"), ("faq.html", "Questions et litiges"), ("aide-de-jeu.html", "Aide de jeu")]),
@@ -220,14 +221,16 @@ def markdown(md: str, sauter_h1: bool = True) -> str:
                 niv = (len(lignes[i]) - len(lignes[i].lstrip())) // 2
                 texte = re.sub(r"\s*(-|\d+\.) ", "", lignes[i], count=1)
                 while len(pile) < niv + 1:
+                    if pile and html_liste[-1].endswith("</li>"):  # la sous-liste va dans la puce au-dessus
+                        html_liste[-1] = html_liste[-1].removesuffix("</li>")
                     tag = "ol" if ordonnee and not pile else "ul"
                     pile.append(tag)
                     html_liste.append(f"<{tag}>")
                 while len(pile) > niv + 1:
-                    html_liste.append(f"</{pile.pop()}>")
+                    html_liste.append(f"</{pile.pop()}></li>")
                 html_liste.append(f"<li>{inline(texte)}</li>")
                 i += 1
-            html_liste += [f"</{t}>" for t in reversed(pile)]
+            html_liste += [f"</{t}></li>" for t in reversed(pile[1:])] + [f"</{pile[0]}>"]
             out.append("".join(html_liste))
             continue
         para = []
@@ -297,13 +300,14 @@ def liens_menu(entrees: list, actif: str) -> str:
 def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
     """Données structurées : le site sur l'accueil, le fil d'Ariane et l'article ailleurs."""
     if fichier == "index.html":
-        objets = [{"@type": "WebSite", "name": NOM_SITE, "alternateName": ["Poney TCG", "My Little Pony TCG en français", "Mon Petit Poney TCG"], "url": SITE, "inLanguage": "fr"}]
+        objets = [{"@type": "WebSite", "name": NOM_SITE, "alternateName": ["Poney TCG", "My Little Pony TCG en français", "Mon Petit Poney TCG"], "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#site"}},
+                  {"@type": "Organization", "@id": SITE + "#site", "name": NOM_SITE, "url": SITE, "logo": SITE + "icone-512.png", "sameAs": [CHAINE]}]
     else:
         fil = [("Accueil", ""), *([rubrique] if rubrique and rubrique[1] != fichier else []), (titre, fichier)]
         objets = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + f} for i, (n, f) in enumerate(fil, 1)]},
                   {"@type": "Article", "headline": titre, "description": description, "inLanguage": "fr", "mainEntityOfPage": SITE + fichier, "dateModified": "__DATE_ISO__",
                    "image": f"{SITE}apercu-{fichier[6:-5] if fichier.startswith('poney-') else 'site'}.jpg",
-                   "author": {"@type": "Organization", "name": NOM_SITE, "url": SITE}, "isPartOf": {"@type": "WebSite", "name": NOM_SITE, "url": SITE}}]
+                   "author": {"@type": "Organization", "@id": SITE + "#site", "name": NOM_SITE, "url": SITE, "sameAs": [CHAINE]}, "isPartOf": {"@type": "WebSite", "name": NOM_SITE, "url": SITE}}]
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": objets}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
@@ -437,7 +441,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
     hote = re.search(r"https://[\w.-]+\.laravel\.cloud", corps)
     avance = f'<link rel="preconnect" href="{hote[0]}">\n' if hote else ""
     # Le site privé n'est pas en ligne : ni adresse de référence ni installation
-    reference = '<meta name="robots" content="noindex">' if COIN else f'<link rel="canonical" href="{adresse}">\n<link rel="manifest" href="manifest.webmanifest">'
+    reference = '<meta name="robots" content="noindex">' if COIN else f'<meta name="robots" content="max-image-preview:large">\n<link rel="canonical" href="{adresse}">\n<link rel="manifest" href="manifest.webmanifest">'
     evite = '<a class="evite" href="#contenu">Aller au contenu</a>\n'
     if actif == "404.html":                                      # servie à n'importe quelle adresse : les liens partent de la racine du site
         reference, evite = f'<meta name="robots" content="noindex">\n<base href="{urllib.parse.urlparse(SITE).path}">', ""
@@ -473,7 +477,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 </main>
 <footer>Mis à jour le __DATE_FR__ · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
 Visuels affichés depuis <a href="https://ponyrec.net/">PonyRec</a>, textes vérifiés sur le
-<a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="mentions.html#ecrire-et-proposer-du-contenu">Écrire et proposer du contenu</a>. <a href="mentions.html">Mentions légales</a></footer>
+<a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="{CHAINE}">Notre chaîne YouTube</a>. <a href="mentions.html#ecrire-et-proposer-du-contenu">Écrire et proposer du contenu</a>. <a href="mentions.html">Mentions légales</a></footer>
 </body></html>
 """
 
@@ -603,18 +607,21 @@ document.addEventListener('focusout', cacher);
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cacher(); });
 addEventListener('scroll', () => { if (vise) cacher(); }, { passive: true });
 
-// Pages longues : bouton pour remonter
-if (document.documentElement.scrollHeight > 4 * innerHeight) {
-  const haut = document.createElement('button');
-  haut.type = 'button';
-  haut.className = 'haut';
-  haut.innerHTML = '↑<span> Haut de page</span>';
-  haut.setAttribute('aria-label', 'Haut de page');
-  haut.hidden = true;
-  haut.addEventListener('click', () => scrollTo(0, 0));
-  document.body.append(haut);
-  addEventListener('scroll', () => { haut.hidden = scrollY < 1.5 * innerHeight; }, { passive: true });
-}
+// Pages longues : bouton pour remonter, créé au premier défilement (mesurer la page dès l'ouverture forçait un calcul inutile)
+let haut;
+addEventListener('scroll', () => {
+  const loin = scrollY >= 1.5 * innerHeight;
+  if (!haut && loin && document.documentElement.scrollHeight > 4 * innerHeight) {
+    haut = document.createElement('button');
+    haut.type = 'button';
+    haut.className = 'haut';
+    haut.innerHTML = '↑<span> Haut de page</span>';
+    haut.setAttribute('aria-label', 'Haut de page');
+    haut.addEventListener('click', () => scrollTo(0, 0));
+    document.body.append(haut);
+  }
+  if (haut) haut.hidden = !loin;
+}, { passive: true });
 
 for (const bouton of document.querySelectorAll('.copier')) {
   const libelle = bouton.textContent;
@@ -1180,7 +1187,7 @@ def page_videos(videos: list, poneys: dict, mini: list) -> str:
         moments = "".join(f'<li><button type="button" class="minute" data-debut="{s}">{minute(s)}</button>{e(t)}</li>' for s, t in v["moments"])
         guides = ", ".join(dict.fromkeys(GUIDE(s, nom(s)) for s in v["decks"]))
         return (f'<article class="video" id="v-{v["id"]}" data-video="{v["id"]}" data-decks="{" ".join(v["decks"])}">'
-                f'<button type="button" class="affiche" data-debut="0" style="--a:{coul[0]};--b:{coul[-1]}" aria-label="Lire la vidéo : {e(v["titre"])}"><span class="duel">{"".join(map(dessin, duel))}</span><span class="lire">{LECTURE}</span><span class="titre-affiche">{e(titre)}</span></button>'
+                f'<button type="button" class="affiche" data-debut="0" style="--a:{coul[0]};--b:{coul[-1]}" aria-label="Lire la vidéo : {e(titre)}{"" if titre == v["titre"] else e(" (" + v["titre"] + ")")}"><span class="duel">{"".join(map(dessin, duel))}</span><span class="lire">{LECTURE}</span><span class="titre-affiche">{e(titre)}</span></button>'
                 f'<div><h3>{e(v["titre"])}</h3><p class="infos">{e(v["chaine"])}, {j}{"er" if j == 1 else ""} {mois[m - 1]} {a}, {minute(v["duree"])}, en {v["langue"]}{", " + v["extension"] if v["extension"] else ""}</p>'
                 f'<p>{e(v["texte"])}</p>{f"<ul>{moments}</ul>" if moments else ""}'
                 f'<p class="infos">{f"Guides : {guides}. " if guides else ""}<a href="https://www.youtube.com/watch?v={v["id"]}">Voir sur YouTube</a></p></div></article>')
@@ -1196,7 +1203,7 @@ def page_videos(videos: list, poneys: dict, mini: list) -> str:
     return f"""<h1>Vidéos et ressources</h1>
 <p class="sous">Le jeu en musique et en 30 secondes, {len(videos)} vidéos de joueurs présentées en français, et les bons sites pour aller plus loin.</p>
 {sommaire([*([("courtes", "Nos mini-vidéos")] if mini else []), ("joueurs", "Vidéos des joueurs"), *ailleurs])}
-{f'<h2 id="courtes">Nos mini-vidéos</h2><p>Dessinées par ce site, à partager librement avec le lien.</p><div class="verticales">{courtes}</div>' if mini else ""}
+{f'<h2 id="courtes">Nos mini-vidéos</h2><p>Dessinées par ce site, à partager librement avec le lien. Les suivantes sortent sur <a href="{CHAINE}">notre chaîne YouTube</a>.</p><div class="verticales">{courtes}</div>' if mini else ""}
 <h2 id="joueurs">Les vidéos des joueurs</h2>
 <p>Elles appartiennent à leurs auteurs et s'affichent dans le lecteur YouTube. Le lecteur ne se charge que si tu touches une affiche et que tu l'acceptes. Abonne-toi à leurs chaînes : ce sont elles qui font vivre le jeu.</p>
 {sommaire([(g, t) for g, t, _ in GROUPES_VIDEOS])}

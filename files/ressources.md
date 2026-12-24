@@ -9,7 +9,7 @@
   - [2-0 vs 2-0! Fluttershy vs Applejack](https://www.youtube.com/watch?v=s0iPDCaFsg0) : gameplay complet
   - [Which My Little Pony Booster Set Should You Buy to Upgrade Your Deck?](https://www.youtube.com/watch?v=JwBVn2P2dGQ) (2026-12-08)
   - Shorts utiles pour débutants : [Main Deck](https://www.youtube.com/watch?v=Ffu_lUePfZk), [copies](https://www.youtube.com/watch?v=OSuyG1BXAgI), [Story](https://www.youtube.com/watch?v=oc-Z0Tupbf4), [Scènes](https://www.youtube.com/watch?v=nwQC9rsRFTE), [Main Character](https://www.youtube.com/watch?v=xsQCBbh02Mg)
-  - Flux RSS de la chaîne (à mettre dans un lecteur RSS) : `https://www.youtube.com/feeds/videos.xml?channel_id=UCtvNwIdziqSDFBgN-e7ZV_Q`
+  - [Flux RSS de la chaîne](https://www.youtube.com/feeds/videos.xml?channel_id=UCtvNwIdziqSDFBgN-e7ZV_Q), à mettre dans un lecteur RSS
 - **Pour débuter, en anglais :** [How to PLAY My Little Pony TCG as a New Player](https://www.youtube.com/watch?v=yZtv2rJrdC8) (Flutterguy) et [Beginners guide to the My Little Pony card game](https://www.youtube.com/watch?v=vnlZPhM7E74) (Pony Plays Card Games).
 
 ## Outils ailleurs sur le web

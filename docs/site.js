@@ -119,18 +119,21 @@ document.addEventListener('focusout', cacher);
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cacher(); });
 addEventListener('scroll', () => { if (vise) cacher(); }, { passive: true });
 
-// Pages longues : bouton pour remonter
-if (document.documentElement.scrollHeight > 4 * innerHeight) {
-  const haut = document.createElement('button');
-  haut.type = 'button';
-  haut.className = 'haut';
-  haut.innerHTML = '↑<span> Haut de page</span>';
-  haut.setAttribute('aria-label', 'Haut de page');
-  haut.hidden = true;
-  haut.addEventListener('click', () => scrollTo(0, 0));
-  document.body.append(haut);
-  addEventListener('scroll', () => { haut.hidden = scrollY < 1.5 * innerHeight; }, { passive: true });
-}
+// Pages longues : bouton pour remonter, créé au premier défilement (mesurer la page dès l'ouverture forçait un calcul inutile)
+let haut;
+addEventListener('scroll', () => {
+  const loin = scrollY >= 1.5 * innerHeight;
+  if (!haut && loin && document.documentElement.scrollHeight > 4 * innerHeight) {
+    haut = document.createElement('button');
+    haut.type = 'button';
+    haut.className = 'haut';
+    haut.innerHTML = '↑<span> Haut de page</span>';
+    haut.setAttribute('aria-label', 'Haut de page');
+    haut.addEventListener('click', () => scrollTo(0, 0));
+    document.body.append(haut);
+  }
+  if (haut) haut.hidden = !loin;
+}, { passive: true });
 
 for (const bouton of document.querySelectorAll('.copier')) {
   const libelle = bouton.textContent;

@@ -9,6 +9,8 @@
 !/files/
 !/assets/
 !/docs/
+# docs/ n'a aucun sous-dossier : un profil Chrome de test y est arrivé par erreur le 2026-12-24
+/docs/*/
 # Personnel : tout est dans prive/, About.md et Roadmap.md, jamais dans le dépôt public (ces motifs évitent un retour par erreur)
 /prive/
 /About.md
