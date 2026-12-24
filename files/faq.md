@@ -116,3 +116,14 @@ Interdit, même pour ses propres Plans (304.3). Réparation proposée : la carte
 ### Il a oublié d'ajouter sa Scène
 
 L'ajout est obligatoire en début de tour (402.3). S'il n'a encore rien joué, il l'ajoute. Sinon, l'organisateur tranche.
+
+## Le jeu et ses cartes
+
+### Mon Petit Poney et My Little Pony TCG, c'est le même jeu ?
+Oui. « Mon Petit Poney » est le nom français de My Little Pony, et certaines boutiques l'emploient pour les cartes. Le jeu de Kayou s'appelle My Little Pony TCG sur ses boîtes : c'est ce nom qu'il faut chercher.
+
+### Mes cartes Kayou ne ressemblent pas à celles du jeu, pourquoi ?
+Tu as sans doute des cartes de collection : Moon Edition, Rainbow et Star Edition ne se jouent pas. La page [collection ou jeu ?](cartes-kayou.html) t'aide à les reconnaître.
+
+### Le jeu existe-t-il en français ?
+Je n'ai trouvé que des boîtes en anglais dans les boutiques françaises, au 24 décembre 2026. Pour jouer quand même, il y a [les règles en français](regles.html) et [l'effet traduit de 257 cartes](cartes.html).

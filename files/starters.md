@@ -1,18 +1,15 @@
 # Starters et achats en France
 
-Le jeu est vendu en France, en anglais seulement. Pour commencer, il te faut un starter : voici comment choisir le tien, à quel prix, et le piège à éviter en rayon.
+Le jeu de cartes Mon Petit Poney de Kayou est vendu en France, en anglais seulement. Pour commencer, il te faut un starter : voici comment choisir le tien, à quel prix, et le piège à éviter en rayon.
 
 ## Jouable ou pas ?
 
 Kayou fait aussi des cartes My Little Pony **de collection**, dans les mêmes rayons, qui ne se jouent pas.
 
-| Sur la boîte | Jouable ? |
-|---|---|
-| **My Little Pony TCG** ou **Trading Card Game**, « Friendships Begin » | Oui, ce sont les starters |
-| **Fantasy Wonderland**, **Discord!!!**, **Nightmare Night**, **Hearth's Warming Eve** | Oui, ce sont les boosters du jeu |
-| **Friendship Eternal**, **Moon Edition**, **Rainbow**, **Star Edition** | **Non**, cartes de collection |
+- **Jouable :** la boîte dit **TCG**, **Trading Card Game** ou **Friendships Begin**, ou porte le nom d'une [extension du jeu](extensions.html).
+- **Pas jouable :** **Friendship Eternal**, **Moon Edition**, **Rainbow** et **Star Edition**.
 
-Pour vérifier une carte seule, regarde son numéro : une carte jouable commence par **SD01**, **BP01** à **BP04**, **PR** ou **TK**. Elle a aussi un coût dans un hexagone en haut à gauche, sauf les Scènes, les histoires et les personnages principaux.
+Un doute sur un paquet, une carte seule ou un cadeau ? Tout est dans [Cartes Kayou Mon Petit Poney : collection ou jeu ?](cartes-kayou.html)
 
 ## Quel starter choisir ?
 

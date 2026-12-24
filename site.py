@@ -56,7 +56,7 @@ PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions 
             ("regles", "regles.md", "Règles et lexique"),
             ("meta", "meta.md", "La méta du My Little Pony TCG"), ("competition", "competition.md", "Guide des tournois"),
             ("starters", "starters.md", "Starters et achats en France"), ("stories-scenes", "stories-scenes.md", "Histoires et Scènes"),
-            ("extensions", "extensions.md", "Extensions et raretés"), ("ecole", "ecole.md", "École de stratégie")]
+            ("extensions", "extensions.md", "Extensions et raretés"), ("cartes-kayou", "cartes-kayou.md", "Cartes Kayou Mon Petit Poney : collection ou jeu ?"), ("ecole", "ecole.md", "École de stratégie")]
 # Pages fusionnées le 2026-12-24 : l'ancienne adresse renvoie vers la nouvelle, pour les liens déjà partagés
 REDIRECTIONS = {"lexique.html": "regles.html#lexique-les-mots-des-cartes", "acheter.html": "starters.html#les-prix-releves",
                 "raretes.html": "extensions.html#l-echelle-des-raretes", "ressources.html": "videos.html#chaines-et-conseils-a-regarder"}
@@ -71,18 +71,18 @@ MENU = [("index.html", "Accueil", []),
                                    ("extensions.html", "Extensions et raretés"), ("starters.html", "Starters et achats")]),
         ("partie.html", "Jouer", [("partie.html", "Compagnon"), ("defi.html", "Défi du jour"), ("competition.html", "Guide des tournois"), ("tournoi.html", "Organiser"), ("videos.html", "Vidéos et ressources")])]
 # Pages sans lien dans le menu, rangées sous une autre (les guides poney-* vont sous « Guides »)
-SOUS = {"quiz.html": "debuter.html"}
+SOUS = {"quiz.html": "debuter.html", "cartes-kayou.html": "starters.html"}
 
 # Adresse du site. docs/CNAME, qui déclare le domaine à GitHub Pages, en est tiré ; l'adresse des vidéos est dans recap_video.py
 SITE = "https://poneytcg.fr/"
 # <title> des pages, écrit pour la recherche Google (60 caractères environ) ; à défaut : « titre – My Little Pony TCG »
 TITRES = {
-    "index.html": "My Little Pony TCG : le guide complet en français",
+    "index.html": "My Little Pony TCG (Mon Petit Poney) : le guide en français",
     "debuter.html": "Débuter au My Little Pony TCG : première partie pas à pas",
     "aide-de-jeu.html": "Règles du My Little Pony TCG en 2 pages à imprimer",
     "regles.html": "Règles du My Little Pony TCG en français, avec lexique",
     "faq.html": "FAQ et litiges du My Little Pony TCG",
-    "meta.html": "Méta My Little Pony TCG : meilleurs decks en France",
+    "meta.html": "Méta My Little Pony TCG : les decks les plus joués",
     "strategie.html": "Decks My Little Pony TCG : les 7 guides et decklists",
     "ecole.html": "Stratégie My Little Pony TCG : 6 leçons avec exercices",
     "essai.html": "Main de départ My Little Pony TCG : simulateur",
@@ -97,16 +97,17 @@ TITRES = {
     "collection.html": "Ma collection My Little Pony TCG : decks et échanges",
     "stories-scenes.html": "Histoires et Scènes du My Little Pony TCG",
     "extensions.html": "Extensions et raretés du My Little Pony TCG",
+    "cartes-kayou.html": "Cartes Kayou Mon Petit Poney : collection ou jeu ?",
     "starters.html": "Acheter le My Little Pony TCG en France : starters et prix",
 }
 # Description des pages : résultat Google et aperçu quand on colle un lien dans Discord (balises og:)
 DESCRIPTIONS = {
-    "index.html": "Règles, decks, méta, cartes traduites et conseils d'achat : tout le My Little Pony TCG de Kayou expliqué en français, gratuitement.",
+    "index.html": "Le jeu de cartes Mon Petit Poney de Kayou expliqué en français : règles, decks, cartes traduites et conseils d'achat. Gratuit, sans compte.",
     "debuter.html": "Jamais joué au My Little Pony TCG ? Le jeu en 3 phrases, ta première partie pas à pas et quel deck prendre.",
     "aide-de-jeu.html": "Les règles du My Little Pony TCG en 2 pages A4 avec des schémas, à imprimer ou à lire sur téléphone.",
     "regles.html": "Les règles du My Little Pony TCG en français, avec les numéros officiels, et tous les mots des cartes traduits : Appear, Farewell, Pre-plan, Inspo Boost…",
     "faq.html": "Contact, Plans, Inspo Boost, mulligan, erreurs en tournoi : les questions qu'on se pose en jouant, vérifiées dans le règlement officiel.",
-    "meta.html": "Les meilleurs decks du My Little Pony TCG : estimation pour la France avec le chapitre 1, et chiffres réels avec les 4 extensions.",
+    "meta.html": "Les decks les plus joués du My Little Pony TCG : estimation pour la France avec le chapitre 1, et chiffres réels avec les 4 extensions.",
     "strategie.html": "Rainbow Dash, Applejack, Twilight, Fluttershy, Rarity, Pinkie Pie et Presents : comment jouer et battre chaque deck.",
     "ecole.html": "Six leçons courtes avec exercices : couloirs, Promote ou Intervene, Inspo Boost, mulligan, construction de deck.",
     "essai.html": "Tire 5 cartes, garde-les ou fais un mulligan, et vois si ta main de départ est jouable. 6 decks au choix.",
@@ -121,6 +122,7 @@ DESCRIPTIONS = {
     "collection.html": "Note tes cartes My Little Pony TCG et vois quels decks tu peux monter, ce qu'il te manque et tes doubles à échanger. Gratuit, sans compte.",
     "stories-scenes.html": "Les 12 histoires et les 12 Scènes du premier chapitre, leurs effets en français, et laquelle choisir pour ton deck.",
     "extensions.html": "Dates de sortie des extensions du My Little Pony TCG, codes de rareté (SPR, GR, CR, Shining) et chances en booster.",
+    "cartes-kayou.html": "Friendships Begin, Moon Edition, Rainbow… Quelles cartes Mon Petit Poney de Kayou se jouent, et lesquelles sont à collectionner ? Le guide pour ne pas se tromper.",
     "starters.html": "Où acheter le My Little Pony TCG en France, quel starter choisir parmi les 6, à quel prix, et les cartes Kayou qui ne se jouent pas.",
     "mentions.html": "Qui édite poneytcg.fr, comment écrire ou proposer du contenu, qui héberge le site et ce que deviennent tes données.",
 }
@@ -295,16 +297,14 @@ def liens_menu(entrees: list, actif: str) -> str:
 def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
     """Données structurées : le site sur l'accueil, le fil d'Ariane et l'article ailleurs."""
     if fichier == "index.html":
-        objets = [{"@type": "WebSite", "name": NOM_SITE, "alternateName": "My Little Pony TCG en français", "url": SITE, "inLanguage": "fr"}]
+        objets = [{"@type": "WebSite", "name": NOM_SITE, "alternateName": ["Poney TCG", "My Little Pony TCG en français", "Mon Petit Poney TCG"], "url": SITE, "inLanguage": "fr"}]
     else:
         fil = [("Accueil", ""), *([rubrique] if rubrique and rubrique[1] != fichier else []), (titre, fichier)]
         objets = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + f} for i, (n, f) in enumerate(fil, 1)]},
-                  {"@type": "Article", "headline": titre, "description": description, "inLanguage": "fr", "mainEntityOfPage": SITE + fichier,
+                  {"@type": "Article", "headline": titre, "description": description, "inLanguage": "fr", "mainEntityOfPage": SITE + fichier, "dateModified": "__DATE_ISO__",
+                   "image": f"{SITE}apercu-{fichier[6:-5] if fichier.startswith('poney-') else 'site'}.jpg",
                    "author": {"@type": "Organization", "name": NOM_SITE, "url": SITE}, "isPartOf": {"@type": "WebSite", "name": NOM_SITE, "url": SITE}}]
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": objets}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
-
-
-ICONE = "data:image/svg+xml," + urllib.parse.quote('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text y="26" font-size="26">🦄</text></svg>')
 
 
 ICONES = ["icone-192.png", "icone-512.png"]                      # l'emoji licorne de la police libre Noto, pas un visuel du jeu
@@ -460,7 +460,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 {apercu(deck)}<meta name="theme-color" content="#5c2f9c" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d2e" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icone-192.png">
-<link rel="icon" href="{ICONE}">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 {avance}<link rel="preload" href="manjari-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
 <script src="site.js?v={empreinte(JS)}" data-visuels="visuels.js?v={empreinte(VISUELS)}" data-recherche="recherche.js?v=__RECHERCHE__" defer></script>
@@ -471,7 +471,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <main id="contenu" tabindex="-1">
 {sous_menu}{corps}
 </main>
-<footer>Mis à jour le {maj} · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
+<footer>Mis à jour le __DATE_FR__ · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
 Visuels affichés depuis <a href="https://ponyrec.net/">PonyRec</a>, textes vérifiés sur le
 <a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="mentions.html#ecrire-et-proposer-du-contenu">Écrire et proposer du contenu</a>. <a href="mentions.html">Mentions légales</a></footer>
 </body></html>
@@ -1188,6 +1188,10 @@ def page_videos(videos: list, poneys: dict, mini: list) -> str:
     boutons = '<button type="button" aria-pressed="true">Tous les decks</button>' + "".join(f'<button type="button" data-deck="{s}" aria-pressed="false">{e(nom(s))}</button>' for s in COULEURS)
     courtes = "".join(f'<figure><video controls preload="none" playsinline poster="{m["fichier"]}.jpg" src="{m["fichier"]}.mp4" aria-label="{e(m["titre"])}, avec musique et textes affichés"></video><figcaption><strong>{e(m["titre"])}</strong>{e(m["texte"])}</figcaption></figure>' for m in mini)
     ressources = (FICHES / "ressources.md").read_text(encoding="utf-8")
+    # Google ne retient que les vidéos de 30 secondes et plus
+    longues = [] if COIN else [m for m in mini if m.get("secondes", 0) >= 30]
+    fiches = "".join('<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "VideoObject", "name": m["titre"] + " – My Little Pony TCG", "description": m["description"],
+                     "thumbnailUrl": f'{SITE}{m["fichier"]}.jpg', "contentUrl": f'{SITE}{m["fichier"]}.mp4', "uploadDate": m["date"], "duration": f'PT{round(m["secondes"])}S', "inLanguage": "fr"}, ensure_ascii=False).replace("</", "<\\/") + "</script>\n" for m in longues)
     ailleurs = [(identifiant(x), x) for x in re.findall(r"^## (.*)", ressources, re.M)]
     return f"""<h1>Vidéos et ressources</h1>
 <p class="sous">Le jeu en musique et en 30 secondes, {len(videos)} vidéos de joueurs présentées en français, et les bons sites pour aller plus loin.</p>
@@ -1202,7 +1206,8 @@ def page_videos(videos: list, poneys: dict, mini: list) -> str:
 <ol><li><strong>Coupe le son au premier passage,</strong> et mets en pause avant chaque Contact : où mettrais-tu tes Inspo Boost ?</li>
 <li><strong>Compte les actions.</strong> Il en faut 8 pour gagner sans effet de carte. Qui est en avance ?</li>
 <li><strong>Note la première erreur,</strong> pas la dernière. C'est souvent là que la partie bascule.</li></ol>
-{markdown(ressources)}"""
+{markdown(ressources)}
+{fiches}"""
 
 
 def resultats_quiz() -> str:
@@ -1292,8 +1297,25 @@ def donnees_analyse(cartes_1: list, stories: list, poneys: dict, decks: list, ex
     return {"cartes": base, "decks": listes}
 
 
-def plan_du_site(fichiers: list) -> str:
-    adresses = "".join(f"<url><loc>{SITE}{'' if f == 'index.html' else f}</loc></url>\n" for f in fichiers if f.endswith(".html"))
+def dater(pages: dict, dates: dict) -> dict:
+    """Date du dernier vrai changement de texte de chaque page (assets/dates-pages.json) : ni le style, ni le menu, ni une simple régénération ne comptent."""
+    jour, neuves = datetime.date.today().isoformat(), {}
+    for f, contenu in pages.items():
+        if f.endswith(".html") and f not in REDIRECTIONS and f != "404.html":
+            marque = empreinte(texte_page(contenu))
+            ancienne = dates.get(f, {})
+            neuves[f] = ancienne if ancienne.get("texte") == marque else {"texte": marque, "date": jour}
+    return neuves
+
+
+def texte_page(contenu: str) -> str:
+    corps = re.search(r"<main.*?</main>", contenu, re.S)[0]
+    corps = re.sub(r'<nav class="sous-menu".*?</nav>|<script.*?</script>', " ", corps, flags=re.S)
+    return " ".join(re.sub(r"<[^>]+>", " ", corps).split())
+
+
+def plan_du_site(fichiers: list, dates: dict) -> str:
+    adresses = "".join(f"<url><loc>{SITE}{'' if f == 'index.html' else f}</loc><lastmod>{dates[f]['date']}</lastmod></url>\n" for f in fichiers if f.endswith(".html"))
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{adresses}</urlset>\n'
 
 
@@ -1302,7 +1324,7 @@ CHEMINS = [("Apprendre", "#ff7d9c", [("debuter", "Débuter", "le jeu en 3 phrase
            ("Decks", "#ffab6b", [("strategie", "Les 7 guides de deck", "main de départ, erreurs, listes"), ("meta", "La méta", "en France et ailleurs"), ("ecole", "École de stratégie", "six leçons et des exercices"),
                                  ("analyse", "Analyseur de deck", "légal ? régulier ?"), ("essai", "Main d'essai", "garder ou mulligan ?")]),
            ("Cartes", "#8fe3a4", [("cartes", "Les cartes en français", "257 effets, avec filtres"), ("collection", "Ma collection", "quel deck peux-tu monter ?"), ("stories-scenes", "Histoires et Scènes", "laquelle choisir"),
-                                  ("extensions", "Extensions et raretés", "sorties, codes et chances"), ("starters", "Starters et achats", "lequel prendre, à quel prix")]),
+                                  ("extensions", "Extensions et raretés", "sorties, codes et chances"), ("starters", "Starters et achats", "lequel prendre, à quel prix"), ("cartes-kayou", "Collection ou jeu ?", "reconnaître les cartes Kayou")]),
            ("Jouer", "#7cc8f5", [("partie", "Compagnon de partie", "étapes, Plans, statistiques"), ("defi", "Défi du jour", "trois Contacts à résoudre"), ("competition", "Guide des tournois", "règles et préparation"),
                                  ("tournoi", "Organiser un tournoi", "rondes suisses et chrono"), ("videos", "Vidéos et ressources", "les nôtres, les joueurs, le web")])]
 
@@ -1312,8 +1334,8 @@ def page_accueil(maj: str, meta: dict, poneys: dict, videos: str) -> str:
     tuiles = "".join(tuile_deck(s, poneys[s]["nom"], STYLES[s]["phrase"] + ".") for s in six)
     eventail = "".join(f'<span style="--i:{i};{couleurs(s)[8:]}>{dessin(s)}</span>' for i, s in enumerate(six))
     chemins = "".join(f'<div style="--c:{c}"><h3>{e(t)}</h3><ul>{"".join(f"""<li><a href="{f}.html">{e(n)}</a><span>{e(x)}</span></li>""" for f, n, x in l)}</ul></div>' for t, c, l in CHEMINS)
-    return f"""<section class="heros"><div class="mots"><h1>My Little Pony TCG</h1>
-<p class="sous">Le guide en français du jeu de cartes de Kayou&nbsp;: règles, decks, méta et cartes traduites.</p>
+    return f"""<section class="heros"><div class="mots"><h1>My Little Pony TCG <span class="suite">le guide en français</span></h1>
+<p class="sous">Le jeu de cartes Mon Petit Poney de Kayou&nbsp;: règles, decks, méta et cartes traduites.</p>
 <p class="boutons"><a class="bouton" href="debuter.html">Apprendre à jouer</a> <a class="bouton clair" href="quiz.html">Quel poney es-tu ?</a></p></div>
 {(ASSETS / "scene-accueil.html").read_text(encoding="utf-8")}</section>
 <section class="apres-heros"><div><h2>Choisis ton deck</h2><p>Six poneys, six façons de jouer. Chaque guide explique comment gagner avec, et comment le battre.</p>
@@ -1332,7 +1354,7 @@ def page_accueil(maj: str, meta: dict, poneys: dict, videos: str) -> str:
 <section><h2>Sans réseau, en boutique</h2>
 <p>Après une première visite, les règles, les guides et les outils s'ouvrent aussi sans réseau. Seuls les visuels des cartes et les vidéos en ont besoin.</p>
 <p>Pour l'avoir comme une appli : sur Android, menu ⋮ puis « Ajouter à l'écran d'accueil » ; sur iPhone, bouton Partager puis « Sur l'écran d'accueil ». <button type="button" class="installer" hidden>Installer MLP TCG</button></p>
-<p>Dernière mise à jour : {maj}.</p></section>"""
+</section>"""
 
 
 def page_404() -> str:
@@ -1432,14 +1454,20 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     version = empreinte(pages["recherche.js"])
     pages = {f: c.replace("__RECHERCHE__", version) if f.endswith(".html") else c for f, c in pages.items()}
     if not coin:
+        d["dates"] = dater(pages, d["dates"])
+    fr = lambda f: "/".join(reversed(d["dates"][f]["date"].split("-"))) if not coin and f in d["dates"] else maj
+    iso = lambda f: d["dates"][f]["date"] if f in d["dates"] else ""
+    pages = {f: c.replace("__DATE_FR__", fr(f)).replace("__DATE_ISO__", iso(f)) if f.endswith(".html") else c for f, c in pages.items()}
+    if not coin:
         pages["manifest.webmanifest"] = json.dumps(MANIFESTE, ensure_ascii=False, indent=1) + "\n"
         # La liste des fichiers gardés hors ligne, avec leur empreinte (tout sauf les vidéos et le plan du site)
         octets = lambda c: c if isinstance(c, bytes) else c.encode()
         gardes = {f: hashlib.sha256(octets(c)).hexdigest()[:8] for f, c in pages.items()}
         modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
         liste = json.dumps(gardes, separators=(",", ":"))
-        pages["sitemap.xml"] = plan_du_site([f for f in pages if f not in REDIRECTIONS])
-        pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", "Page introuvable – MLP TCG").replace("__RECHERCHE__", version)
+        pages["sitemap.xml"] = plan_du_site([f for f in pages if f not in REDIRECTIONS], d["dates"])
+        pages["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n"
+        pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", "Page introuvable – MLP TCG").replace("__RECHERCHE__", version).replace("__DATE_FR__", maj).replace("__DATE_ISO__", datetime.date.today().isoformat())
         pages["sw.js"] = modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste))
         pages["CNAME"] = urllib.parse.urlparse(SITE).hostname + "\n"
         pages[".nojekyll"] = ""                                   # GitHub Pages sert les fichiers tels quels
@@ -1458,6 +1486,7 @@ def main() -> None:
          "essais": [(cle, nom, deck_json(f)) for cle, nom, f in ESSAIS], "essais_coin": coin.essais() if coin else [],
          "mini": lire("mini-videos.json") if (ASSETS / "mini-videos.json").exists() else [],
          **{x: lire(f"{x}.json") for x in ("extensions", "starters", "stories", "meta", "videos")}}
+    d["dates"] = lire("dates-pages.json") if (ASSETS / "dates-pages.json").exists() else {}
     images = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     decks, listes = coin.sources() if coin else ([], [])
     manquants = sorted(i for i in ids_utilises(decks + d["chapitre_1"], listes + d["extensions"] + d["stories"] + [{"cartes": d["cartes_1"]}] + list(d["poneys"].values())
@@ -1481,6 +1510,7 @@ def main() -> None:
         return
     if manquants:
         CACHE.write_text(json.dumps(dict(sorted(images.items(), key=lambda x: int(x[0]))), indent=1) + "\n", encoding="utf-8")
+    (ASSETS / "dates-pages.json").write_text(json.dumps(d["dates"], indent=1, sort_keys=True) + "\n", encoding="utf-8")
     for dossier, pages in sites:
         dossier.mkdir(parents=True, exist_ok=True)
         for f, contenu in pages.items():

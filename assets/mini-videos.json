@@ -1,8 +1,8 @@
 [
  {"fichier": "mini-poney", "titre": "Quel poney es-tu ?", "texte": "Six questions, six façons de jouer."},
  {"fichier": "mini-tcg", "titre": "Le jeu en 25 secondes", "texte": "Le but, les couloirs et les 6 decks."},
- {"fichier": "mini-regles", "titre": "5 règles qu'on oublie", "texte": "Combien en connais-tu ?"},
- {"fichier": "mini-mulligan", "titre": "Garder ou mulligan ?", "texte": "Deux mains, trois secondes pour choisir."},
+ {"fichier": "mini-regles", "titre": "5 règles qu'on oublie", "texte": "Combien en connais-tu ?", "secondes": 30.5, "date": "2026-12-24T16:34:00+01:00", "description": "Cinq règles du My Little Pony TCG que les joueurs oublient souvent, en 30 secondes et en français."},
+ {"fichier": "mini-mulligan", "titre": "Garder ou mulligan ?", "texte": "Deux mains, trois secondes pour choisir.", "secondes": 33.5, "date": "2026-12-24T16:38:00+01:00", "description": "Deux mains de départ du My Little Pony TCG : faut-il les garder ou faire un mulligan ? À toi de choisir en trois secondes."},
  {"fichier": "mini-decks", "titre": "Les 3 decks les plus joués", "texte": "Le trio de décembre, et leur point fort."},
  {"fichier": "mini-meta", "titre": "La méta de décembre", "texte": "Les 34 decks en tours de château, et la France."}
 ]

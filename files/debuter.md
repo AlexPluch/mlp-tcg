@@ -1,6 +1,6 @@
 # Débuter
 
-Tu n'as jamais joué au My Little Pony TCG de Kayou ? Tout ce qu'il faut pour ta première partie est ici.
+Tu n'as jamais joué au My Little Pony TCG, le jeu de cartes Mon Petit Poney de Kayou ? Tout ce qu'il faut pour ta première partie est ici. Pas encore de cartes ? Vérifie d'abord que tu achètes [le jeu, et pas la collection](cartes-kayou.html).
 
 ## Le jeu en 3 phrases
 
