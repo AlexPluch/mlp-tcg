@@ -20,6 +20,7 @@ import argparse
 import datetime
 import hashlib
 import html
+import html.parser
 import importlib.util
 import json
 import re
@@ -333,9 +334,95 @@ def apercu(deck: str) -> str:
 """
 
 
+# Identifiants déjà pris par un outil ou une fenêtre : un titre ne doit pas les reprendre, le style « #quiz … » s'y appliquerait
+RESERVES = {s for s, _ in OUTILS} | {"essai", "apercu", "survol", "chercher", "contenu", "donnees"}
+
+
+def ancrer(corps: str) -> str:
+    """Donne un identifiant à chaque titre h2 et h3 qui n'en a pas : la recherche mène droit au passage."""
+    pris = set(re.findall(r'\bid="([^"]+)"', corps)) | RESERVES
+
+    def poser(m):
+        if "id=" in m[2] or not (base := identifiant(html.unescape(re.sub(r"<[^>]+>", "", m[3])))):
+            return m[0]
+        ident, n = base, 2
+        while ident in pris:
+            ident, n = f"{base}-{n}", n + 1
+        pris.add(ident)
+        return f'<h{m[1]} id="{ident}"{m[2]}>{m[3]}</h{m[1]}>'
+    return re.sub(r"<h([23])\b([^>]*)>(.*?)</h\1>", poser, corps, flags=re.S)
+
+
+class Passages(html.parser.HTMLParser):
+    """Découpe le <main> d'une page à chaque titre : [ancre, titre, texte]. Les cartes de la page Cartes sont lues à part."""
+    SAUTER = {"script", "style", "svg", "noscript", "select", "button", "nav", "form", "video"}
+    CLASSES = {"sommaire", "resultat", "exercice", "chemins", "tuiles", "groupe-cartes"}
+    SEULES = {"img", "br", "input", "hr", "link", "meta", "source", "wbr", "path", "circle", "rect", "line", "ellipse", "use", "polygon", "stop"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.passages, self.pile, self.sautes, self.titre = [], [], 0, False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SEULES:
+            return
+        a = dict(attrs)
+        saute = tag in self.SAUTER or bool(self.CLASSES & set((a.get("class") or "").split()))
+        dedans = tag == "main" or bool(self.pile)
+        if not dedans:
+            return
+        self.pile.append((tag, saute))
+        self.sautes += saute
+        if tag in ("h1", "h2", "h3") and not self.sautes:
+            self.passages.append(["" if tag == "h1" else a.get("id", ""), "", ""])
+            self.titre = True
+        elif self.passages and not self.sautes and tag in ("p", "li", "td", "th", "div", "summary", "span", "ul", "h4"):
+            self.passages[-1][1 if self.titre else 2] += " · " if tag == "li" and not self.titre else " "
+
+    def handle_startendtag(self, tag, attrs):
+        pass
+
+    def handle_endtag(self, tag):
+        if tag in self.SEULES or not any(x == tag for x, _ in self.pile):
+            return
+        while self.pile:                                          # une balise fermée d'office (<li>, <p>) sort avec sa mère
+            x, saute = self.pile.pop()
+            self.sautes -= saute
+            if x == tag:
+                break
+        if tag in ("h1", "h2", "h3"):
+            self.titre = False
+
+    def handle_data(self, texte):
+        if self.passages and self.pile and not self.sautes:
+            self.passages[-1][1 if self.titre else 2] += texte
+
+
+def index_recherche(pages: dict, cartes: list) -> str:
+    """recherche.js : l'index de toutes les pages données, puis la fenêtre de recherche (assets/recherche.js)."""
+    net = lambda x: re.sub(r" ([.,)])", r"\1", re.sub(r"\s+", " ", x)).strip(" ·")
+    liste, passages = [], []
+    for f, contenu in pages.items():
+        if not f.endswith(".html") or f in REDIRECTIONS or f == "404.html":
+            continue
+        lecteur = Passages()
+        lecteur.feed(contenu)
+        if not lecteur.passages:
+            sys.exit(f"Recherche : aucun titre dans {f}")
+        liste.append([f, net(lecteur.passages[0][1])])
+        passages += [[len(liste) - 1, a, net(t), net(x)] for a, t, x in lecteur.passages if net(x) or not a]
+    index = {"pages": liste, "passages": passages, "cartes": [[c["nom"], c["num"], str(c["cout_insp"]), c["effet"] or "Sans effet"] for c in cartes]}
+    return ("window.INDEX = " + json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"
+            + (ASSETS / "recherche.js").read_text(encoding="utf-8"))
+
+
+LOUPE = ('<button type="button" class="loupe" aria-label="Chercher dans le site" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/>'
+         '<path d="m15 15 6 6" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></svg><span>Chercher</span></button>')
+
+
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
-    corps = lier_cartes(corps)
+    corps = lier_cartes(ancrer(corps))
     corps = re.sub(r"<h([123])\b[^>]*>.*?</h\1>", lambda m: re.sub(r" (?=[:;?!»])|(?<=«) ", "&nbsp;", m[0]), corps)   # un titre ne se coupe pas avant « : »
     menus = MENU + ([COIN.MENU] if COIN else [])
     onglet = "strategie.html" if actif.startswith("poney-") else SOUS.get(actif, actif)
@@ -376,11 +463,11 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <link rel="icon" href="{ICONE}">
 {avance}<link rel="preload" href="manjari-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
-<script src="site.js?v={empreinte(JS)}" data-visuels="visuels.js?v={empreinte(VISUELS)}" defer></script>
+<script src="site.js?v={empreinte(JS)}" data-visuels="visuels.js?v={empreinte(VISUELS)}" data-recherche="recherche.js?v=__RECHERCHE__" defer></script>
 <script type="speculationrules">{PRECHARGE}</script>
 {json_ld(titre, actif, description, rubrique)}
 </head><body class="{classe}"{style}>
-{evite}<header><a class="marque" href="index.html">{MARQUE}{marque}</a><nav aria-label="Menu principal">{menu}</nav></header>
+{evite}<header><a class="marque" href="index.html">{MARQUE}{marque}</a><nav aria-label="Menu principal">{menu}</nav>{LOUPE}</header>
 <main id="contenu" tabindex="-1">
 {sous_menu}{corps}
 </main>
@@ -398,7 +485,7 @@ CSS = (ASSETS / "style.css").read_text(encoding="utf-8")
 JS = """// Généré par site.py : ne pas modifier à la main.
 // ---------- Cartes : aperçu au survol d'un lien, carte en grand au clic ou au toucher ----------
 const LIEN = 'a[href^="https://ponyrec.net/cards/"]';
-const ADRESSE_VISUELS = document.currentScript.dataset.visuels;
+const ADRESSE_VISUELS = document.currentScript.dataset.visuels, ADRESSE_RECHERCHE = document.currentScript.dataset.recherche;
 let attente;
 // visuels.js (image, nom et effet de chaque carte) n'est chargé qu'au premier besoin
 window.chargerVisuels = () => window.VISUELS ? Promise.resolve(window.VISUELS) : attente ??= new Promise(ok => {
@@ -589,10 +676,16 @@ if (recherche) {
     const p = new URLSearchParams(champs.filter(c => c.value.trim()).map(c => [c.name, c.value.trim()]));
     history.replaceState(null, '', location.pathname + (p.size ? '?' + p : ''));
   }
-  for (const [nom, v] of new URLSearchParams(location.search)) {
-    const c = champs.find(x => x.name === nom);
-    if (c && (c.type === 'search' || [...c.options].some(o => o.value === v))) c.value = v;
+  // « ?q=… » : filtres partagés ; « #q=… » : venu de la recherche du site, cette partie de l'adresse n'est pas envoyée au serveur
+  function reprendre(texte) {
+    for (const [nom, v] of new URLSearchParams(texte)) {
+      const c = champs.find(x => x.name === nom);
+      if (c && (c.type === 'search' || [...c.options].some(o => o.value === v))) c.value = v;
+    }
   }
+  const depuisRecherche = () => location.hash.startsWith('#q=') && (champs.forEach(c => { c.value = ''; }), reprendre(location.hash.slice(1)), true);
+  if (!depuisRecherche()) reprendre(location.search);
+  addEventListener('hashchange', () => { if (depuisRecherche()) { filtrer(); recherche.scrollIntoView({ block: 'center' }); } });
   recherche.hidden = compte.hidden = false;
   recherche.addEventListener('submit', ev => ev.preventDefault());
   recherche.addEventListener('input', filtrer);
@@ -660,6 +753,28 @@ if (installer) addEventListener('beforeinstallprompt', ev => {
   installer.hidden = false;
   installer.onclick = () => { installer.hidden = true; ev.prompt(); };
 });
+
+// ---------- Recherche sur tout le site : recherche.js (index et fenêtre) n'est chargé qu'au premier besoin ----------
+const loupe = document.querySelector('.loupe');
+let attenteRecherche;
+const chargerRecherche = () => attenteRecherche ??= new Promise((ok, non) => {
+  const s = document.createElement('script');
+  s.src = ADRESSE_RECHERCHE;
+  s.onload = ok;
+  s.onerror = () => { attenteRecherche = undefined; s.remove(); non(); };
+  document.head.append(s);
+});
+if (loupe) {
+  const ouvrir = () => chargerRecherche().then(() => ouvrirRecherche(), () => { location.href = 'cartes.html'; });
+  loupe.hidden = false;
+  loupe.addEventListener('click', ouvrir);
+  for (const quand of ['pointerenter', 'focus']) loupe.addEventListener(quand, () => chargerRecherche().catch(() => {}), { once: true });
+  document.addEventListener('keydown', ev => {   // « / » ouvre la recherche, sauf pendant une saisie
+    if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+    ev.preventDefault();
+    ouvrir();
+  });
+}
 
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
@@ -995,7 +1110,7 @@ def page_mentions() -> str:
 <li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a>. Le lecteur est en mode « nocookie », et YouTube sait alors que tu viens de ce site. YouTube peut afficher ses propres publicités dans son lecteur : ce site ne les choisit pas et n'en tire aucun revenu.</li></ul>
 <h2>Ce qui reste sur ton appareil</h2>
 <p>Après ta première visite, ton navigateur garde une copie des pages, pour que le site marche sans réseau. Elle ne contient rien sur toi.</p>
-<p>L'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection gardent leurs données dans ton navigateur, pour que tu les retrouves. Rien n'est envoyé. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » les suppriment, comme l'effacement des données du site dans ton navigateur.</p>
+<p>L'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection gardent leurs données dans ton navigateur, pour que tu les retrouves. Rien n'est envoyé. La recherche du site se fait aussi sur ton appareil : les mots que tu y tapes ne sont pas envoyés. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » les suppriment, comme l'effacement des données du site dans ton navigateur.</p>
 <p>Le site demande au navigateur de ne pas dire à ces serveurs quelle page tu regardes. </p>
 <h2>Droits et marques</h2>
 <p>Site de fan gratuit et non officiel, ni publié ni approuvé par Hasbro ou Kayou. My Little Pony, ses personnages, les visuels et les textes des cartes appartiennent à Hasbro et Kayou. Les prix cités sont relevés à la main et donnés à titre indicatif.</p>"""
@@ -1274,6 +1389,9 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     pages |= {"style.css": CSS, "site.js": JS, "visuels.js": VISUELS, "essai.js": (ASSETS / "essai.js").read_text(encoding="utf-8")}
     pages |= {f"outil-{s}.js": (ASSETS / f"outil-{s}.js").read_text(encoding="utf-8") for s, _ in OUTILS}
     pages |= {f: (ASSETS / f).read_bytes() for f in (*ICONES, "manjari-gras.woff2", "ciel.svg")}
+    pages["recherche.js"] = index_recherche(pages, cartes_1)
+    version = empreinte(pages["recherche.js"])
+    pages = {f: c.replace("__RECHERCHE__", version) if f.endswith(".html") else c for f, c in pages.items()}
     if not coin:
         pages["manifest.webmanifest"] = json.dumps(MANIFESTE, ensure_ascii=False, indent=1) + "\n"
         # La liste des fichiers gardés hors ligne, avec leur empreinte (tout sauf les vidéos et le plan du site)
@@ -1282,7 +1400,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
         modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
         liste = json.dumps(gardes, separators=(",", ":"))
         pages["sitemap.xml"] = plan_du_site([f for f in pages if f not in REDIRECTIONS])
-        pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", "Page introuvable – MLP TCG")
+        pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", "Page introuvable – MLP TCG").replace("__RECHERCHE__", version)
         pages["sw.js"] = modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste))
         pages[".nojekyll"] = ""                                   # GitHub Pages sert les fichiers tels quels
     COIN = None

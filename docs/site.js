@@ -1,7 +1,7 @@
 // Généré par site.py : ne pas modifier à la main.
 // ---------- Cartes : aperçu au survol d'un lien, carte en grand au clic ou au toucher ----------
 const LIEN = 'a[href^="https://ponyrec.net/cards/"]';
-const ADRESSE_VISUELS = document.currentScript.dataset.visuels;
+const ADRESSE_VISUELS = document.currentScript.dataset.visuels, ADRESSE_RECHERCHE = document.currentScript.dataset.recherche;
 let attente;
 // visuels.js (image, nom et effet de chaque carte) n'est chargé qu'au premier besoin
 window.chargerVisuels = () => window.VISUELS ? Promise.resolve(window.VISUELS) : attente ??= new Promise(ok => {
@@ -192,10 +192,16 @@ if (recherche) {
     const p = new URLSearchParams(champs.filter(c => c.value.trim()).map(c => [c.name, c.value.trim()]));
     history.replaceState(null, '', location.pathname + (p.size ? '?' + p : ''));
   }
-  for (const [nom, v] of new URLSearchParams(location.search)) {
-    const c = champs.find(x => x.name === nom);
-    if (c && (c.type === 'search' || [...c.options].some(o => o.value === v))) c.value = v;
+  // « ?q=… » : filtres partagés ; « #q=… » : venu de la recherche du site, cette partie de l'adresse n'est pas envoyée au serveur
+  function reprendre(texte) {
+    for (const [nom, v] of new URLSearchParams(texte)) {
+      const c = champs.find(x => x.name === nom);
+      if (c && (c.type === 'search' || [...c.options].some(o => o.value === v))) c.value = v;
+    }
   }
+  const depuisRecherche = () => location.hash.startsWith('#q=') && (champs.forEach(c => { c.value = ''; }), reprendre(location.hash.slice(1)), true);
+  if (!depuisRecherche()) reprendre(location.search);
+  addEventListener('hashchange', () => { if (depuisRecherche()) { filtrer(); recherche.scrollIntoView({ block: 'center' }); } });
   recherche.hidden = compte.hidden = false;
   recherche.addEventListener('submit', ev => ev.preventDefault());
   recherche.addEventListener('input', filtrer);
@@ -263,6 +269,28 @@ if (installer) addEventListener('beforeinstallprompt', ev => {
   installer.hidden = false;
   installer.onclick = () => { installer.hidden = true; ev.prompt(); };
 });
+
+// ---------- Recherche sur tout le site : recherche.js (index et fenêtre) n'est chargé qu'au premier besoin ----------
+const loupe = document.querySelector('.loupe');
+let attenteRecherche;
+const chargerRecherche = () => attenteRecherche ??= new Promise((ok, non) => {
+  const s = document.createElement('script');
+  s.src = ADRESSE_RECHERCHE;
+  s.onload = ok;
+  s.onerror = () => { attenteRecherche = undefined; s.remove(); non(); };
+  document.head.append(s);
+});
+if (loupe) {
+  const ouvrir = () => chargerRecherche().then(() => ouvrirRecherche(), () => { location.href = 'cartes.html'; });
+  loupe.hidden = false;
+  loupe.addEventListener('click', ouvrir);
+  for (const quand of ['pointerenter', 'focus']) loupe.addEventListener(quand, () => chargerRecherche().catch(() => {}), { once: true });
+  document.addEventListener('keydown', ev => {   // « / » ouvre la recherche, sauf pendant une saisie
+    if (ev.key !== '/' || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+    ev.preventDefault();
+    ouvrir();
+  });
+}
 
 // Un lien du sommaire vers une section repliée l'ouvre
 function deplier() {
