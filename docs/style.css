@@ -197,6 +197,9 @@ summary { cursor: pointer; font-weight: bold; font-size: 18px; color: var(--titr
 .feuille .trait { stroke: #555; } .feuille .fort { stroke: #111; stroke-width: 3; } .feuille .fleche { stroke: #111; stroke-width: 2.5; }
 .feuille .croix { stroke: #c00; stroke-opacity: .45; stroke-width: 3; fill: none; }
 @media (max-width: 700px) { .colonnes { grid-template-columns: 1fr; } .feuille.antiseche .colonnes { columns: 1; } .feuille { padding: 14px; } .feuille .phases { grid-template-columns: 1fr; } }
+main > h1 .suite { display: block; font-size: .5em; line-height: 1.25; margin-top: .2em; color: var(--doux); }
+.continuer { margin-top: 56px; } .continuer ul { list-style: none; padding: 0; margin: 12px 0 0; max-width: 72ch; } .continuer li { padding: 10px 0; } .continuer li + li { border-top: 1px solid var(--trait); } .continuer li > a { font-weight: 700; } .continuer li > span { display: block; color: var(--doux); }
+.continuer .decks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px 22px; } .continuer .decks li { padding: 0; border: 0; } .continuer .decks a { display: flex; align-items: center; gap: 10px; min-height: 44px; } .continuer .decks .symbole { width: 34px; }
 footer { margin-top: 70px; text-align: center; color: #fff; font-size: 14px; background: var(--barre); padding: 22px 20px 30px; position: relative; } footer a { color: #ffe58f; }
 footer::before { content: ""; position: absolute; inset: auto 0 100%; height: 46px; background: var(--barre); clip-path: ellipse(72% 100% at 34% 100%); }
 
@@ -287,7 +290,7 @@ footer::before { content: ""; position: absolute; inset: auto 0 100%; height: 46
   .feuille h2 { font-size: 19px; margin: 0 0 5px; line-height: 1.2; } .feuille h3 { font-size: 15px; margin: 8px 0 3px; line-height: 1.15; }
   body::before { display: none !important; }
   .tableau { mask-image: none !important; }
-  header, footer, .evite, .sous-menu, .ecran, .haut, #survol, main:has(.fiche-deck) > :not(#analyse), h1, .sous, p:has(> button) { display: none !important; }
+  header, footer, .continuer, .evite, .sous-menu, .ecran, .haut, #survol, main:has(.fiche-deck) > :not(#analyse), h1, .sous, p:has(> button) { display: none !important; }
   body { background: #fff; color: #111; } .symbole, .paysage-accueil { display: none; } main { padding: 0; max-width: none; }
   .feuille { padding: 0; margin: 0; max-width: none; border-radius: 0; padding-right: 2px; font-size: 12px; line-height: 1.35; break-after: page; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .feuille:last-child { break-after: auto; } .fiche-deck { display: block; }

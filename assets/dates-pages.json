@@ -1,51 +1,55 @@
 {
+ "a-propos.html": {
+  "date": "2026-12-25",
+  "texte": "49d828dd"
+ },
  "aide-de-jeu.html": {
-  "date": "2026-12-24",
-  "texte": "9f98d14b"
+  "date": "2026-12-25",
+  "texte": "0ff6f0db"
  },
  "analyse.html": {
-  "date": "2026-12-22",
-  "texte": "d8272e4e"
+  "date": "2026-12-25",
+  "texte": "d416b827"
  },
  "cartes-kayou.html": {
-  "date": "2026-12-24",
-  "texte": "1f8e6fac"
+  "date": "2026-12-25",
+  "texte": "8c052f85"
  },
  "cartes.html": {
-  "date": "2026-12-23",
-  "texte": "f7691e38"
+  "date": "2026-12-25",
+  "texte": "b4cae4ef"
  },
  "collection.html": {
-  "date": "2026-12-23",
-  "texte": "05bae0dd"
+  "date": "2026-12-25",
+  "texte": "5411487a"
  },
  "competition.html": {
-  "date": "2026-12-24",
-  "texte": "a820a16d"
+  "date": "2026-12-25",
+  "texte": "994771ee"
  },
  "debuter.html": {
-  "date": "2026-12-24",
-  "texte": "0536be7f"
+  "date": "2026-12-25",
+  "texte": "54b00d33"
  },
  "defi.html": {
-  "date": "2026-12-22",
-  "texte": "e189a08b"
+  "date": "2026-12-25",
+  "texte": "13ffd2aa"
  },
  "ecole.html": {
-  "date": "2026-12-23",
-  "texte": "e3295a01"
+  "date": "2026-12-25",
+  "texte": "af9afef2"
  },
  "essai.html": {
-  "date": "2026-12-23",
-  "texte": "11d37287"
+  "date": "2026-12-25",
+  "texte": "33cc9fe8"
  },
  "extensions.html": {
-  "date": "2026-12-24",
-  "texte": "8d231f2d"
+  "date": "2026-12-25",
+  "texte": "015dcb57"
  },
  "faq.html": {
-  "date": "2026-12-24",
-  "texte": "8ca51c63"
+  "date": "2026-12-25",
+  "texte": "d4d361a4"
  },
  "index.html": {
   "date": "2026-12-24",
@@ -56,67 +60,67 @@
   "texte": "c849b603"
  },
  "meta.html": {
-  "date": "2026-12-24",
-  "texte": "d989e693"
+  "date": "2026-12-25",
+  "texte": "862c3ddb"
  },
  "partie.html": {
-  "date": "2026-12-23",
-  "texte": "f6e4a43d"
+  "date": "2026-12-25",
+  "texte": "9ed8c776"
  },
  "poney-applejack.html": {
-  "date": "2026-12-23",
-  "texte": "4236a44a"
+  "date": "2026-12-25",
+  "texte": "9de8f421"
  },
  "poney-fluttershy.html": {
-  "date": "2026-12-23",
-  "texte": "9a89954b"
+  "date": "2026-12-25",
+  "texte": "618b1d74"
  },
  "poney-pinkie-pie.html": {
-  "date": "2026-12-24",
-  "texte": "acfc6c1b"
+  "date": "2026-12-25",
+  "texte": "554cc67b"
  },
  "poney-presents.html": {
-  "date": "2026-12-23",
-  "texte": "c96dd328"
+  "date": "2026-12-25",
+  "texte": "b4041c85"
  },
  "poney-rainbow-dash.html": {
-  "date": "2026-12-23",
-  "texte": "d82b7139"
+  "date": "2026-12-25",
+  "texte": "c5e59622"
  },
  "poney-rarity.html": {
-  "date": "2026-12-23",
-  "texte": "eccd2b60"
+  "date": "2026-12-25",
+  "texte": "99794396"
  },
  "poney-twilight-sparkle.html": {
-  "date": "2026-12-24",
-  "texte": "430d392f"
+  "date": "2026-12-25",
+  "texte": "2cd3ca16"
  },
  "quiz.html": {
-  "date": "2026-12-23",
-  "texte": "626d255c"
+  "date": "2026-12-25",
+  "texte": "46530813"
  },
  "regles.html": {
-  "date": "2026-12-24",
-  "texte": "952037c5"
+  "date": "2026-12-25",
+  "texte": "593071ac"
  },
  "starters.html": {
-  "date": "2026-12-24",
-  "texte": "f66b5d07"
+  "date": "2026-12-25",
+  "texte": "afad51c8"
  },
  "stories-scenes.html": {
-  "date": "2026-12-23",
-  "texte": "2a5692b6"
+  "date": "2026-12-25",
+  "texte": "0a7193af"
  },
  "strategie.html": {
-  "date": "2026-12-23",
-  "texte": "136737cc"
+  "date": "2026-12-25",
+  "texte": "b869e10f"
  },
  "tournoi.html": {
-  "date": "2026-12-22",
-  "texte": "1148ef34"
+  "date": "2026-12-25",
+  "texte": "5797683e"
  },
  "videos.html": {
-  "date": "2026-12-24",
-  "texte": "e9a719bb"
+  "date": "2026-12-25",
+  "texte": "75543594"
  }
 }

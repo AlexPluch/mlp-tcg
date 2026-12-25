@@ -27,7 +27,7 @@ apercu.id = 'apercu';
 apercu.setAttribute('aria-label', 'Carte en grand');
 apercu.innerHTML = `<img alt=""><p class="nom"></p><p class="num"></p><p class="effet"></p>
 <div class="commandes"><button type="button" data-pas="-1" aria-label="Carte précédente">←</button>
-<a target="_blank" rel="noopener">Fiche PonyRec</a>
+<a href="https://ponyrec.net/" target="_blank" rel="noopener">Fiche PonyRec</a>
 <button type="button" data-pas="1" aria-label="Carte suivante">→</button>
 <button type="button" data-fermer>Fermer</button></div>`;
 document.body.append(apercu);

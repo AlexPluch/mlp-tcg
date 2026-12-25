@@ -82,7 +82,8 @@ TITRES = {
     "debuter.html": "Débuter au My Little Pony TCG : première partie pas à pas",
     "aide-de-jeu.html": "Règles du My Little Pony TCG en 2 pages à imprimer",
     "regles.html": "Règles du My Little Pony TCG en français, avec lexique",
-    "faq.html": "FAQ et litiges du My Little Pony TCG",
+    "faq.html": "FAQ My Little Pony TCG : questions de règles et litiges",
+    "a-propos.html": "À propos de Poney TCG : sources et vérifications",
     "meta.html": "Méta My Little Pony TCG : les decks les plus joués",
     "strategie.html": "Decks My Little Pony TCG : les 7 guides et decklists",
     "ecole.html": "Stratégie My Little Pony TCG : 6 leçons avec exercices",
@@ -103,6 +104,7 @@ TITRES = {
 }
 # Description des pages : résultat Google et aperçu quand on colle un lien dans Discord (balises og:)
 DESCRIPTIONS = {
+    "a-propos.html": "D'où viennent les règles, les cartes traduites, les decks et les prix de Poney TCG, comment ils sont vérifiés, et comment signaler une erreur.",
     "index.html": "Le jeu de cartes Mon Petit Poney de Kayou expliqué en français : règles, decks, cartes traduites et conseils d'achat. Gratuit, sans compte.",
     "debuter.html": "Jamais joué au My Little Pony TCG ? Le jeu en 3 phrases, ta première partie pas à pas et quel deck prendre.",
     "aide-de-jeu.html": "Les règles du My Little Pony TCG en 2 pages A4 avec des schémas, à imprimer ou à lire sur téléphone.",
@@ -128,6 +130,40 @@ DESCRIPTIONS = {
     "mentions.html": "Qui édite poneytcg.fr, comment écrire ou proposer du contenu, qui héberge le site et ce que deviennent tes données.",
 }
 
+# La suite du grand titre : le menu dit « Débuter », la page dit à quoi. Le nom court reste dans le menu, le fil d'Ariane et la recherche du site.
+SUITES_TITRE = {
+    "debuter.html": "au My Little Pony TCG", "regles.html": "du My Little Pony TCG, en français", "faq.html": "sur les règles du My Little Pony TCG",
+    "aide-de-jeu.html": "les règles du My Little Pony TCG en 2 pages", "strategie.html": "du My Little Pony TCG", "ecole.html": "pour le My Little Pony TCG",
+    "analyse.html": "pour le My Little Pony TCG", "essai.html": "ta main de départ au My Little Pony TCG", "cartes.html": "du My Little Pony TCG, chapitre 1",
+    "collection.html": "de cartes My Little Pony TCG", "stories-scenes.html": "du My Little Pony TCG", "extensions.html": "du My Little Pony TCG",
+    "starters.html": "où acheter le My Little Pony TCG", "partie.html": "compteur et carnet pour le My Little Pony TCG", "defi.html": "un exercice de My Little Pony TCG par jour",
+    "competition.html": "du My Little Pony TCG", "tournoi.html": "pour le My Little Pony TCG", "videos.html": "sur le My Little Pony TCG", "quiz.html": "le quiz du My Little Pony TCG",
+}
+# « Pour continuer », en bas de page : trois pages utiles après celle-ci, et pourquoi. Les guides de deck renvoient aux autres decks.
+CONTINUER = {
+    "debuter.html": [("regles", "Les règles en détail", "pour vérifier un point pendant la partie"), ("quiz", "Quel poney es-tu ?", "six questions pour choisir ton deck"), ("starters", "Quel starter acheter", "les six boîtes comparées, avec les prix en France")],
+    "regles.html": [("faq", "Questions et litiges", "les cas qui font hésiter en pleine partie"), ("aide-de-jeu", "L'aide de jeu à imprimer", "l'essentiel des règles en 2 pages"), ("ecole", "École de stratégie", "une fois les règles acquises")],
+    "faq.html": [("regles", "Règles et lexique", "tous les mots des cartes traduits"), ("defi", "Le défi du Contact", "s'entraîner sur les Contacts, un peu chaque jour"), ("competition", "Guide des tournois", "se préparer à jouer en boutique")],
+    "aide-de-jeu.html": [("debuter", "Ta première partie, pas à pas", "si tu n'as encore jamais joué"), ("regles", "Règles et lexique", "le détail, avec les numéros officiels"), ("partie", "Compagnon de partie", "les étapes et les Plans suivis sur ton téléphone")],
+    "strategie.html": [("quiz", "Quel poney es-tu ?", "si tu hésites entre deux decks"), ("starters", "Quel starter acheter", "la boîte de départ de chaque poney"), ("analyse", "Analyseur de deck", "vérifier ta propre liste")],
+    "ecole.html": [("defi", "Le défi du Contact", "mettre la leçon sur les Inspo Boost en pratique"), ("strategie", "Les guides de deck", "le plan de jeu de chaque poney"), ("analyse", "Analyseur de deck", "la courbe et les chances de ta liste")],
+    "meta.html": [("strategie", "Les guides de deck", "comment jouer et battre chacun de ces decks"), ("extensions", "Extensions et raretés", "ce qui arrive, et quand"), ("competition", "Guide des tournois", "où en est la scène française")],
+    "analyse.html": [("ecole", "École de stratégie", "comment construire et corriger un deck"), ("essai", "Main d'essai", "tirer des mains de départ"), ("meta", "La méta", "les decks que tu vas croiser")],
+    "essai.html": [("ecole", "École de stratégie", "la leçon sur le mulligan"), ("analyse", "Analyseur de deck", "les chances exactes de ta liste"), ("strategie", "Les guides de deck", "la main de départ idéale de chaque poney")],
+    "cartes.html": [("collection", "Ma collection", "noter les cartes que tu as"), ("stories-scenes", "Histoires et Scènes", "laquelle choisir pour ton deck"), ("regles", "Règles et lexique", "le sens exact des mots des cartes")],
+    "collection.html": [("strategie", "Les guides de deck", "les decks que tu peux viser"), ("cartes", "Les cartes en français", "retrouver un effet"), ("extensions", "Extensions et raretés", "les chances de trouver une carte en booster")],
+    "stories-scenes.html": [("strategie", "Les guides de deck", "l'histoire conseillée pour chaque poney"), ("cartes", "Les cartes en français", "les 257 autres effets"), ("extensions", "Extensions et raretés", "les cartes des prochaines extensions")],
+    "extensions.html": [("cartes-kayou", "Collection ou jeu ?", "reconnaître les boîtes qui se jouent"), ("starters", "Starters et achats", "les prix relevés en France"), ("meta", "La méta", "ce que ces extensions changent aux decks")],
+    "starters.html": [("cartes-kayou", "Collection ou jeu ?", "éviter d'acheter les mauvaises cartes"), ("debuter", "Ta première partie, pas à pas", "dès que la boîte est ouverte"), ("strategie", "Les guides de deck", "faire évoluer ton starter")],
+    "cartes-kayou.html": [("starters", "Quel starter acheter", "les six decks prêts à jouer"), ("debuter", "Débuter", "le jeu en 3 phrases"), ("extensions", "Extensions et raretés", "les codes imprimés sur les cartes")],
+    "partie.html": [("aide-de-jeu", "L'aide de jeu", "les règles en 2 pages, à garder à côté"), ("faq", "Questions et litiges", "un doute pendant la partie"), ("tournoi", "Organisateur de tournoi", "quand vous êtes quatre ou plus")],
+    "defi.html": [("ecole", "École de stratégie", "comprendre pourquoi un Contact est perdu"), ("regles", "Règles et lexique", "le Contact et les Inspo Boost en détail"), ("essai", "Main d'essai", "l'autre exercice : garder ou renvoyer ?")],
+    "competition.html": [("tournoi", "Organisateur de tournoi", "rondes suisses, chrono et classement"), ("faq", "Questions et litiges", "quoi faire en cas d'erreur à table"), ("meta", "La méta", "les decks les plus joués")],
+    "tournoi.html": [("competition", "Guide des tournois", "les règles proposées et la préparation"), ("aide-de-jeu", "L'aide de jeu à imprimer", "pour les joueurs qui débutent"), ("faq", "Questions et litiges", "trancher une erreur de jeu")],
+    "videos.html": [("debuter", "Débuter", "la première partie, à lire cette fois"), ("strategie", "Les guides de deck", "comprendre les decks vus en vidéo"), ("ecole", "École de stratégie", "six leçons avec des exercices")],
+    "quiz.html": [("strategie", "Les guides de deck", "tous les decks, si ton résultat t'étonne"), ("starters", "Quel starter acheter", "la boîte de ton poney et son prix"), ("debuter", "Débuter", "ta première partie, pas à pas")],
+}
+titre_entier = lambda court, fichier: court + (" : " if re.match("les |ta |compteur|un |où ", SUITES_TITRE[fichier]) else " ") + SUITES_TITRE[fichier]
 RARETES = {
     "Common": "#6b6b6b", "Uncommon": "#2e7d32", "Silver Rare": "#546e7a",
     "Sapphire Rare": "#1565c0", "Emerald Rare": "#00796b", "Gold Rare": "#8f5f00",
@@ -298,16 +334,22 @@ def liens_menu(entrees: list, actif: str) -> str:
 
 
 def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
-    """Données structurées : le site sur l'accueil, le fil d'Ariane et l'article ailleurs."""
+    """Données structurées : le site sur l'accueil ; ailleurs, le fil d'Ariane et ce que la page est vraiment (article, outil, liste ou présentation)."""
     if fichier == "index.html":
         objets = [{"@type": "WebSite", "name": NOM_SITE, "alternateName": ["MLP TCG", "My Little Pony TCG en français", "Mon Petit Poney TCG"], "url": SITE, "inLanguage": "fr", "publisher": {"@id": SITE + "#site"}},
                   {"@type": "Organization", "@id": SITE + "#site", "name": NOM_SITE, "url": SITE, "logo": SITE + "icone-512.png", "sameAs": [CHAINE]}]
     else:
         fil = [("Accueil", ""), *([rubrique] if rubrique and rubrique[1] != fichier else []), (titre, fichier)]
+        nature = {"mentions": "WebPage", "a-propos": "AboutPage", "cartes": "CollectionPage", "strategie": "CollectionPage", "videos": "CollectionPage",
+                  "essai": "WebApplication", **{s: "WebApplication" for s, _ in OUTILS}}.get(fichier[:-5], "Article")
+        entier = titre_entier(titre, fichier) if fichier in SUITES_TITRE else titre
+        propre = {"headline": entier} if nature == "Article" else {"name": entier}
+        if nature == "WebApplication":
+            propre |= {"url": SITE + fichier, "applicationCategory": "GameApplication", "operatingSystem": "Tout navigateur", "isAccessibleForFree": True, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
         objets = [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": SITE + f} for i, (n, f) in enumerate(fil, 1)]},
-                  {"@type": "Article", "headline": titre, "description": description, "inLanguage": "fr", "mainEntityOfPage": SITE + fichier, "dateModified": "__DATE_ISO__",
+                  {"@type": nature, **propre, "description": description, "inLanguage": "fr", "mainEntityOfPage": SITE + fichier, "dateModified": "__DATE_ISO__",
                    "image": f"{SITE}apercu-{fichier[6:-5] if fichier.startswith('poney-') else 'site'}.jpg",
-                   "author": {"@type": "Organization", "@id": SITE + "#site", "name": NOM_SITE, "url": SITE, "sameAs": [CHAINE]}, "isPartOf": {"@type": "WebSite", "name": NOM_SITE, "url": SITE}}]
+                   "author": {"@type": "Organization", "@id": SITE + "#site", "name": NOM_SITE, "url": SITE + "a-propos.html", "sameAs": [CHAINE]}, "isPartOf": {"@type": "WebSite", "name": NOM_SITE, "url": SITE}}]
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": objets}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
@@ -360,7 +402,7 @@ def ancrer(corps: str) -> str:
 class Passages(html.parser.HTMLParser):
     """Découpe le <main> d'une page à chaque titre : [ancre, titre, texte]. Les cartes de la page Cartes sont lues à part."""
     SAUTER = {"script", "style", "svg", "noscript", "select", "button", "nav", "form", "video"}
-    CLASSES = {"sommaire", "resultat", "exercice", "chemins", "tuiles", "groupe-cartes"}
+    CLASSES = {"sommaire", "resultat", "exercice", "chemins", "tuiles", "groupe-cartes", "continuer"}
     SEULES = {"img", "br", "input", "hr", "link", "meta", "source", "wbr", "path", "circle", "rect", "line", "ellipse", "use", "polygon", "stop"}
 
     def __init__(self):
@@ -413,6 +455,8 @@ def index_recherche(pages: dict, cartes: list) -> str:
         lecteur.feed(contenu)
         if not lecteur.passages:
             sys.exit(f"Recherche : aucun titre dans {f}")
+        if court := re.search(r'<h1 data-court="([^"]*)"', contenu):  # les résultats gardent le nom court de la page
+            lecteur.passages[0][1] = html.unescape(court[1])
         liste.append([f, net(lecteur.passages[0][1])])
         passages += [[len(liste) - 1, a, net(t), net(x)] for a, t, x in lecteur.passages if net(x) or not a]
     index = {"pages": liste, "passages": passages, "cartes": [[c["nom"], c["num"], str(c["cout_insp"]), c["effet"] or "Sans effet"] for c in cartes]}
@@ -426,6 +470,10 @@ LOUPE = ('<button type="button" class="loupe" aria-label="Chercher dans le site"
 
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
+    if actif in SUITES_TITRE:
+        corps = re.sub(r"<h1>(.*?)</h1>", lambda m: f'<h1 data-court="{m[1]}">{titre_entier(m[1], actif).removesuffix(SUITES_TITRE[actif])}<span class="suite">{e(SUITES_TITRE[actif])}</span></h1>', corps, count=1)
+    if actif in CONTINUER:
+        corps += ('\n<section class="continuer"><h2>Pour continuer</h2><ul>' + "".join(f'<li><a href="{f}.html">{e(n)}</a> <span>{e(x)}</span></li>' for f, n, x in CONTINUER[actif]) + "</ul></section>")
     corps = lier_cartes(ancrer(corps))
     corps = re.sub(r"<h([123])\b[^>]*>.*?</h\1>", lambda m: re.sub(r" (?=[:;?!»])|(?<=«) ", "&nbsp;", m[0]), corps)   # un titre ne se coupe pas avant « : »
     menus = MENU + ([COIN.MENU] if COIN else [])
@@ -477,7 +525,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 </main>
 <footer>Mis à jour le __DATE_FR__ · Site de fan, non officiel. My Little Pony © Hasbro ; jeu de cartes © Kayou.
 Visuels affichés depuis <a href="https://ponyrec.net/">PonyRec</a>, textes vérifiés sur le
-<a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="{CHAINE}">Notre chaîne YouTube</a>. <a href="mentions.html#ecrire-et-proposer-du-contenu">Écrire et proposer du contenu</a>. <a href="mentions.html">Mentions légales</a></footer>
+<a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a>. <a href="a-propos.html">Sources et vérifications</a>. <a href="{CHAINE}">Notre chaîne YouTube</a>. <a href="mentions.html#ecrire-et-proposer-du-contenu">Écrire et proposer du contenu</a>. <a href="mentions.html">Mentions légales</a></footer>
 </body></html>
 """
 
@@ -515,7 +563,7 @@ apercu.id = 'apercu';
 apercu.setAttribute('aria-label', 'Carte en grand');
 apercu.innerHTML = `<img alt=""><p class="nom"></p><p class="num"></p><p class="effet"></p>
 <div class="commandes"><button type="button" data-pas="-1" aria-label="Carte précédente">←</button>
-<a target="_blank" rel="noopener">Fiche PonyRec</a>
+<a href="https://ponyrec.net/" target="_blank" rel="noopener">Fiche PonyRec</a>
 <button type="button" data-pas="1" aria-label="Carte suivante">→</button>
 <button type="button" data-fermer>Fermer</button></div>`;
 document.body.append(apercu);
@@ -963,7 +1011,7 @@ def chiffres(cartes: list) -> list:
     return [n, moyenne(1), moyenne(2), compte(r"[Rr]etire (un|tous)"), compte(r"[Pp]ioche|prends "), f"{main_jouable(cartes)} %"]
 
 
-def page_poney(slug: str, v: dict, images: dict, extensions: list) -> str:
+def page_poney(slug: str, v: dict, images: dict, extensions: list, poneys: dict) -> str:
     md = fiche_poney(slug)
     intro, suite = md.split("\n## ", 1)
     cartes = {c["num"]: c for c in v["cartes"]}
@@ -989,6 +1037,8 @@ def page_poney(slug: str, v: dict, images: dict, extensions: list) -> str:
             corps.append(f'<details open><summary>{titre} ({sum(c["qte"] for c in cs)})</summary>{grille(cs, images, details=True, classe="grille deck")}</details>')
     corps.append(f'<details open><summary>Main Character, Scènes et Story</summary>{grille(de_type("mc") + de_type("scene"), images, details=True, classe="grille deck")}'
                  f'{grille([{k: x for k, x in c.items() if k != "qte"} for c in de_type("story")], images, details=True, classe="grille paysage")}</details>')
+    autres_decks = "".join(f'<li><a href="poney-{s}.html">{symbole(s)}Deck {e(x["nom"])}</a></li>' for s, x in poneys.items() if s != slug)
+    corps.append(f'<section class="continuer"><h2>Les autres decks</h2><p>Connaître un deck, c\'est aussi savoir le battre : chaque guide a sa partie « Comment la battre ». Pour voir lesquels tu croiseras, lis <a href="meta.html">la méta</a>.</p><ul class="decks">{autres_decks}</ul></section>')
     return "\n".join(corps)
 
 
@@ -1224,6 +1274,25 @@ def resultats_quiz() -> str:
                    f'<p><a class="bouton" href="poney-{s}.html">Lire le guide de ce deck</a></p></article>' for s, n in noms.items())
 
 
+def page_a_propos() -> str:
+    """Qui publie, d'où viennent les informations et comment elles sont vérifiées. À revoir si une source ou une méthode change."""
+    return f"""<h1>À propos de {NOM_SITE}</h1>
+<p class="sous">Un guide gratuit et non officiel, en français, pour le jeu de cartes My Little Pony de Kayou. Voici d'où viennent les informations, et ce qui reste une opinion.</p>
+<h2>Pourquoi ce site</h2>
+<p>Dans les boutiques françaises, je n'ai trouvé que des boîtes en anglais. Ce site sert à jouer quand même : comprendre les règles, lire ses cartes, choisir un deck et trouver des adversaires.</p>
+<h2>D'où viennent les informations</h2>
+<ul><li><strong>Les règles</strong> suivent le règlement officiel de Kayou, version 1.3.0. Les numéros entre parenthèses y renvoient, pour que tu puisses vérifier.</li>
+<li><strong>Les effets des cartes</strong> sont traduits à partir des cartes anglaises, contrôlées sur le <a href="https://kayoumylittleponycardgame.miraheze.org/">wiki fan</a> ou sur <a href="https://ponyrec.net/">PonyRec</a>. Ce ne sont pas des traductions officielles : en cas de doute, la carte anglaise l'emporte.</li>
+<li><strong>Les listes de tournoi</strong> viennent de <a href="https://dreamtcg.vercel.app/topdecks/">DreamTCG</a>. Chaque guide donne le joueur, la place, le tournoi et la date.</li>
+<li><strong>Les prix</strong> sont relevés à la main dans les boutiques, à la date indiquée sur <a href="starters.html#les-prix-releves">la page des starters</a>.</li></ul>
+<h2>Ce qui est une analyse</h2>
+<p>Les conseils de jeu sont tirés des textes des cartes, des règles et de calculs de probabilités. Quand un conseil n'a pas encore été testé en partie, la page le dit. Le classement des decks en France est une <a href="meta.html">estimation</a>, faute de résultats français publiés.</p>
+<h2>Une erreur ?</h2>
+<p>Écris à <a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a> avec le lien de la page et, si possible, la règle ou la carte concernée. La date en bas de chaque page change seulement quand son texte change.</p>
+<h2>Indépendance</h2>
+<p>Le site n'est lié ni à Hasbro ni à Kayou. Il n'affiche pas de publicité, ne vend rien et ne touche rien sur les achats faits dans les boutiques citées. Le reste est dans les <a href="mentions.html">mentions légales</a>.</p>"""
+
+
 def page_outil(slug: str, titre: str, donnees: dict | None = None) -> str:
     js = (ASSETS / f"outil-{slug}.js").read_text(encoding="utf-8")
     bloc = f'<script type="application/json" id="donnees">{json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")}</script>\n' if donnees else ""
@@ -1429,7 +1498,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     # Les vidéos ne sont pas copiées dans le site privé, qui lit celles de docs/
     mini = [{**m, "fichier": ("../../docs/" if coin else "") + m["fichier"]} for m in d["mini"]]
     for f, titre, corps in [("strategie.html", "Les guides de deck", page_strategie(poneys)),
-                            ("cartes.html", "Les cartes en français", page_cartes(cartes_1)), ("mentions.html", "Mentions légales", page_mentions()),
+                            ("cartes.html", "Les cartes en français", page_cartes(cartes_1)), ("mentions.html", "Mentions légales", page_mentions()), ("a-propos.html", "À propos", page_a_propos()),
                             ("videos.html", "Vidéos et ressources", page_videos(d["videos"], poneys, mini)),
                             *((f"{s}.html", n, page_outil(s, n, donnees_analyse(cartes_1, d["stories"], poneys, references, extensions) if s == "analyse" else
                                                                       donnees_collection(cartes_1, d["stories"], d["starters"]) if s == "collection" else None)) for s, n in OUTILS),
@@ -1437,7 +1506,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
                             ("aide-de-jeu.html", "Aide de jeu", page_aide())]:
         pages[f] = page(titre, f, corps, maj)
     for slug, v in poneys.items():
-        pages[f"poney-{slug}.html"] = page(f'Deck {v["nom"]}', f"poney-{slug}.html", page_poney(slug, v, images, extensions), maj,
+        pages[f"poney-{slug}.html"] = page(f'Deck {v["nom"]}', f"poney-{slug}.html", page_poney(slug, v, images, extensions, poneys), maj,
                                            f'Deck {v["nom"]} au My Little Pony TCG : main de départ, déroulé, erreurs, comment le battre, liste de tournoi'
                                            + (" et version chapitre 1." if slug in CHAPITRE_1 else "."), f'Deck {v["nom"]} : guide et decklist – My Little Pony TCG')
     blocs = {**blocs_meta(d["meta"], poneys), **blocs_cartes({c["num"]: c for c in cartes_1}, d["starters"], d["stories"], poneys, images),
