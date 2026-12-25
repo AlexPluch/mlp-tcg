@@ -1287,6 +1287,8 @@ def page_a_propos() -> str:
 <li><strong>Les prix</strong> sont relevés à la main dans les boutiques, à la date indiquée sur <a href="starters.html#les-prix-releves">la page des starters</a>.</li></ul>
 <h2>Ce qui est une analyse</h2>
 <p>Les conseils de jeu sont tirés des textes des cartes, des règles et de calculs de probabilités. Quand un conseil n'a pas encore été testé en partie, la page le dit. Le classement des decks en France est une <a href="meta.html">estimation</a>, faute de résultats français publiés.</p>
+<h2>L'aide d'une IA</h2>
+<p>Ce site est fait avec l'aide d'une intelligence artificielle, Claude. Elle sert à écrire les textes, à traduire les cartes, à dessiner les illustrations et à programmer les outils. C'est ce qui permet de tenir un guide aussi complet, gratuitement. Une IA peut se tromper : c'est pour ça que les pages citent leurs sources, et que les signalements d'erreur sont précieux.</p>
 <h2>Une erreur ?</h2>
 <p>Écris à <a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a> avec le lien de la page et, si possible, la règle ou la carte concernée. La date en bas de chaque page change seulement quand son texte change.</p>
 <h2>Indépendance</h2>
