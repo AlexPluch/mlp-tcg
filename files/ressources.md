@@ -16,6 +16,7 @@
 
 | Ressource | Ce qu'on y trouve |
 |---|---|
+| Application officielle : [Android](https://play.google.com/store/apps/details?id=com.kayou110.ponygame), [iPhone](https://apps.apple.com/us/app/my-little-pony-card-game/id6755383200) | Celle de Kayou, gratuite, en anglais : catalogue de cartes, construction de decks, actualités et inscription aux événements. Des avis signalent des pannes et des cartes manquantes |
 | [DreamTCG](https://dreamtcg.vercel.app/) | Outil fan gratuit (thaï / anglais) : deck builder, bibliothèque de cartes, simulateur contre une IA, ouverture de boosters virtuels, wishlist, règles |
 | [DreamTCG – Top Decks](https://dreamtcg.vercel.app/topdecks/) | Decklists du top 4 à 8 des tournois thaïlandais (juillet → décembre 2026), avec bouton « Open in Deck Builder » |
 | [DreamTCG – Meta](https://dreamtcg.vercel.app/meta/) | Cartes les plus jouées par saison |
