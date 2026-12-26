@@ -1,0 +1,254 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Vidéo longue : apprendre à jouer</title>
+<!-- Scène de tuto_video.py (1920 × 1080). render(t) dessine l'image à la seconde t ; PLAN donne la durée, les chapitres et les repères de la musique.
+     Une ligne de texte = un appel à dit() : sa durée vient du temps de lecture. Chaque règle est vérifiée dans le règlement v1.3.0 (numéro en commentaire). -->
+<style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1920" height="1080"></canvas>
+<script>const W = 1920, H = 1080; let g = document.getElementById('c').getContext('2d', { willReadFrequently: true });</script>
+<script src="dessins.js"></script>
+<script>
+const SITE = new URLSearchParams(location.search).get('site') || 'poneytcg.fr';
+const MOI = '#d8438c', LUI = '#2f7fc4', ENCRE = '#4a2360';
+const PONEYS = [['#ffe0c4', ['#35b8ad', '#ff8f7a', '#ffd66e']], ['#d9c8f5', ['#5b3fa0', '#e56fa6', '#8f7be0']], ['#cdeac0', ['#e5842e', '#ffd66e', '#c2571a']], ['#cfe6fb', ['#3f6fc4', '#fff', '#8ec9f2']], ['#ffd3e2', ['#c2408a', '#ff9ec4', '#fff']]];
+
+// ---------- Ce qui bouge : chaque objet garde la liste de ses mouvements, son état se calcule pour n'importe quel t ----------
+const G = c => { g = c; };
+let maintenant = 0, T = 0, choses = [], bulles = [], cadres = [], chocs = [], cams = [], etapes = [], chapitres = [];
+const PLAN = { coupes: [], coups: [], eclats: [], calme: [] };
+class Chose {
+  constructor(type, p, o = {}) { Object.assign(this, { type, o, t0: T, t1: 1e9, base: { x: 0, y: 0, e: 1, r: 0, face: 1, a: 1, plus: 0, ...p }, va_: [] }); choses.push(this); }
+  va(t, p, d = .7) { this.va_.push([t, d, p]); return this; }
+  etat(t) { const s = { ...this.base }; for (const [a, d, p] of this.va_) { if (t < a) continue; const k = doux(prog(t, a, d)); for (const c in p) s[c] = mix(s[c], p[c], k); if (k < 1 && ('x' in p || 'y' in p)) s.saut = Math.sin(PI * k); } return s; }
+}
+const cam = (t, x, y, z, d = 1.1) => cams.push([t, d, { x, y, z }]);
+function camera(t) { const s = { x: 0, y: 170, z: .48 }; for (const [a, d, p] of cams) if (t >= a) { const k = doux(prog(t, a, d)); for (const c in p) s[c] = mix(s[c], p[c], k); } return s; }
+const bulle = (t0, t1, s, x, y, c = ENCRE, o = {}) => bulles.push({ t0, t1, s, x, y, c, ...o });
+const cadre = (t0, t1, x, y, w, h, c = '#ffb400') => cadres.push({ t0, t1, x, y, w, h, c });
+const choc = (t, x, y) => { chocs.push([t, x, y]); PLAN.coups.push(t); };
+
+// ---------- La table, en coordonnées fixes ; la caméra se déplace dessus ----------
+const X = [-340, 0, 340], EX = [-480, -160, 160, 480], Y = { luiHist: -510, lui: -170, moi: 170, moiHist: 510, scenes: 850, main: 1190 }, DECK = [820, Y.scenes], SDECK = [-820, Y.scenes], DEF = [820, Y.moiHist], DEFLUI = [820, Y.luiHist];
+const xs = i => -560 + 215 * i;
+function dos(c) { boite(-110, -152, 220, 304, 26, '#fff'); boite(-96, -138, 192, 276, 18, c); g.globalAlpha *= .9; ARC.forEach((k, i) => { g.strokeStyle = k; g.lineWidth = 11; g.beginPath(); g.arc(0, 40, 78 - i * 11, PI, TAU); g.stroke(); }); etoile(0, 70, 22, '#fff6d8'); }
+function chiffre(s, x, y, t, c = '#fff', al = 'center') { g.font = `700 ${t}px ${POLICE}`; g.fillStyle = c; g.textAlign = al; g.textBaseline = 'middle'; g.fillText(s, x, y + t * .1); }
+const FACES = {
+  perso(o, s) { const [robe, crins] = PONEYS[o.p || 0]; boite(-110, -152, 220, 304, 26, o.camp || MOI); g.fillStyle = degrade(-140, 40, '#bfe3ff', '#fff3d6'); g.beginPath(); g.roundRect(-98, -140, 196, 172, 16); g.fill();
+    g.save(); g.beginPath(); g.roundRect(-98, -140, 196, 172, 16); g.clip(); rond(0, 120, 130, '#a5dcc4'); poney(14, -22, .37, .12, robe, crins); g.restore();
+    boite(-98, 36, 196, 104, 16, '#fff'); boite(-98, 36, 196, 34, 10, '#f3e3fb'); chiffre(o.nom || 'Personnage', 0, 53, 25, ENCRE);
+    if (o.effet) { g.font = `700 17px ${POLICE}`; const l = g.measureText(o.mot).width; boite(-90, 78, l + 14, 24, 8, '#c2408a'); chiffre(o.mot, -83, 90, 17, '#fff', 'left'); chiffre(o.effet, -88, 118, 16, ENCRE, 'left'); } else for (let i = 0; i < 2; i++) boite(-84, 86 + i * 20, 100 - i * 26, 9, 5, '#dccbe8');
+    g.fillStyle = '#4a2360'; g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(-78 + 37 * Math.cos(i * PI / 3 + PI / 6), -118 + 37 * Math.sin(i * PI / 3 + PI / 6)); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 7; g.strokeStyle = '#fff'; g.stroke(); g.fill(); chiffre(o.cout, -78, -118, 46);
+    const n = o.insp + Math.round(s.plus); rond(72, 112, 50, '#fff'); rond(72, 112, 43, s.plus > .5 ? '#2f9e62' : '#ffc93c'); chiffre(n, 72, 112, 64, s.plus > .5 ? '#fff' : ENCRE); },
+  scene() { boite(-110, -152, 220, 304, 26, '#2f9e62'); g.fillStyle = degrade(-138, 138, '#bdeaf6', '#e9f7d8'); g.beginPath(); g.roundRect(-96, -138, 192, 276, 18); g.fill(); g.save(); g.beginPath(); g.roundRect(-96, -138, 192, 276, 18); g.clip(); rond(56, -84, 28, '#ffe07a'); rond(-50, 190, 150, '#7fcfa6'); rond(80, 210, 150, '#5fbf90'); chateau(0, 62, .34, 0); g.restore(); boite(-62, 84, 124, 46, 20, '#fff'); chiffre('+1', 0, 107, 40, '#1f7a49'); },
+  evt() { boite(-110, -152, 220, 304, 26, '#e5842e'); boite(-96, -138, 192, 276, 18, '#fff0dc'); etoile(0, -30, 62, '#ffb400', .1); chiffre('Événement', 0, 96, 33, '#8a4300'); },
+  objet() { boite(-110, -152, 220, 304, 26, '#17867d'); boite(-96, -138, 192, 276, 18, '#dcf5f1'); place(0, -24, .5, 0, () => SYMBOLES.cadeau(1)); chiffre('Objet', 0, 96, 38, '#0d5a54'); },
+  histoire(o) { boite(-110, -152, 220, 304, 26, o.camp || MOI); boite(-96, -138, 192, 276, 18, '#fff7fb'); rond(0, -10, 74, o.camp || MOI); chiffre(['I', 'II', 'III', 'IV'][o.n], 0, -10, 78); if (o.n === 3) etoile(0, 102, 24, '#ffb400'); },
+};
+// Une carte ne se dessine qu'une fois par taille : ensuite c'est une image recopiée, dix fois plus rapide
+const images = {};
+function image(c, s) {
+  const e = s.e * camera(maintenant).z * 1.06 > 1.15 ? 2.5 : 1.2, vu = s.face > .5, cle = [e, vu, c.type, vu ? JSON.stringify(c.o) + Math.round(s.plus) : c.o.camp].join();
+  if (!images[cle]) { const k = document.createElement('canvas'), vrai = g; k.width = 300 * e; k.height = 380 * e; G(k.getContext('2d', { willReadFrequently: true })); g.scale(e, e); g.translate(150, 190); g.save(); g.shadowColor = '#4a1f6655'; g.shadowBlur = 16 * e; g.shadowOffsetY = 8 * e; boite(-108, -150, 216, 300, 26, '#fff'); g.restore();
+    if (vu) FACES[c.type](c.o, { plus: Math.round(s.plus) }); else dos(c.type === 'scene' ? DOS.scene : c.o.camp || MOI); G(vrai); images[cle] = k; }
+  g.drawImage(images[cle], -150, -190, 300, 380);
+}
+const DOS = { perso: 1, scene: '#5fae86' };
+function dessine(c, t) {
+  if (t < c.t0 || t >= c.t1) return; const s = c.etat(t); if (s.a < .01 || s.e < .01) return;
+  place(s.x, s.y - (s.saut || 0) * 26, s.e * (1 + .06 * (s.saut || 0)), s.r, () => {
+    if (c.type === 'pion') { g.shadowColor = '#4a1f6688'; g.shadowBlur = 20; rond(0, 0, 84, '#fff'); g.shadowColor = 'transparent'; rond(0, 0, 74, c.o.camp || MOI); g.save(); g.beginPath(); g.arc(0, 0, 74, 0, TAU); g.clip(); poney(-84, 92, .56, .12, ...PONEYS[c.o.p || 0]); g.restore(); return; }
+    const f = Math.abs(2 * s.face - 1); g.scale(Math.max(.02, f), 1); image(c, s);
+  }, borne(s.a));
+}
+// zones de la table, dessinées sous les cartes
+let zones = [];
+const zone = (t0, x, y, s, w = 232, h = 316, c = '#ffffff') => zones.push({ t0, t1: 1e9, x, y, s, w, h, c });
+function table(o = {}) {
+  const z = (...a) => zone(T, ...a);
+  X.forEach((x, i) => { z(x, Y.moi, ['Gauche', 'Milieu', 'Droite'][i]); z(x, Y.lui, ''); });
+  if (!o.court) { z(...DECK, 'Main Deck'); z(...SDECK, 'Scene Deck'); z(...DEF, 'Défausse'); z(...DEFLUI, 'Défausse'); }
+}
+const histoire = (camp, y, o = {}) => EX.map((x, n) => new Chose('histoire', { x, y, ...o }, { n, camp }));
+const plans = (camp, y, liste = [0, 1, 2, 3]) => liste.map(n => new Chose('perso', { x: EX[n] + 26, y: y + (y < 0 ? -34 : 34), e: .8, face: 0 }, { camp, cout: 2, insp: 4, p: n + 1, n }));
+
+// ---------- Le déroulé ----------
+let chap = null;
+function chapitre(nom, sous, c) {   // carton de titre : 3 s, sur un premier temps
+  for (const l of [choses, bulles, cadres, zones]) l.forEach(x => { x.t1 = Math.min(x.t1, T); }); chap = { t: T, nom, sous, c }; chapitres.push(chap); PLAN.coupes.push(T); T += 3; chap.fin = T; PLAN.coupes.push(T); cams.push([T - .01, .001, { x: 0, y: 170, z: .48 }]);
+}
+function dit(s, f, min = 4.5) {   // une phrase à l'écran ; f(t0, t1) règle ce qui bouge pendant ce temps
+  s = s.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=[a-zA-ZÉé])/g, '$1\u00a0'); const lu = s.replace(/\*/g, '').length / 16 + 1.4, d = Math.ceil(Math.max(min, lu) / 1.5) * 1.5, t0 = T; etapes.push({ t0, t1: T + d, s, c: chap ? chap.c : MOI }); if (f) f(t0, t0 + d); T += d;
+}
+const P = (x, y, o, p = {}) => new Chose('perso', { x, y, ...p }, o);
+
+T = 7;   // l'ouverture occupe 0 à 7 s
+{ chapitre('Le but du jeu', 'Arriver le premier au bout de ton histoire', '#c2408a');
+  let hm, hl, pl, pion;
+  dit('Chaque joueur raconte une *histoire en 4 étapes*.', t => { cam(t - .01, 0, 510, .82, .001); hm = histoire(MOI, 510, { e: 0 }); hm.forEach((c, i) => c.va(t + .4 + i * .3, { e: 1 }, .5)); });
+  dit('Ton personnage principal avance d\'étape en étape. *Le premier à l\'étape IV gagne* la partie.', t => { pion = new Chose('pion', { x: -800, y: 510, e: 0 }); pion.va(t + .2, { e: 1 }, .4); [0, 1, 2, 3].forEach(i => pion.va(t + 1.5 + i * .85, { x: EX[i], y: 455 }, .7)); choc(t + 4.8, EX[3], 455); }, 7.5);   // 104.1
+  dit('Mais la route est barrée : l\'adversaire a une carte cachée sur chaque étape. Ce sont ses *Plans*.', t => { pion.va(t, { x: -800, y: 510 }, .8); cam(t, 0, 0, .56); hl = histoire(LUI, -510, { e: 0 }); hl.forEach((c, i) => c.va(t + .5 + i * .15, { e: 1 }, .5)); pl = plans(LUI, -510); pl.forEach((c, i) => { c.base.e = 0; c.va(t + 1.4 + i * .3, { e: .8 }, .4); }); bulle(t + 3, t + 99, 'son histoire', -790, -510, LUI); bulle(t + 3, t + 99, 'ton histoire', 790, 510, MOI); });   // 404.4
+  dit('Son Plan sur l\'étape I t\'empêche d\'aller à l\'étape I. Et ainsi de suite, jusqu\'à l\'étape IV.', (t, u) => { EX.forEach((x, i) => { cadre(t + .6 + i * 1.2, t + 1.7 + i * 1.2, x, -520, 280, 380); cadre(t + .6 + i * 1.2, t + 1.7 + i * 1.2, x, 510, 260, 340); }); }, 6);
+  dit('Il te faut donc *8 actions* : 4 pour retirer ses Plans, 4 pour avancer. Certaines cartes vont plus vite.', t => { pl.forEach((c, i) => c.va(t + 1 + i * .5, { a: 0, y: -760 }, .5)); [0, 1, 2, 3].forEach(i => { bulle(t + 1.2 + i * .5, t + 99, `${i + 1}`, EX[i], -250, LUI, { gros: 1 }); pion.va(t + 3.3 + i * .6, { x: EX[i], y: 455 }, .5); bulle(t + 3.6 + i * .6, t + 99, `${i + 5}`, EX[i], 250, MOI, { gros: 1 }); }); }, 7.5);
+  dit('Autre façon de gagner, plus rare : l\'adversaire doit piocher, mais son *deck est vide*.');   // 104.2
+}
+{ chapitre('Ton deck', '70 cartes, déjà prêtes dans un starter', '#6a3aa8');
+  dit('Un *starter* est un deck prêt à jouer : 70 cartes, un tapis en papier et les règles.', (t, u) => { cam(t - .01, 0, 0, .9, .001); const b = [-400, -200, 0, 200, 400]; b.forEach((x, i) => { const c = new Chose(['perso', 'evt', 'objet', 'scene', 'histoire'][i], { x: 0, y: 700, e: .9, r: 0 }, { cout: 2, insp: 4, p: 0, n: 0 }); c.va(t + .3 + i * .15, { x: x * 1.05, y: -20 + Math.abs(i - 2) * 22, r: (i - 2) * .08 }, .7); c.t1 = u; }); }, 7.5);
+  let l;
+  dit('*Main Deck, 50 cartes* : des Personnages, des Événements et des Objets. C\'est là que tu pioches.', (t, u) => { l = [P(-520, 0, { cout: 2, insp: 4, p: 0 }, { e: 0 }), new Chose('evt', { x: 0, y: 0, e: 0 }), new Chose('objet', { x: 520, y: 0, e: 0 })]; l.forEach((c, i) => { c.t0 = t; c.va(t + .2 + i * .5, { e: 1.25 }, .5); }); [['il se bat pour toi', -520], ['un effet immédiat', 0], ['posé sur un personnage', 520]].forEach(([s, x], i) => bulle(t + .7 + i * .5, u, s, x, 270, [MOI, '#9a4a00', '#0d5a54'][i])); }, 7.5);
+  dit('*Scene Deck, 15 cartes* : ton énergie. Tu inclines des Scènes pour payer tes cartes.', (t, u) => { l.forEach(c => c.va(t, { y: 900, a: 0 }, .5)); bulles.forEach(b => { if (b.t0 < t) b.t1 = Math.min(b.t1, t); }); for (let i = 0; i < 4; i++) { const c = new Chose('scene', { x: -600 + i * 400, y: 0, e: 0 }); c.t0 = t; c.va(t + .4 + i * .15, { e: 1.1 }, .5); if (i < 2) c.va(t + 2.8 + i * .4, { r: PI / 2 }, .5); c.va(u - .3, { a: 0 }, .3); } bulle(t + 3.6, u - .2, 'inclinées : c\'est payé', -400, 260, '#1f7a49'); }, 6);
+  dit('Enfin, *4 cartes d\'histoire* et *1 personnage principal*. Il ne se bat pas : c\'est ton pion.', t => { cam(t, 0, 0, .8); const h = histoire(MOI, 0, { e: 0 }); h.forEach((c, i) => { c.t0 = t; c.va(t + .4 + i * .2, { e: 1.05 }, .5); }); const p = new Chose('pion', { x: -830, y: 0, e: 0 }); p.t0 = t; p.va(t + 1.6, { e: 1.2 }, .5); });
+}
+{ chapitre('Lire une carte', 'Trois choses à regarder', '#1668a8');
+  let c; const D = { cout: 2, insp: 4, p: 0, nom: 'Un poney', mot: 'Appear', effet: 'pioche 1 carte' };
+  dit('Les cartes sont en anglais, mais *trois repères* suffisent pour jouer.', t => { cam(t - .01, 0, 0, .95, .001); c = P(0, 0, D, { e: 0 }); c.va(t + .2, { e: 2.4 }, .7); });
+  dit('En haut à gauche, dans l\'hexagone : le *coût*. Ici, tu inclines 2 Scènes.', (t, u) => { cadre(t + .3, u, -187, -283, 215, 215); for (let i = 0; i < 2; i++) { const s = new Chose('scene', { x: -830 + i * 300, y: -160, e: 0 }); s.va(t + .8 + i * .2, { e: .9 }, .4).va(t + 2.2 + i * .3, { r: PI / 2 }, .5); s.t1 = u; } });
+  dit('En bas à droite : l\'*Inspiration*. C\'est sa force quand il fait face à un adversaire.', (t, u) => { cadre(t + .3, u, 173, 269, 245, 245); bulle(t + .8, u, 'Inspiration : 4', 620, 270, '#8a5a00'); });
+  dit('Au milieu : l\'*effet*. Le premier mot dit quand il se déclenche.', (t, u) => { cadre(t + .3, u, -88, 236, 290, 150); bulle(t + 1, u, 'Appear : quand il arrive en jeu', -640, 100, '#a92066'); bulle(t + 2.2, u, 'Farewell : quand il s\'en va', 640, 100, '#a92066'); }, 7.5);
+  dit('Dans les exemples, « *2/4* » veut dire : coût 2, Inspiration 4.', (t, u) => { cadre(t + .5, u, -187, -283, 215, 215); cadre(t + 1.2, u, 173, 269, 245, 245); bulle(t + .8, u, '2 / 4', 620, 0, ENCRE, { gros: 1 }); });
+}
+let deckM, deckS;
+const pioches = () => { deckM = [0, 1, 2].map(i => P(DECK[0] - i * 5, DECK[1] - i * 5, { cout: 1, insp: 1 }, { face: 0 })); deckS = [0, 1, 2].map(i => new Chose('scene', { x: SDECK[0] - i * 5, y: SDECK[1] - i * 5, face: 0 })); };
+{ chapitre('La mise en place', 'Tout poser en une minute', '#b8560b');
+  let main, pion; table(); 
+  dit('Mélange tes *deux decks*, chacun de son côté, et l\'adversaire les coupe.', t => { cam(t - .01, 0, 680, .72, .001); pioches(); [...deckM, ...deckS].forEach((c, i) => { c.base.e = 0; c.va(t + .3 + i * .08, { e: 1 }, .4).va(t + 1.4 + i * .1, { r: .16 * (i % 2 ? 1 : -1) }, .3).va(t + 1.9 + i * .1, { r: 0 }, .3); }); });   // 103.1
+  dit('Pose ton personnage principal, puis ton histoire, *de I à IV*.', t => { pion = new Chose('pion', { x: -820, y: 510, e: 0 }); pion.va(t + .3, { e: 1 }, .4); histoire(MOI, 510, { e: 0 }).forEach((c, i) => c.va(t + .8 + i * .3, { e: 1 }, .4)); });
+  dit('Tirez au sort le premier joueur, puis pioche *5 cartes*.', t => { cam(t + .3, 0, 860, .72); main = [0, 1, 2, 3, 4].map(i => { const c = P(DECK[0], DECK[1], { cout: [2, 6, 1, 5, 3][i], insp: [4, 8, 2, 7, 5][i], p: i }, { face: 0, a: 0 }); c.va(t + 1.4 + i * .25, { a: 1 }, .05).va(t + 1.45 + i * .25, { x: -480 + i * 240, y: 1200, face: 1 }, .7); return c; }); });
+  dit('Elle ne te plaît pas ? *Une seule fois*, remets toute ta main sous ton deck et repioche 5 cartes.', t => { main.forEach((c, i) => c.va(t + 2 + i * .1, { x: DECK[0], y: DECK[1], face: 0 }, .7).va(t + 2.8 + i * .1, { a: 0 }, .05)); main = [0, 1, 2, 3, 4].map(i => { const c = P(DECK[0], DECK[1], { cout: [1, 2, 3, 2, 4][i], insp: [2, 4, 5, 3, 6][i], p: 4 - i }, { face: 0, a: 0 }); c.va(t + 4 + i * .2, { a: 1 }, .05).va(t + 4.05 + i * .2, { x: -480 + i * 240, y: 1200, face: 1 }, .7); return c; }); }, 7.5);   // 103.4.1
+  dit('Pose les 4 cartes du dessus de ton deck, *face cachée*, sur ton histoire. Ce sont tes Plans !', t => { cam(t + .2, 0, 680, .72); EX.forEach((x, i) => P(DECK[0], DECK[1], { cout: 1, insp: 1 }, { face: 0, a: 0 }).va(t + 1.2 + i * .35, { a: 1 }, .05).va(t + 1.25 + i * .35, { x: x + 26, y: 544, e: .8 }, .7)); });
+  dit('Personne ne les regarde, *pas même toi*. Ils barrent la route de ton adversaire.', (t, u) => cadre(t + .4, u, 26, 530, 1290, 400));   // 304.3
+  dit('Dernier geste : *une Scène*. Face cachée si tu commences, face visible si tu joues en second.', t => { const s = new Chose('scene', { x: SDECK[0], y: SDECK[1], face: 0, a: 0 }); s.va(t + .8, { a: 1 }, .05).va(t + .85, { x: xs(0) + 40, e: .72 }, .7); bulle(t + 1.6, t + 4, 'premier joueur', -230, 850, '#1f7a49'); s.va(t + 4, { face: 1 }, .6); bulle(t + 4.2, t + 9, 'second joueur', -230, 850, '#1f7a49'); }, 7.5);   // 103.6
+}
+{ chapitre('Ton tour', 'Quatre phases, toujours dans le même ordre', '#1f7a49');
+  let sc, perso; table(); pioches();
+  dit('Un tour a *4 phases* : Starting, Main, Contact et End.', (t, u) => { histoire(MOI, 510); plans(MOI, 510); histoire(LUI, -510); plans(LUI, -510); new Chose('pion', { x: -820, y: 510 }); P(X[2], Y.lui, { cout: 2, insp: 3, p: 3, camp: LUI }); sc = [0, 1].map(i => new Chose('scene', { x: xs(i), y: 850, e: .72, r: PI / 2 })); ['1. Starting', '2. Main', '3. Contact', '4. End'].forEach((s, i) => bulle(t + .5 + i * .6, u, s, -690 + i * 460, 170, ['#1668a8', '#c2408a', '#b8560b', '#6a3aa8'][i], { gros: 1 })); }, 6);
+  dit('*1. Starting* : redresse tes cartes, pioche 1 carte et ajoute 1 Scène face visible.', t => { cam(t, 0, 800, .74); sc.forEach((c, i) => c.va(t + .8 + i * .2, { r: 0 }, .5)); const p = P(DECK[0], DECK[1], { cout: 3, insp: 5, p: 2 }, { face: 0, a: 0 }); p.va(t + 2.2, { a: 1 }, .05).va(t + 2.25, { x: 340, y: 1150, face: 1 }, .8); perso = p; const s = new Chose('scene', { x: SDECK[0], y: SDECK[1], face: 0, a: 0 }); s.va(t + 3.8, { a: 1 }, .05).va(t + 3.85, { x: xs(2), e: .72, face: 1 }, .8); sc.push(s); }, 7.5);   // 402
+  dit('Une seule exception : le premier joueur *ne pioche pas* à son tout premier tour.', (t, u) => cadre(t + .4, u, ...DECK, 260, 340));
+  dit('*2. Main* : joue tes cartes. Celle-ci coûte 3, donc tu inclines 3 Scènes.', t => { cam(t, 0, 660, .62); sc.forEach((c, i) => c.va(t + 1.8 + i * .4, { r: PI / 2 }, .5)); cadre(t + .5, t + 3.4, 340, 1150, 260, 340); perso.va(t + 3.8, { x: X[0], y: Y.moi }, .9); choc(t + 4.65, X[0], Y.moi); }, 6);
+  dit('Un personnage va dans un de tes *3 emplacements*, s\'il est vide. Il peut agir *dès ce tour*.', (t, u) => { cam(t, 0, 170, .8); X.forEach((x, i) => cadre(t + .5 + i * .4, u, x, Y.moi, 250, 334)); });   // 303
+  dit('Un *Événement* fait son effet, puis part à la défausse. Un *Objet* se pose sur un personnage, un seul à la fois.', t => { cam(t, 100, 330, .62); const e = new Chose('evt', { x: 200, y: 900, a: 0 }); e.va(t + .5, { a: 1, x: 0, y: 170 }, .7).va(t + 2.4, { x: DEF[0], y: DEF[1] }, .8); const o = new Chose('objet', { x: -200, y: 900, a: 0 }); o.va(t + 4, { a: 1, x: X[0] - 60, y: Y.moi + 60, e: .62 }, .8); }, 7.5);   // 203
+  dit('*3. Contact* : tes personnages agissent, couloir par couloir. On y vient tout de suite.', (t, u) => { cam(t, 0, 0, .8); X.forEach((x, i) => cadre(t + .6 + i * 1.1, t + 1.6 + i * 1.1, x, 0, 270, 690)); });
+  dit('Pas de Contact au *premier tour de chaque joueur* : on s\'installe d\'abord.');
+  dit('*4. End* : garde 10 cartes en main au maximum, défausse le reste. À l\'adversaire de jouer !', t => cam(t, 0, 170, .48));   // 405.2
+}
+{ chapitre('Le Contact', 'Trois couloirs, trois situations', '#a92066');
+  table({ court: 1 });
+  let a, b, c, d, e;
+  dit('Un *couloir*, c\'est ton emplacement et celui d\'en face. On en règle un à la fois.', t => { cam(t - .01, 0, 0, .98, .001); a = P(X[0], Y.moi, { cout: 3, insp: 5, p: 0 }); b = P(X[0], Y.lui, { cout: 2, insp: 4, p: 3, camp: LUI }); c = P(X[1], Y.moi, { cout: 2, insp: 4, p: 1 }); X.forEach((x, i) => cadre(t + .6 + i * 1.1, t + 1.6 + i * 1.1, x, 0, 270, 690)); });
+  dit('On part toujours de la gauche *du premier joueur*, même quand c\'est le tour de l\'autre.', (t, u) => { ['1', '2', '3'].forEach((s, i) => bulle(t + .5 + i * .6, u, s, X[i], 0, '#a92066', { gros: 1 })); });   // 404.2
+  dit('*Quelqu\'un en face ?* On compare l\'Inspiration. 5 contre 4 : le 4 part à la défausse.', (t, u) => { cadre(t + .3, t + 2.6, X[0], 0, 270, 690); a.va(t + 2.4, { y: 60 }, .25).va(t + 2.7, { y: Y.moi }, .4); b.va(t + 2.4, { y: -60 }, .25); choc(t + 2.65, X[0], 0); b.va(t + 2.8, { x: -1150, r: -1.2, a: 0 }, .8); }, 6);   // 404.3.3
+  dit('Ton personnage reste, mais *il ne fait pas d\'action*. Gagner ne suffit pas pour avancer.', (t, u) => cadre(t + .4, u, X[0], Y.moi, 260, 344));   // 404.3.4a
+  dit('*Égalité ?* Les deux personnages partent.', (t, u) => { d = P(X[2], Y.moi, { cout: 2, insp: 4, p: 2 }, { e: 0 }); e = P(X[2], Y.lui, { cout: 3, insp: 4, p: 4, camp: LUI }, { e: 0 }); d.va(t + .1, { e: 1 }, .3).va(t + 1.6, { y: 60 }, .25); e.va(t + .2, { e: 1 }, .3).va(t + 1.6, { y: -60 }, .25); choc(t + 1.85, X[2], 0); d.va(t + 2, { x: 1150, r: 1.2, a: 0 }, .8); e.va(t + 2, { x: 1150, r: 1.2, a: 0 }, .8); });
+  dit('*Personne en face ?* La voie est libre : tu gagnes *1 action*. C\'est comme ça qu\'on avance !', (t, u) => { cadre(t + .4, u, X[1], 0, 270, 690, '#2f9e62'); bulle(t + 1.4, u, '1 action !', X[1], Y.lui, '#1f7a49', { gros: 1 }); PLAN.eclats.push(t + 1.4); });
+  dit('*Personne à toi* dans le couloir ? Il ne se passe rien. Remplis donc tes 3 emplacements.', (t, u) => cadre(t + .4, u, X[2], 0, 270, 690));
+}
+{ chapitre('Avancer', 'Les deux actions : Intervene et Promote', '#5b2f9e');
+  let pl, pion, mains;
+  dit('Avec une voie libre, tu choisis entre *deux actions*.', (t, u) => { cam(t - .01, 0, 0, .56, .001); histoire(LUI, -510); pl = plans(LUI, -510); histoire(MOI, 510); pion = new Chose('pion', { x: -820, y: 510 }); bulle(t, t + 99, 'son histoire', -800, -510, LUI); bulle(t, t + 99, 'ton histoire', 800, 510, MOI); bulle(t + .8, u, 'Intervene : retirer un Plan', 0, -110, LUI, { gros: 1 }); bulle(t + 1.8, u, 'Promote : avancer d\'une étape', 0, 110, MOI, { gros: 1 }); });
+  dit('*Intervene* : l\'adversaire révèle son Plan de l\'étape la plus basse. Ici, le I.', (t, u) => { cam(t, 0, -300, .8); cadre(t + .4, t + 2.6, EX[0] + 10, -525, 270, 380); pl[0].va(t + 2.6, { y: -150, face: 1, e: 1.1 }, .8); });
+  dit('D\'habitude, il *le prend en main*. La route est ouverte, mais il gagne une carte.', t => { pl[0].va(t + 1, { y: -1100 }, 1).va(t + 2, { a: 0 }, .1); bulle(t + 1.8, t + 4.4, 'dans sa main', EX[0], -190, LUI); });   // 404.4.2
+  dit('Attention au mot *Pre-plan* : l\'effet de la carte se déclenche, puis elle va à la défausse. Un piège !', (t, u) => { cam(t, 0, -200, .8); const q = P(260, -60, { cout: 3, insp: 5, p: 4, camp: LUI, nom: 'Une carte', mot: 'Pre-plan', effet: 'un piège !' }, { face: 0, e: .8, a: 0 }); q.va(t + .3, { a: 1 }, .3).va(t + 1.2, { face: 1, e: 1.5 }, .7); choc(t + 1.9, 260, -60); q.va(u - .6, { a: 0 }, .4); }, 7.5);
+  dit('*Promote* : l\'étape I est libre en face, alors ton personnage principal avance.', t => { cam(t, 0, 0, .56); cadre(t + .4, t + 2, EX[0], -510, 260, 340, '#2f9e62'); pion.va(t + 2.2, { x: EX[0], y: 455 }, .8); choc(t + 2.95, EX[0], 455); });
+  dit('Chaque étape a un *effet*, à appliquer tout de suite. L\'étape I fait souvent piocher 1 carte.', (t, u) => { cam(t, 0, 420, .8); bulle(t + 1, u, 'pioche 1', EX[0], 250, MOI, { gros: 1 }); });
+  dit('Étape II : son Plan est encore là, donc *Promote est interdit*. Il faut d\'abord Intervene.', (t, u) => { cam(t, 0, 0, .56); cadre(t + .4, u, EX[1] + 10, -525, 270, 380, '#e03e3e'); bulle(t + 1, u, 'bloqué', EX[1], 250, '#c22f2f', { gros: 1 }); });
+}
+{ chapitre('L\'Inspo Boost', 'Le coup de pouce qui change tout', '#0d6a63');
+  table({ court: 1 }); let a, b, s;
+  dit('4 contre 4 : égalité, tout le monde part. Sauf si tu utilises un *Inspo Boost*.', t => { cam(t - .01, 0, 264, .68, .001); a = P(X[1], Y.moi, { cout: 2, insp: 4, p: 0 }); b = P(X[1], Y.lui, { cout: 2, insp: 4, p: 3, camp: LUI }); s = [0, 1, 2].map(i => new Chose('scene', { x: -340 + i * 340, y: 700, e: .95, r: i ? 0 : PI / 2 })); });
+  dit('Pendant un Contact, *retourne une de tes Scènes visibles* : son bonus s\'applique. Souvent, +1.', (t, u) => { cadre(t + .4, t + 2, X[1], 700, 240, 320); s[1].va(t + 2, { face: 0 }, .6); a.va(t + 2.7, { plus: 1 }, .3); choc(t + 2.8, X[1], Y.moi); bulle(t + 2.9, u, '4 + 1 = 5', X[1] + 330, Y.moi, '#1f7a49', { gros: 1 }); });
+  dit('Lis bien la Scène : le bonus vise *un poney précis*. Une Scène de Rarity n\'aide pas Applejack.', (t, u) => cadre(t + .4, u, X[2], 700, 260, 330));
+  dit('Le joueur dont c\'est le tour décide d\'abord, *puis l\'autre répond*. Tu ne peux plus rien ajouter ensuite.', (t, u) => { bulle(t + .6, u, '1. toi', -330, Y.moi, MOI, { gros: 1 }); bulle(t + 1.8, u, '2. lui', -330, Y.lui, LUI, { gros: 1 }); });   // 404.3.1 et 404.3.2
+  dit('Même *inclinée*, une Scène face visible peut servir. Tu as payé avec ? Elle peut encore aider.', (t, u) => cadre(t + .4, u, X[0], 700, 330, 260));
+  dit('Une Scène retournée *le reste*. Elle paie encore tes cartes, mais ne donne plus de bonus.', (t, u) => cadre(t + .4, u, X[1], 700, 260, 330));   // 204.5.2a
+}
+{ chapitre('Un tour complet', 'On met tout ensemble', '#c2408a');
+  let pl, pion, sc, g1, g2, l1, m; table(); pioches();
+  dit('Voici ta partie. Tu n\'as pas encore avancé, mais tu as déjà retiré *son Plan I*.', (t, u) => { histoire(LUI, -510); pl = plans(LUI, -510, [1, 2, 3]); histoire(MOI, 510); plans(MOI, 510, [2, 3]); pion = new Chose('pion', { x: -820, y: 510 }); g1 = P(X[0], Y.moi, { cout: 2, insp: 4, p: 0 }); l1 = P(X[0], Y.lui, { cout: 2, insp: 4, p: 3, camp: LUI }); g2 = P(X[1], Y.moi, { cout: 2, insp: 3, p: 1 }); sc = [0, 1, 2].map(i => new Chose('scene', { x: xs(i), y: 850, e: .72, r: 0 })); cadre(t + 1, u, EX[0], -510, 260, 340, '#2f9e62'); });
+  dit('Compte ce qu\'il te manque : 3 Plans à retirer et 4 étapes à monter. *7 actions*.', (t, u) => { bulle(t + .8, u, '3 Plans', 160, -340, LUI, { gros: 1 }); bulle(t + 1.8, u, '4 étapes', 0, 340, MOI, { gros: 1 }); });
+  dit('*Starting.* Tout est redressé. Tu pioches 1 carte et tu ajoutes ta 4e Scène.', t => { m = P(DECK[0], DECK[1], { cout: 3, insp: 5, p: 2 }, { face: 0, a: 0 }); m.va(t + .8, { a: 1 }, .05).va(t + .85, { x: 560, y: 700, face: 1, e: 1.05 }, .8); const s = new Chose('scene', { x: SDECK[0], y: SDECK[1], face: 0, a: 0 }); s.va(t + 2.4, { a: 1 }, .05).va(t + 2.45, { x: xs(3), e: .72, face: 1 }, .8); sc.push(s); });
+  dit('*Main.* Tu as un 3/5 et une place vide à droite. Tu inclines 3 Scènes et tu le poses.', t => { [0, 1, 2].forEach(i => sc[i].va(t + 1.5 + i * .35, { r: PI / 2 }, .5)); m.va(t + 3.3, { x: X[2], y: Y.moi, e: 1 }, .8); choc(t + 4.05, X[2], Y.moi); }, 6);
+  dit('*Contact, couloir de gauche.* 4 contre 4 : ce serait une égalité.', (t, u) => { cam(t, 0, 345, .6); cadre(t + .4, u, X[0], 0, 270, 690); });
+  dit('Tu retournes ta Scène : *5 contre 4*. Lui n\'a plus de Scène face visible. Son personnage part.', t => { sc[3].va(t + 1, { face: 0 }, .5); g1.va(t + 1.7, { plus: 1 }, .3); g1.va(t + 3.4, { y: 60 }, .25).va(t + 3.7, { y: Y.moi }, .4); l1.va(t + 3.4, { y: -60 }, .25).va(t + 3.8, { x: DEFLUI[0], y: DEFLUI[1] }, .9); choc(t + 3.65, X[0], 0); }, 6);
+  dit('*Couloir du milieu.* Personne en face : 1 action. Son Plan I n\'est plus là, donc *Promote*.', (t, u) => { cam(t, 0, 170, .48); cadre(t + .4, t + 2.6, X[1], 0, 270, 690, '#2f9e62'); pion.va(t + 3, { x: EX[0], y: 455 }, .8); choc(t + 3.75, EX[0], 455); PLAN.eclats.push(t + 3); }, 7.5);
+  dit('L\'étape I te fait piocher 1 carte.', t => { P(DECK[0], DECK[1], { cout: 1, insp: 2, p: 4 }, { face: 0, a: 0 }).va(t + .6, { a: 1 }, .05).va(t + .65, { x: 560, y: 700, face: 1 }, .8).va(t + 3.2, { y: 1400, a: 0 }, .8); });
+  dit('*Couloir de droite.* Voie libre aussi. Le Plan II bloque ta route : *Intervene*. Il le reprend en main.', (t, u) => { cadre(t + .4, t + 2.4, X[2], 0, 270, 690, '#2f9e62'); cadre(t + 2.4, t + 4, EX[1] + 10, -525, 270, 380); pl[0].va(t + 4, { face: 1 }, .6).va(t + 5.2, { y: -1200 }, .9).va(t + 6.1, { a: 0 }, .1); }, 7.5);
+  dit('*End.* En un tour, tu passes de 7 actions à 5. Le prochain tour peut encore tout changer !', (t, u) => { bulle(t + .8, u, 'encore 5 actions', 0, -340, MOI, { gros: 1 }); PLAN.eclats.push(t + .8); });
+}
+{ chapitre('Les 4 oublis', 'Ce que tout le monde rate au début', '#b8560b');
+  let a, b; table({ court: 1 });
+  dit('*Oubli n° 1.* Gagner un Contact ne fait pas avancer. Seule une voie libre donne une action.', t => { cam(t - .01, 0, 0, .98, .001); a = P(X[1], Y.moi, { cout: 3, insp: 5, p: 0 }); b = P(X[1], Y.lui, { cout: 2, insp: 3, p: 3, camp: LUI }); a.va(t + 1.8, { y: 60 }, .25).va(t + 2.1, { y: Y.moi }, .4); b.va(t + 1.8, { y: -60 }, .25).va(t + 2.1, { x: 1150, r: 1.2, a: 0 }, .8); choc(t + 2.05, 0, 0); });
+  dit('*Oubli n° 2.* On ne remplace pas un personnage déjà posé. L\'emplacement doit être vide.', (t, u) => { const c = P(X[1] + 420, 620, { cout: 6, insp: 8, p: 4 }); c.va(t + .8, { x: X[1] + 150, y: Y.moi + 30 }, .6).va(t + 1.9, { x: X[1] + 420, y: 640 }, .6); c.t1 = u; cadre(t + 1.4, u, X[1], Y.moi, 260, 344, '#e03e3e'); });
+  dit('*Oubli n° 3.* « Until the end of turn » : ce bonus ne te protège plus au tour de l\'adversaire.', (t, u) => { a.va(t + .8, { plus: 2 }, .3).va(t + 4, { plus: 0 }, .3); bulle(t + 1, t + 3.9, 'ton tour : 5 + 2', 420, Y.moi, '#1f7a49', { gros: 1 }); bulle(t + 4.1, u, 'son tour : 5', 420, Y.moi, '#c22f2f', { gros: 1 }); }, 7.5);
+  dit('*Oubli n° 4.* Garde une Scène face visible. Sans elle, tu ne peux plus répondre à un Contact.', t => { cam(t, 0, 1100, .98); for (let i = 0; i < 3; i++) new Chose('scene', { x: -340 + i * 340, y: 1100, e: 0, face: 1 }).va(t + .3 + i * .15, { e: 1.2 }, .4).va(t + 2 + i * .3, i < 2 ? { face: 0 } : { e: 1.4 }, .5); });
+}
+const FIN = T; PLAN.coupes.push(FIN); T += 13; PLAN.duree = T; PLAN.chapitres = chapitres.map(c => ({ t: c.t, nom: c.nom })); PLAN.textes = etapes.map(e => [e.t0, e.t1, e.s.replace(/\*/g, '')]);
+// La musique reste en retrait pendant la lecture, et revient en force sur les titres, le tour complet et la fin
+chapitres.forEach((c, i) => { if (c.nom !== 'Un tour complet') PLAN.calme.push([c.fin, i + 1 < chapitres.length ? chapitres[i + 1].t : FIN]); });
+
+// ---------- Le dessin ----------
+const fonds = {};
+function fond(cle, haut, f) { if (!fonds[cle]) { const c = document.createElement('canvas'); c.width = W; c.height = H; const vrai = g; G(c.getContext('2d', { willReadFrequently: true })); g.fillStyle = degrade(0, H, ...haut); g.fillRect(0, 0, W, H); f && f(); G(vrai); fonds[cle] = c; } g.drawImage(fonds[cle], 0, 0); }
+function decor(t, { ch = 1, arc = 1, haut = ['#8f7be0', '#d59be4', '#ffc3d4', '#ffe9c9'] } = {}) {
+  fond('ciel' + haut[0], haut); arcEnCiel(W / 2, 860, 640, arc, 40, .92);
+  for (let i = 0; i < 6; i++) nuage(((alea(i + 4) * 2400 + t * (12 + 14 * alea(i))) % 2400) - 240, 90 + (i % 3) * 150, .6 + .5 * alea(i + 9), '#fff', .6 + .3 * alea(i));
+  colline(830, 30, 260, t * 12 + 200, '#c9b6f0'); if (ch) chateau(W / 2, 850, 1.05 * ch, t); colline(900, 34, 230, t * 30, '#a5dcc4'); colline(985, 30, 280, t * 60 + 500, '#7fcfa6');
+  for (let i = 0; i < 18; i++) { const x = ((alea(i + 50) * 2200 - t * 60) % 2200 + 2200) % 2200 - 100, y = 1010 + 60 * alea(i + 80); for (let k = 0; k < 5; k++) rond(x + 12 * Math.cos(k * TAU / 5), y + 12 * Math.sin(k * TAU / 5), 8, ARC[i % 6]); rond(x, y, 7, '#fff7d6'); }
+}
+function lignes(s, taille, large) {   // coupe un texte à *mots forts* en lignes de même longueur environ
+  g.font = `700 ${taille}px ${POLICE}`; let fort = false; const esc = g.measureText(' ').width, mots = s.split(' ').map(m => { const debut = m.startsWith('*') || m.startsWith('«*'), f = fort || debut, n = (m.match(/\*/g) || []).length; if (n === 1) fort = !fort; const net = m.replace(/\*/g, ''); return { net, f: f || n > 0, l: g.measureText(net).width }; });
+  const total = mots.reduce((q, m) => q + m.l + esc, 0), n = Math.ceil(total / large), cible = total / n * 1.04, L = [[]]; let x = 0;
+  for (const m of mots) { if (x && x + m.l > Math.min(large, Math.max(cible, 300)) && L.length < n) { L.push([]); x = 0; } L.at(-1).push(m); x += m.l + esc; }
+  return { L, esc };
+}
+function phrase(e, t) {
+  const u = t - e.t0, s = Math.min(prog(u, 0, .25), 1 - prog(t, e.t1 - .15, .15)); e.m ||= lignes(e.s, 58, 1680); const { L, esc } = e.m, h = L.length > 1 ? 196 : 132;
+  g.save(); g.globalAlpha = s; g.shadowColor = '#4a1f6644'; g.shadowBlur = 24; g.shadowOffsetY = 8; boite(70, 26, W - 140, h, 40, '#fffdf9'); g.shadowColor = 'transparent'; boite(70, 26, 18, h, [40, 0, 0, 40], e.c);
+  let n = 0; g.font = `700 58px ${POLICE}`; g.textAlign = 'left'; g.textBaseline = 'middle';
+  L.forEach((l, i) => { let x = W / 2 + 8 - (l.reduce((q, m) => q + m.l + esc, 0) - esc) / 2; for (const m of l) { g.globalAlpha = s * prog(u, .05 + n++ * .035, .25); g.fillStyle = m.f ? e.c : '#3d2150'; g.fillText(m.net, x, 26 + h / 2 + (i - (L.length - 1) / 2) * 76 + 7); x += m.l + esc; } });
+  g.restore();
+}
+function plateau(t) {
+  fond('table', ['#7d6fd0', '#b48fe0', '#f2b9d6', '#ffe3cf'], () => { arcEnCiel(W / 2, 1000, 900, 1, 46, .28); for (let i = 0; i < 6; i++) nuage(150 + i * 340, 300 + 130 * (i % 2), .8, '#fff', .25); });
+  const c = camera(t); g.save(); g.translate(W / 2, 640); g.scale(c.z, c.z); g.translate(-c.x, -c.y);
+  for (const z of zones) if (t >= z.t0 && t < z.t1) { boite(z.x - z.w / 2, z.y - z.h / 2, z.w, z.h, 28, '#ffffff3d'); g.setLineDash([16, 14]); g.strokeStyle = '#ffffffcc'; g.lineWidth = 5; g.beginPath(); g.roundRect(z.x - z.w / 2, z.y - z.h / 2, z.w, z.h, 28); g.stroke(); g.setLineDash([]); if (z.s) chiffre(z.s, z.x, z.y, 38, '#4a2360'); }
+  for (const x of choses) if (x.type !== 'pion' && !x.va_.some(([a, d, p]) => 'x' in p && t >= a && t < a + d)) dessine(x, t);
+  for (const x of choses) if (x.type !== 'pion' && x.va_.some(([a, d, p]) => 'x' in p && t >= a && t < a + d)) dessine(x, t);   // ce qui se déplace passe au-dessus
+  for (const x of choses) if (x.type === 'pion') dessine(x, t);
+  for (const f of cadres) if (t >= f.t0 && t < f.t1) { const k = rebond(prog(t, f.t0, .3)), p = 1 + .02 * Math.sin((t - f.t0) * 7) * (1 - prog(t, f.t0, 1.4)); place(f.x, f.y, mix(1.2, 1, k) * p, 0, () => { g.lineWidth = 13; g.strokeStyle = '#fff'; g.beginPath(); g.roundRect(-f.w / 2, -f.h / 2, f.w, f.h, 34); g.stroke(); g.lineWidth = 8; g.strokeStyle = f.c; g.stroke(); }, k); }
+  for (const [a, x, y] of chocs) { const u = t - a; if (u > 0 && u < .5) for (let q = 0; q < 12; q++) eclat(x + 230 * sortie(u / .5) * Math.cos(q * TAU / 12), y + 230 * sortie(u / .5) * Math.sin(q * TAU / 12), 40 * (1 - u / .5), 1, '#fff3b8'); }
+  for (const b of bulles) if (t >= b.t0 && t < b.t1) { const k = rebond(prog(t, b.t0, .35)), z = b.gros ? 62 : 46; place(b.x, b.y, k * Math.max(1, .62 / c.z), 0, () => { g.font = `700 ${z}px ${POLICE}`; const l = g.measureText(b.s).width + z * 1.1; g.shadowColor = '#4a1f6655'; g.shadowBlur = 14; boite(-l / 2, -z * .85, l, z * 1.7, z * .85, '#fff'); g.shadowColor = 'transparent'; boite(-l / 2 + 7, -z * .85 + 7, l - 14, z * 1.7 - 14, z * .85 - 7, b.c); chiffre(b.s, 0, 0, z); }); }
+  g.restore();
+}
+function carton(c, t) {
+  const u = t - c.t, i = chapitres.indexOf(c); g.fillStyle = c.c; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, H / 2); g.rotate(t * .1); g.fillStyle = '#ffffff16'; for (let k = 0; k < 14; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 1300, k * TAU / 14, (k + .5) * TAU / 14); g.fill(); } g.restore(); paillettes(t, 30, i * 40);
+  const k = rebond(prog(u, 0, .45)); rond(W / 2, 270, 150 * k, '#fff'); place(W / 2, 270, k, 0, () => chiffre(i + 1, 0, 0, 180, c.c)); texte(c.nom, 560, 150, { t: u, a: .15, c: c.c }); texte(c.sous, 710, 64, { t: u, a: .4, c: '#fff', bord: null }); poney(mix(-300, W + 300, u / 3), 985, .62, u * 2.2);
+}
+function ouverture(t) {
+  decor(t, { arc: doux(prog(t, .2, 1.2)) }); paillettes(t, 40, 500, 0, 700); texte('Apprendre à jouer', 190, 170, { t, a: .5 }); texte('au My Little Pony TCG', 350, 92, { t, a: 1, c: '#fff', bord: '#7a4a9c' });
+  if (t > 3.6) { boite(W / 2 - 660, 440, 1320, 120, 50, '#fffdf9ee'); texte(`Toutes les bases en ${Math.round(PLAN.duree / 60)} minutes, en français`, 503, 60, { t, a: 3.7, bord: null }); } poney(mix(-300, W + 320, prog(t, .6, 6.4)), 960, .95, t * 2.2);
+}
+function final_(t) {
+  const u = t - FIN; decor(t, { arc: doux(prog(u, .1, 1)), haut: ['#5d4fb8', '#a879d6', '#ffb0cb', '#ffe3bd'] }); paillettes(t, 44, 800, 0, 700);
+  if (u < 6) { texte('Tu sais jouer !', 180, 170, { t: u, a: .1 }); ['Une voie libre donne une action.', 'Intervene ouvre la route, Promote avance.', 'Le premier à l\'étape IV gagne.'].forEach((s, i) => { const k = rebond(prog(u, 1 + i * .9, .4)); if (k > 0) place(W / 2, 380 + i * 130, k, 0, () => { boite(-640, -54, 1280, 108, 50, '#fffdf9'); rond(-582, 0, 38, ['#c2408a', '#5b2f9e', '#b8560b'][i]); chiffre(i + 1, -582, 0, 46); chiffre(s, 30, 0, 54, ENCRE); }); }); }
+  else { const v = u - 6; texte('L\'aide de jeu à imprimer', 170, 110, { t: v, a: .1 }); texte('les règles, les decks et les cartes en français', 300, 66, { t: v, a: .5, c: '#fff', bord: '#5b2f9e' }); const k = rebond(prog(v, 1, .5)); place(W / 2, 470, k, 0, () => { boite(-420, -80, 840, 160, 80, '#fff'); boite(-406, -66, 812, 132, 66, '#c2408a'); chiffre(SITE, 0, 0, 96); }); texte('Site de fan, non officiel', 620, 44, { t: v, a: 1.6, c: '#fff', bord: '#5b2f9e' }); }
+  poney(mix(-300, W + 300, prog(u, 0, 13)), 975, .85, t * 2.2);
+}
+function barre(t) {   // avancement, un segment par chapitre
+  chapitres.forEach((c, i) => { const a = c.t, b = i + 1 < chapitres.length ? chapitres[i + 1].t : FIN, x0 = 70 + (W - 140) * (a - 7) / (FIN - 7), l = (W - 140) * (b - a) / (FIN - 7) - 8; boite(x0, 1056, l, 12, 6, '#ffffff77'); if (t > a) boite(x0, 1056, Math.max(12, Math.round(l * borne((t - a) / (b - a)))), 12, 6, '#fff'); });
+}
+function render(t) {
+  maintenant = t; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; const c = chapitres.findLast(x => t >= x.t);
+  if (t < 7) ouverture(t); else if (t >= FIN) final_(t); else if (t < c.fin) carton(c, t); else { plateau(t); const e = etapes.find(x => t >= x.t0 && t < x.t1); if (e) phrase(e, t); barre(t); }
+  const p = PLAN.coupes.find(x => Math.abs(t - x) < .3); if (p != null) { const k = 1 - Math.abs(t - p) / .3; g.globalAlpha = k * .9; g.fillStyle = '#fff6dc'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }   // passage en lumière
+  if (t < .3) { g.globalAlpha = 1 - t / .3; g.fillStyle = '#fff6dc'; g.fillRect(0, 0, W, H); g.globalAlpha = 1; }
+}
+// Ce qui décide de l'image : si rien n'a changé depuis la précédente, tuto_video.py la recopie sans la redessiner
+function empreinte(t) {
+  const c = chapitres.findLast(x => t >= x.t); if (t < 7 || t >= FIN || t < c.fin || PLAN.coupes.some(x => Math.abs(t - x) < .35)) return 't' + t;
+  const e = etapes.find(x => t >= x.t0 && t < x.t1), n = x => Math.round(x * 1e4), vus = (l, d) => l.map((x, i) => t >= x.t0 && t < x.t1 ? i + ':' + n(prog(t, x.t0, d)) : '').join('');
+  return JSON.stringify([camera(t), choses.map(x => t >= x.t0 && t < x.t1 ? Object.values(x.etat(t)).map(n) : 0), vus(bulles, .35), cadres.map((x, i) => t >= x.t0 && t < x.t1 ? i + ':' + n(prog(t, x.t0, 1.4)) : '').join(''), vus(zones, .01), chocs.map(([a]) => t - a > 0 && t - a < .5 ? t : 0),
+    e && [e.t0, n(prog(t, e.t0, 1.8)), n(prog(t, e.t1 - .15, .15))], chapitres.map((c, i) => { const b = i + 1 < chapitres.length ? chapitres[i + 1].t : FIN; return Math.round(((W - 140) * (b - c.t) / (FIN - 7) - 8) * borne((t - c.t) / (b - c.t))); })]);
+}
+function vignette() {   // miniature YouTube : peu de mots, très gros
+  decor(2, {}); g.fillStyle = '#4a236033'; g.fillRect(0, 0, W, H); paillettes(2.3, 40, 500, 0, 700); texte('Apprendre', 185, 240, { t: 9, x: 960 }); texte('à jouer', 440, 240, { t: 9, x: 960, c: MOI });
+  place(1580, 720, 1.75, .12, () => { FACES.perso({ cout: 2, insp: 5, p: 0 }, { plus: 0 }); }); place(330, 720, 1.75, -.12, () => { FACES.perso({ cout: 3, insp: 4, p: 3, camp: LUI }, { plus: 0 }); });
+  boite(560, 800, 800, 170, 85, '#ffe07a'); chiffre(`en ${Math.round(PLAN.duree / 60)} minutes`, 960, 885, 130, ENCRE);
+}
+const q = new URLSearchParams(location.search); if (q.has('t')) document.fonts.ready.then(() => render(+q.get('t')));
+</script></html>

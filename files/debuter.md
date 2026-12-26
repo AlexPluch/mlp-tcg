@@ -15,6 +15,25 @@ Tu n'as jamais joué au My Little Pony TCG, le jeu de cartes Mon Petit Poney de 
 3. **Joue les 2 premiers tours cartes visibles.** Il n'y a pas encore de combat : c'est le bon moment pour poser des questions.
 4. **Une question pendant la partie ?** Elle est peut-être dans la [FAQ](faq.html). Sinon, cherche dans les [règles détaillées](regles.html).
 
+## Un tour complet en exemple
+
+Tu n'as pas encore avancé dans ton histoire, mais tu as déjà retiré le Plan I de l'adversaire. Il te manque donc **7 actions** : 3 Plans à retirer et 4 étapes à monter. Un personnage « 3/5 » coûte 3 et a 5 d'Inspiration.
+
+| Couloir | En face | Toi |
+|---|---|---|
+| Gauche | un 2/4 | un 2/4 |
+| Milieu | personne | un 2/3 |
+| Droite | personne | personne |
+
+1. **Starting :** tu redresses tes cartes, tu pioches 1 carte, un 3/5, et tu ajoutes ta 4e Scène, face visible.
+2. **Main :** tu inclines 3 Scènes et tu poses ton 3/5 à droite, où il n'y a personne en face.
+3. **Contact à gauche :** 4 contre 4, les deux partiraient. Tu retournes ta Scène face visible, qui donne +1 à ton personnage : 5 contre 4. L'adversaire n'a plus de Scène visible pour répondre, son personnage part.
+4. **Contact au milieu :** la voie est libre, tu as 1 action. Son Plan I n'est plus là : tu fais **Promote**, tu passes à l'étape I et tu appliques son effet.
+5. **Contact à droite :** la voie est libre aussi. Son Plan II bloque l'étape II : tu fais **Intervene**, et il reprend ce Plan en main.
+6. **End :** il te reste **5 actions**. À gauche, tu as gagné ton Contact, mais ça ne donne pas d'action : seule une voie libre fait avancer.
+
+Le détail de chaque phase est dans les [règles](regles.html#un-tour-402-a-405).
+
 ## Les 6 mots à connaître
 
 Les cartes sont en anglais. Avec ces mots, tu peux déjà jouer. Tous les autres sont dans le [lexique](regles.html#lexique-les-mots-des-cartes).

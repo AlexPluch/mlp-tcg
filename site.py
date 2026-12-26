@@ -79,7 +79,7 @@ SITE = "https://poneytcg.fr/"
 # <title> des pages, écrit pour la recherche Google (60 caractères environ) ; à défaut : « titre – My Little Pony TCG »
 TITRES = {
     "index.html": "My Little Pony TCG (Mon Petit Poney) : le guide en français",
-    "debuter.html": "Débuter au My Little Pony TCG : première partie pas à pas",
+    "debuter.html": "Comment jouer au My Little Pony TCG : débuter pas à pas",
     "aide-de-jeu.html": "Règles du My Little Pony TCG en 2 pages à imprimer",
     "regles.html": "Règles du My Little Pony TCG en français, avec lexique",
     "faq.html": "FAQ My Little Pony TCG : questions de règles et litiges",
@@ -106,7 +106,7 @@ TITRES = {
 DESCRIPTIONS = {
     "a-propos.html": "D'où viennent les règles, les cartes traduites, les decks et les prix de Poney TCG, comment ils sont vérifiés, et comment signaler une erreur.",
     "index.html": "Le jeu de cartes Mon Petit Poney de Kayou expliqué en français : règles, decks, cartes traduites et conseils d'achat. Gratuit, sans compte.",
-    "debuter.html": "Jamais joué au My Little Pony TCG ? Le jeu en 3 phrases, ta première partie pas à pas et quel deck prendre.",
+    "debuter.html": "Comment jouer au My Little Pony TCG : le jeu en 3 phrases, un tour complet en exemple, les mots à connaître et quel deck prendre pour débuter.",
     "aide-de-jeu.html": "Les règles du My Little Pony TCG en 2 pages A4 avec des schémas, à imprimer ou à lire sur téléphone.",
     "regles.html": "Les règles du My Little Pony TCG en français, avec les numéros officiels, et tous les mots des cartes traduits : Appear, Farewell, Pre-plan, Inspo Boost…",
     "faq.html": "Contact, Plans, Inspo Boost, mulligan, erreurs en tournoi : les questions qu'on se pose en jouant, vérifiées dans le règlement officiel.",
@@ -1392,6 +1392,17 @@ def texte_page(contenu: str) -> str:
     return " ".join(re.sub(r"<[^>]+>", " ", corps).split())
 
 
+def typographie(contenu: str) -> str:
+    """Espaces insécables du français dans le texte de <main> : « : », « ? », « » », « % » et « € » ne passent jamais seuls à la ligne. Ni le code, ni les champs, ni les attributs ne changent."""
+    debut, fin = contenu.find("<main"), contenu.find("</main>")
+    if debut < 0:
+        return contenu
+    morceaux = re.split(r"(<(?:script|style|textarea|code|option)\b.*?</(?:script|style|textarea|code|option)>|<[^>]+>)", contenu[debut:fin], flags=re.S)
+    for i in range(0, len(morceaux), 2):                          # un morceau sur deux est du texte
+        morceaux[i] = re.sub(r" (?=[:;?!»%€])", "\u00a0", morceaux[i]).replace("« ", "«\u00a0")
+    return contenu[:debut] + "".join(morceaux) + contenu[fin:]
+
+
 def plan_du_site(fichiers: list, dates: dict) -> str:
     adresses = "".join(f"<url><loc>{SITE}{'' if f == 'index.html' else f}</loc><lastmod>{dates[f]['date']}</lastmod></url>\n" for f in fichiers if f.endswith(".html"))
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{adresses}</urlset>\n'
@@ -1530,7 +1541,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     pages |= {f: (ASSETS / f).read_bytes() for f in (*ICONES, "manjari-gras.woff2", "ciel.svg")}
     pages["recherche.js"] = index_recherche(pages, cartes_1)
     version = empreinte(pages["recherche.js"])
-    pages = {f: c.replace("__RECHERCHE__", version) if f.endswith(".html") else c for f, c in pages.items()}
+    pages = {f: typographie(c.replace("__RECHERCHE__", version)) if f.endswith(".html") else c for f, c in pages.items()}
     if not coin:
         d["dates"] = dater(pages, d["dates"])
     fr = lambda f: "/".join(reversed(d["dates"][f]["date"].split("-"))) if not coin and f in d["dates"] else maj

@@ -102,7 +102,8 @@ class Epique:
         mesure = lambda t: (t - DEBUT) / MESURE
         coupes = {round(mesure(t)) for t in self.v["coupes"]}
         attente = {i for a, b in self.v.get("attente", []) for i in range(n) if a - .01 <= DEBUT + MESURE * i < b - .01}
-        retenue = {0, 1, n - 5, n - 4} | attente
+        calme = {i for a, b in self.v.get("calme", []) for i in range(n) if a - .01 <= DEBUT + MESURE * i < b - .01}      # vidéo longue : en retrait pendant la lecture
+        retenue = {0, 1, n - 5, n - 4} | attente | calme
         self.poser(0, self.montee(1.0), .10, 0, .3)
         self.poser(DEBUT, self.impact(), .42, 0, .3)
         for i, nom in enumerate(grille):
@@ -114,6 +115,17 @@ class Epique:
                 break
             if i in coupes:
                 self.poser(t, self.impact(1.8), .6 if i in (2, n - 3) else .42, 0, .3)
+            if i in calme:
+                self.poser(t, self.nappe([m + 12 for m in a], MESURE * 1.06, 700), .075, 0, .6)
+                for k in range(0, 12, 3):
+                    self.poser(t + k * PAS, self.archet((a[0], a[2], a[1] + 12, a[2])[k // 3] + 12, .3), .07, .35 if k % 2 else -.35, .5)
+                if i % 2 == 0:
+                    self.poser(t, self.tambour(36, 1.2), .14, 0, .5)
+                if i % 8 == 4:
+                    self.signature(t, .045, PAS * 3, MESURE)
+                if i + 1 not in calme:                            # on remonte vers le titre suivant
+                    self.poser(t, self.montee(MESURE), .12, 0, .3)
+                continue
             for k in range(12):                                   # ostinato de cordes
                 if k % 3 != 1 or plein:
                     self.poser(t + k * PAS, self.archet((a[0], a[2], a[0] + 12, a[1] + 12)[k % 4] + 12), .11 if plein else .15, .35 if k % 2 else -.35, .25)
@@ -136,8 +148,9 @@ class Epique:
                     self.poser(t + k * PAS, self.tambour(43, .4), .08 + .032 * k, 0, .2)
                 self.poser(t, self.montee(MESURE), .16, 0, .3)
         for t in self.v["coups"]:                                 # ce qui tombe à l'image : tambour et claque
-            self.poser(t, self.tambour(41, .7), .5, 0, .35)
-            self.poser(t, self.claque(.2), .14, 0, .4)
+            doux = .35 if any(a <= t < b for a, b in self.v.get("calme", [])) else 1
+            self.poser(t, self.tambour(41, .7), .5 * doux, 0, .35)
+            self.poser(t, self.claque(.2), .14 * doux, 0, .4)
         for t in self.v["eclats"]:                                # révélation : accord de cuivres bref et aigu
             for m in (62, 69, 74):
                 self.poser(t, self.cuivre(m, .42, 1), .15, 0, .5)
