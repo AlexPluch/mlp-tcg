@@ -302,7 +302,7 @@ def grille(cartes: list, images: dict, details: bool = False, classe: str = "gri
 
 def bouton_copier(texte: str) -> str:
     # masqué sans JavaScript (site.js l'affiche)
-    return f'<button type="button" class="copier" data-texte="{e(texte)}" hidden>📋 Copier la liste</button>'
+    return f'<button type="button" class="copier" data-texte="{e(texte)}" hidden>Copier la liste</button>'
 
 
 def ligne(c: dict) -> str:
@@ -471,7 +471,7 @@ LOUPE = ('<button type="button" class="loupe" aria-label="Chercher dans le site"
 def page(titre: str, actif: str, corps: str, maj: str, description: str = "", titre_google: str = "") -> str:
     # Un guide de deck (poney-*) se range sous « Guides de deck » ; les mentions légales ne sont dans aucun menu
     if actif in SUITES_TITRE:
-        corps = re.sub(r"<h1>(.*?)</h1>", lambda m: f'<h1 data-court="{m[1]}">{titre_entier(m[1], actif).removesuffix(SUITES_TITRE[actif])}<span class="suite">{e(SUITES_TITRE[actif])}</span></h1>', corps, count=1)
+        corps = re.sub(r"<h1>(.*?)</h1>", lambda m: f'<h1 data-court="{m[1]}">{m[1]}<span class="lien-titre">{titre_entier(m[1], actif).removeprefix(m[1]).removesuffix(SUITES_TITRE[actif])}</span><span class="suite">{e(SUITES_TITRE[actif])}</span></h1>', corps, count=1)
     if actif in CONTINUER:
         corps += ('\n<section class="continuer"><h2>Pour continuer</h2><ul>' + "".join(f'<li><a href="{f}.html">{e(n)}</a> <span>{e(x)}</span></li>' for f, n, x in CONTINUER[actif]) + "</ul></section>")
     corps = lier_cartes(ancrer(corps))
@@ -911,7 +911,7 @@ def pistes(groupe: dict, images: dict) -> str:
 def page_aide() -> str:
     """Feuille A4 recto verso : le fragment assets/aide-de-jeu.html, avec ses schémas SVG."""
     return ('<h1>Aide de jeu</h1><p class="sous">Les règles essentielles en 2 pages A4, à imprimer recto verso. Le détail est dans '
-            '<a href="regles.html">Règles</a>.</p><p><button type="button" class="imprimer" hidden>🖨️ Imprimer ou enregistrer en PDF</button></p>\n'
+            '<a href="regles.html">Règles</a>.</p><p><button type="button" class="imprimer" hidden>Imprimer ou enregistrer en PDF</button></p>\n'
             + (ASSETS / "aide-de-jeu.html").read_text(encoding="utf-8"))
 
 

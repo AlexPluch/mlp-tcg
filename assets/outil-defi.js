@@ -64,7 +64,8 @@
         el('p', { textContent: c ? (c.r > 0 ? 'Gagné' : c.r < 0 ? 'Perdu' : 'Égalité : les deux partent') : k === i ? 'À toi' : 'À venir' }));
       return z;
     }));
-    $('.scenes-defi').textContent = `Tes Scènes face visible : ${'🟩'.repeat(m) || 'aucune'}   En face : ${'🟥'.repeat(o) || 'aucune'}`;
+    const scenes = (titre, n, camp) => el('span', {}, `${titre} : `, el('b', { textContent: n || 'aucune' }), ...Array.from({ length: n }, () => el('i', { className: `jeton ${camp}`, ariaHidden: 'true' })));
+    $('.scenes-defi').replaceChildren(scenes('Tes Scènes face visible', m, 'moi'), scenes('En face', o, 'lui'));
     const choix = $('.choix-defi'); choix.replaceChildren();
     if (i < 3) {
       $('.etat-defi').textContent = `Couloir ${NOMS[i]} : combien de Scènes retournes-tu ?`;
@@ -84,10 +85,10 @@
 
   function finir() {
     const parfait = score === d.v, z = $('.bilan-defi'), texte = `Défi du Contact, Poney TCG, ${mode === 'jour' ? new Date().toLocaleDateString('fr-FR') : 'au hasard'}\n${coups.map(c => c.bon ? '🟩' : '🟥').join('')} ${signe(score)} (le mieux : ${signe(d.v)})\n${location.origin}${location.pathname}`;
-    z.append(el('p', { className: 'bandeau', textContent: parfait ? `🏆 Parfait : ${signe(score)}, c'est le meilleur score garanti.` : `Ton score : ${signe(score)}. Le meilleur score garanti était ${signe(d.v)}.` }));
+    z.append(el('p', { className: 'bandeau', textContent: parfait ? `Parfait : ${signe(score)}, c'est le meilleur score garanti.` : `Ton score : ${signe(score)}. Le meilleur score garanti était ${signe(d.v)}.` }));
     const l = el('ul');
     coups.forEach((c, k) => l.append(el('li', { textContent: `Couloir ${NOMS[k]} : ${c.k ? `+${c.k}` : 'aucun boost'}. ${c.bon ? 'Bon choix.' : `Il valait mieux ${c.mieux ? `+${c.mieux}` : 'ne rien dépenser'} (${c.perte} point${s(c.perte)} de perdu${s(c.perte)}).`}` })));
-    const b = el('button', { type: 'button', textContent: '📋 Copier mon résultat', onclick: async () => { try { await navigator.clipboard.writeText(texte); b.textContent = 'Copié ✓'; } catch { b.textContent = 'Copie refusée par le navigateur'; } } });
+    const b = el('button', { type: 'button', textContent: 'Copier mon résultat', onclick: async () => { try { await navigator.clipboard.writeText(texte); b.textContent = 'Copié ✓'; } catch { b.textContent = 'Copie refusée par le navigateur'; } } });
     z.append(l, el('p', {}, b, ' ', el('button', { type: 'button', className: 'discret', textContent: 'Rejouer ce défi', onclick: () => { i = 0; m = d.m; o = d.o; score = 0; coups = []; z.replaceChildren(); dessiner(); } })));
     if (mode === 'jour') {
       const x = memoire();

@@ -80,7 +80,7 @@
     const dernier = t.finale.at(-1);
     if (!finie(dernier)) return;
     const gagnants = dernier.map(m => m.r === 'a' ? m.a : m.b);
-    if (gagnants.length === 1) z.append(el('p', { className: 'bandeau', textContent: `🏆 Victoire de ${joueur(gagnants[0]).nom} !` }));
+    if (gagnants.length === 1) z.append(el('p', { className: 'bandeau', textContent: `Victoire de ${joueur(gagnants[0]).nom} !` }));
     else z.append(el('button', { type: 'button', textContent: gagnants.length === 2 ? 'Lancer la finale' : 'Lancer les demi-finales', onclick: () => {
       const s = []; for (let k = 0; k < gagnants.length; k += 2) s.push({ a: gagnants[k], b: gagnants[k + 1], r: null });
       t.finale.push(s); tout();

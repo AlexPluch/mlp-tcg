@@ -25,7 +25,9 @@
       const z = $(`[data-camp=${c}]`), a = p[c], b = p[autre(c)];
       z.classList.toggle('actif', qui === c && !p.fini);
       z.querySelector('.piste').replaceChildren(...ROMAIN.map((r, i) => {
-        const bouton = el('button', { type: 'button', textContent: `${r} ${a.etape === i + 1 ? '⭐' : ''}${a.plans[i] ? '🔒' : ''}` });
+        const bouton = el('button', { type: 'button', textContent: `${r} ` });
+        if (a.etape === i + 1) bouton.append(el('span', { className: 'ico heros-ici' }));
+        if (a.plans[i]) bouton.append(el('span', { className: 'ico plan' }));
         bouton.setAttribute('aria-label', `Étape ${r} : ${a.plans[i] ? 'Plan en place' : 'sans Plan'}${a.etape === i + 1 ? ', Main Character ici' : ''}`);
         bouton.onclick = () => { if (p.fini) return; memoriser(); a.plans[i] = !a.plans[i]; dessiner(); };
         return el('li', {}, bouton);
@@ -38,7 +40,7 @@
       z.querySelector('[data-p=promote]').disabled = inactif || b.plans[a.etape];
       z.querySelector('[data-p=intervene]').disabled = inactif || !b.plans.some(Boolean);
     }
-    $('.tour').textContent = p.fini ? (p.fini === 'moi' ? '🏆 Gagné ! La partie est dans ton carnet.' : 'Perdu. La partie est dans ton carnet.')
+    $('.tour').textContent = p.fini ? (p.fini === 'moi' ? 'Gagné ! La partie est dans ton carnet.' : 'Perdu. La partie est dans ton carnet.')
       : `Tour ${n}, ${qui === 'moi' ? 'à moi' : 'en face'} : ${Math.min(n + 1, 15)} Scènes sans effet de carte.${p.tour === 1 ? ' Pas de pioche.' : ''}${p.tour <= 2 ? ' Pas de phase Contact.' : ''}`;
     $('.avis-partie').textContent = avis;
     $('[data-p=tour]').disabled = $('[data-p=gagne]').disabled = $('[data-p=perdu]').disabled = !!p.fini;
