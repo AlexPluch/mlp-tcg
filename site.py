@@ -1199,7 +1199,7 @@ def page_mentions() -> str:
 <p>Afficher une page ou une image demande de contacter le serveur qui l'héberge. Il voit alors ton adresse IP, comme sur n'importe quel site. Le site demande au navigateur de ne pas leur dire quelle page tu regardes.</p>
 <ul><li><strong>GitHub</strong> (États-Unis) héberge les pages et reçoit l'adresse IP des visiteurs. Il déclare suivre le cadre de protection des données entre l'Union européenne et les États-Unis : voir <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">sa politique de confidentialité</a>, en anglais.</li>
 <li><strong>PonyRec</strong> fournit les images des cartes.</li>
-<li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo de la page <a href="videos.html">Vidéos</a> et que tu acceptes le message affiché avant. YouTube sait alors que tu viens de ce site, peut garder des informations sur ton appareil et afficher ses propres publicités : ce site ne les choisit pas et n'en tire aucun revenu. Voir <a href="https://policies.google.com/privacy?hl=fr">les règles de confidentialité de Google</a>. Pour changer d'avis, recharge la page : ton accord n'est pas gardé.</li></ul>
+<li><strong>YouTube (Google)</strong> n'est contacté que si tu lances une vidéo des pages <a href="videos.html">Vidéos</a> ou <a href="debuter.html">Débuter</a> et que tu acceptes le message affiché avant. YouTube sait alors que tu viens de ce site, peut garder des informations sur ton appareil et afficher ses propres publicités : ce site ne les choisit pas et n'en tire aucun revenu. Voir <a href="https://policies.google.com/privacy?hl=fr">les règles de confidentialité de Google</a>. Pour changer d'avis, recharge la page : ton accord n'est pas gardé.</li></ul>
 <h2>Ce qui reste sur ton appareil</h2>
 <p>Ces données servent seulement à faire marcher ce que tu utilises. Elles ne me sont jamais envoyées et ne servent pas à te suivre : c'est pourquoi le site n'affiche pas de bandeau de cookies.</p>
 <ul><li><strong>Une copie des pages,</strong> après ta première visite, pour que le site marche sans réseau. Elle ne contient rien sur toi.</li>
@@ -1222,6 +1222,27 @@ GROUPES_VIDEOS = [("finale", "Les finales", "Cinq dernières rondes de tournoi e
 
 def minute(s: int) -> str:
     return f"{s // 3600}:{s % 3600 // 60:02}:{s % 60:02}" if s >= 3600 else f"{s // 60}:{s % 60:02}"
+
+
+APPRENDRE = {"id": "5GCgCpKvA7g", "duree": 519, "date": "2026-12-26T18:40:00+01:00", "nom": "Apprendre à jouer au My Little Pony TCG en 9 minutes",
+             "description": "Les bases du My Little Pony TCG en français, pas à pas : le but, les cartes, la mise en place, le tour, le Contact et l'Inspo Boost, avec un tour complet en exemple.",
+             "chapitres": [(7, "Le but du jeu"), (53, "Ton deck"), (86, "Lire une carte"), (122, "La mise en place"), (173, "Ton tour"), (241, "Le Contact"),
+                           (293, "Avancer"), (349, "L'Inspo Boost"), (398, "Un tour complet"), (473, "Les 4 oublis")]}
+
+
+def video_apprendre() -> str:
+    """Notre vidéo longue (tuto_video.py), dans le même lecteur que la page Vidéos : YouTube n'est contacté qu'après accord. Affiche : docs/mini-apprendre.jpg."""
+    v, adresse = APPRENDRE, f'https://www.youtube.com/watch?v={APPRENDRE["id"]}'
+    fins = [s for s, _ in v["chapitres"][1:]] + [v["duree"]]
+    fiche = {"@context": "https://schema.org", "@type": "VideoObject", "name": v["nom"], "description": v["description"], "thumbnailUrl": f"{SITE}mini-apprendre.jpg",
+             "embedUrl": f'https://www.youtube-nocookie.com/embed/{v["id"]}', "uploadDate": v["date"], "duration": f'PT{v["duree"] // 60}M{v["duree"] % 60}S', "inLanguage": "fr",
+             "hasPart": [{"@type": "Clip", "name": t, "startOffset": s, "endOffset": f, "url": f"{adresse}&t={s}s"} for (s, t), f in zip(v["chapitres"], fins)]}
+    moments = "".join(f'<li><button type="button" class="minute" data-debut="{s}">{minute(s)}</button>{e(t)}</li>' for s, t in v["chapitres"])
+    image = ("../../docs/" if COIN else "") + "mini-apprendre.jpg"
+    return (f'<article class="video longue" data-video="{v["id"]}"><button type="button" class="affiche" data-debut="0" aria-label="Lire la vidéo : {e(v["nom"])}">'
+            f'<img src="{image}" width="960" height="540" alt="" loading="lazy"><span class="lire">{LECTURE}</span></button>'
+            f'<div><h3>{e(v["nom"])}</h3><ul>{moments}</ul><p class="infos"><a href="{adresse}">Voir sur YouTube</a></p></div></article>'
+            + ("" if COIN else '<script type="application/ld+json">' + json.dumps(fiche, ensure_ascii=False).replace("</", "<\\/") + "</script>"))
 
 
 def page_videos(videos: list, poneys: dict, mini: list) -> str:
@@ -1253,7 +1274,7 @@ def page_videos(videos: list, poneys: dict, mini: list) -> str:
     return f"""<h1>Vidéos et ressources</h1>
 <p class="sous">Le jeu en musique et en 30 secondes, {len(videos)} vidéos de joueurs présentées en français, et les bons sites pour aller plus loin.</p>
 {sommaire([*([("courtes", "Nos mini-vidéos")] if mini else []), ("joueurs", "Vidéos des joueurs"), *ailleurs])}
-{f'<h2 id="courtes">Nos mini-vidéos</h2><p>Dessinées par ce site, à partager librement avec le lien. Les suivantes sortent sur <a href="{CHAINE}">notre chaîne YouTube</a>.</p><div class="verticales">{courtes}</div>' if mini else ""}
+{f'<h2 id="courtes">Nos mini-vidéos</h2><p>Dessinées par ce site, à partager librement avec le lien. Les suivantes sortent sur <a href="{CHAINE}">notre chaîne YouTube</a>, avec une vidéo longue : <a href="debuter.html#{identifiant("La vidéo : apprendre à jouer en 9 minutes")}">apprendre à jouer en 9 minutes</a>.</p><div class="verticales">{courtes}</div>' if mini else ""}
 <h2 id="joueurs">Les vidéos des joueurs</h2>
 <p>Elles appartiennent à leurs auteurs et s'affichent dans le lecteur YouTube. Le lecteur ne se charge que si tu touches une affiche et que tu l'acceptes. Abonne-toi à leurs chaînes : ce sont elles qui font vivre le jeu.</p>
 {sommaire([(g, t) for g, t, _ in GROUPES_VIDEOS])}
@@ -1523,7 +1544,7 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
                                            f'Deck {v["nom"]} au My Little Pony TCG : main de départ, déroulé, erreurs, comment le battre, liste de tournoi'
                                            + (" et version chapitre 1." if slug in CHAPITRE_1 else "."), f'Deck {v["nom"]} : guide et decklist – My Little Pony TCG')
     blocs = {**blocs_meta(d["meta"], poneys), **blocs_cartes({c["num"]: c for c in cartes_1}, d["starters"], d["stories"], poneys, images),
-             "retraits": pistes(next(g for g in extensions if not g.get("deck")), images)}
+             "apprendre": video_apprendre(), "retraits": pistes(next(g for g in extensions if not g.get("deck")), images)}
 
     def remplir(m):                                              # une ligne « {{nom}} » dans une fiche = un schéma ou un tableau calculé
         return blocs[m.group(1)] if m.group(1) in blocs else sys.exit(f"Bloc inconnu : {m.group(0)}")

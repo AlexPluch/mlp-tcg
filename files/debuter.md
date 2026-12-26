@@ -8,9 +8,15 @@ Tu n'as jamais joué au My Little Pony TCG, le jeu de cartes Mon Petit Poney de 
 - Pour avancer, il faut un personnage **sans adversaire en face de lui** dans l'un des 3 couloirs.
 - Quand deux personnages se font face, celui qui a le plus d'**Inspiration** reste, l'autre part.
 
+## La vidéo : apprendre à jouer en 9 minutes
+
+Toutes les bases en français, sans voix : tout est écrit à l'écran, avec un tour complet à la fin.
+
+{{apprendre}}
+
 ## Ta première partie, pas à pas
 
-1. **Regarde la vidéo officielle** : [Learn to Play with Twilight Sparkle & Pinkie Pie](https://www.youtube.com/watch?v=F1PQVxPw8BI) (8 min, en anglais).
+1. **Regarde la vidéo** juste au-dessus. Kayou a aussi la sienne : [Learn to Play with Twilight Sparkle & Pinkie Pie](https://www.youtube.com/watch?v=F1PQVxPw8BI) (8 min, en anglais).
 2. **Garde l'aide de jeu à côté de toi** : [2 pages avec des schémas](aide-de-jeu.html), à imprimer ou à lire sur ton téléphone.
 3. **Joue les 2 premiers tours cartes visibles.** Il n'y a pas encore de combat : c'est le bon moment pour poser des questions.
 4. **Une question pendant la partie ?** Elle est peut-être dans la [FAQ](faq.html). Sinon, cherche dans les [règles détaillées](regles.html).
