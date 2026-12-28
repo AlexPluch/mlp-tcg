@@ -51,9 +51,9 @@ ESSAIS = [(s, f"{nom} (chapitre 1)", f"decks-chapitre1.json#{s}") for s, nom in
 # Guides qui ont une version chapitre 1 (assets/decks-chapitre1.json)
 CHAPITRE_1 = ["rainbow-dash", "applejack", "fluttershy", "rarity", "twilight-sparkle", "pinkie-pie"]
 # Outils interactifs : assets/outil-<slug>.html (texte) et .js, sans donnée envoyée nulle part
-OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact"), ("quiz", "Quel poney es-tu ?"), ("collection", "Ma collection")]
+OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact"), ("quiz", "Quel poney es-tu ?"), ("collection", "Ma collection"), ("premiere-partie", "Ta première partie")]
 # Outils en préparation : écrits seulement dans prive/site, jamais dans docs/. Pour publier : passer la ligne dans OUTILS, avec menu, titres et mentions
-BROUILLONS = [("premiere-partie", "Ta première partie")]
+BROUILLONS = []
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions et litiges"),
             ("regles", "regles.md", "Règles et lexique"),
             ("meta", "meta.md", "La méta du My Little Pony TCG"), ("competition", "competition.md", "Guide des tournois"),
@@ -68,7 +68,7 @@ NOM_SITE = "Poney TCG"
 CHAINE = "https://www.youtube.com/@poneytcg"                      # la chaîne du site, citée en pied de page et dans les données structurées
 # Menu : (page d'entrée, nom, pages de la 2e ligne). La page d'entrée est aussi la première du sous-menu.
 MENU = [("index.html", "Accueil", []),
-        ("debuter.html", "Apprendre", [("debuter.html", "Débuter"), ("regles.html", "Règles et lexique"), ("faq.html", "Questions et litiges"), ("aide-de-jeu.html", "Aide de jeu")]),
+        ("debuter.html", "Apprendre", [("debuter.html", "Débuter"), ("premiere-partie.html", "Mini-jeux"), ("regles.html", "Règles et lexique"), ("faq.html", "Questions et litiges"), ("aide-de-jeu.html", "Aide de jeu")]),
         ("strategie.html", "Decks", [("strategie.html", "Guides"), ("meta.html", "Méta"), ("ecole.html", "École"), ("analyse.html", "Analyseur"), ("essai.html", "Main d'essai")]),
         ("cartes.html", "Cartes", [("cartes.html", "Cartes en français"), ("collection.html", "Ma collection"), ("stories-scenes.html", "Histoires et Scènes"),
                                    ("extensions.html", "Extensions et raretés"), ("starters.html", "Starters et achats")]),
@@ -82,6 +82,7 @@ SITE = "https://poneytcg.fr/"
 TITRES = {
     "index.html": "My Little Pony TCG (Mon Petit Poney) : le guide en français",
     "debuter.html": "Comment jouer au My Little Pony TCG : débuter pas à pas",
+    "premiere-partie.html": "Apprendre le My Little Pony TCG en jouant : 6 mini-jeux",
     "aide-de-jeu.html": "Règles du My Little Pony TCG en 2 pages à imprimer",
     "regles.html": "Règles du My Little Pony TCG en français, avec lexique",
     "faq.html": "FAQ My Little Pony TCG : questions de règles et litiges",
@@ -109,6 +110,7 @@ DESCRIPTIONS = {
     "a-propos.html": "D'où viennent les règles, les cartes traduites, les decks et les prix de Poney TCG, comment ils sont vérifiés, et comment signaler une erreur.",
     "index.html": "Le jeu de cartes Mon Petit Poney de Kayou expliqué en français : règles, decks, cartes traduites et conseils d'achat. Gratuit, sans compte.",
     "debuter.html": "Comment jouer au My Little Pony TCG : le jeu en 3 phrases, un tour complet en exemple, les mots à connaître et quel deck prendre pour débuter.",
+    "premiere-partie.html": "Six mini-jeux gratuits pour apprendre à jouer au My Little Pony TCG sans avoir de cartes : poser un poney, gagner un Contact, puis une mini-partie.",
     "aide-de-jeu.html": "Les règles du My Little Pony TCG en 2 pages A4 avec des schémas, à imprimer ou à lire sur téléphone.",
     "regles.html": "Les règles du My Little Pony TCG en français, avec les numéros officiels, et tous les mots des cartes traduits : Appear, Farewell, Pre-plan, Inspo Boost…",
     "faq.html": "Contact, Plans, Inspo Boost, mulligan, erreurs en tournoi : les questions qu'on se pose en jouant, vérifiées dans le règlement officiel.",
@@ -134,7 +136,7 @@ DESCRIPTIONS = {
 
 # La suite du grand titre : le menu dit « Débuter », la page dit à quoi. Le nom court reste dans le menu, le fil d'Ariane et la recherche du site.
 SUITES_TITRE = {
-    "debuter.html": "au My Little Pony TCG", "regles.html": "du My Little Pony TCG, en français", "faq.html": "sur les règles du My Little Pony TCG",
+    "debuter.html": "au My Little Pony TCG", "premiere-partie.html": "six mini-jeux pour apprendre le My Little Pony TCG", "regles.html": "du My Little Pony TCG, en français", "faq.html": "sur les règles du My Little Pony TCG",
     "aide-de-jeu.html": "les règles du My Little Pony TCG en 2 pages", "strategie.html": "du My Little Pony TCG", "ecole.html": "pour le My Little Pony TCG",
     "analyse.html": "pour le My Little Pony TCG", "essai.html": "ta main de départ au My Little Pony TCG", "cartes.html": "du My Little Pony TCG, chapitre 1",
     "collection.html": "de cartes My Little Pony TCG", "stories-scenes.html": "du My Little Pony TCG", "extensions.html": "du My Little Pony TCG",
@@ -143,10 +145,11 @@ SUITES_TITRE = {
 }
 # « Pour continuer », en bas de page : trois pages utiles après celle-ci, et pourquoi. Les guides de deck renvoient aux autres decks.
 CONTINUER = {
-    "debuter.html": [("regles", "Les règles en détail", "pour vérifier un point pendant la partie"), ("quiz", "Quel poney es-tu ?", "six questions pour choisir ton deck"), ("starters", "Quel starter acheter", "les six boîtes comparées, avec les prix en France")],
+    "debuter.html": [("premiere-partie", "Les mini-jeux", "apprendre en jouant, sans avoir de cartes"), ("quiz", "Quel poney es-tu ?", "six questions pour choisir ton deck"), ("starters", "Quel starter acheter", "les six boîtes comparées, avec les prix en France")],
+    "premiere-partie.html": [("debuter", "Débuter", "la vidéo et ta première vraie partie, pas à pas"), ("quiz", "Quel poney es-tu ?", "six questions pour choisir ton deck"), ("defi", "Le défi du Contact", "trois Contacts plus difficiles, chaque jour")],
     "regles.html": [("faq", "Questions et litiges", "les cas qui font hésiter en pleine partie"), ("aide-de-jeu", "L'aide de jeu à imprimer", "l'essentiel des règles en 2 pages"), ("ecole", "École de stratégie", "une fois les règles acquises")],
     "faq.html": [("regles", "Règles et lexique", "tous les mots des cartes traduits"), ("defi", "Le défi du Contact", "s'entraîner sur les Contacts, un peu chaque jour"), ("competition", "Guide des tournois", "se préparer à jouer en boutique")],
-    "aide-de-jeu.html": [("debuter", "Ta première partie, pas à pas", "si tu n'as encore jamais joué"), ("regles", "Règles et lexique", "le détail, avec les numéros officiels"), ("partie", "Compagnon de partie", "les étapes et les Plans suivis sur ton téléphone")],
+    "aide-de-jeu.html": [("premiere-partie", "Les mini-jeux", "si tu n'as encore jamais joué"), ("regles", "Règles et lexique", "le détail, avec les numéros officiels"), ("partie", "Compagnon de partie", "les étapes et les Plans suivis sur ton téléphone")],
     "strategie.html": [("quiz", "Quel poney es-tu ?", "si tu hésites entre deux decks"), ("starters", "Quel starter acheter", "la boîte de départ de chaque poney"), ("analyse", "Analyseur de deck", "vérifier ta propre liste")],
     "ecole.html": [("defi", "Le défi du Contact", "mettre la leçon sur les Inspo Boost en pratique"), ("strategie", "Les guides de deck", "le plan de jeu de chaque poney"), ("analyse", "Analyseur de deck", "la courbe et les chances de ta liste")],
     "meta.html": [("strategie", "Les guides de deck", "comment jouer et battre chacun de ces decks"), ("extensions", "Extensions et raretés", "ce qui arrive, et quand"), ("competition", "Guide des tournois", "où en est la scène française")],
@@ -156,7 +159,7 @@ CONTINUER = {
     "collection.html": [("strategie", "Les guides de deck", "les decks que tu peux viser"), ("cartes", "Les cartes en français", "retrouver un effet"), ("extensions", "Extensions et raretés", "les chances de trouver une carte en booster")],
     "stories-scenes.html": [("strategie", "Les guides de deck", "l'histoire conseillée pour chaque poney"), ("cartes", "Les cartes en français", "les 257 autres effets"), ("extensions", "Extensions et raretés", "les cartes des prochaines extensions")],
     "extensions.html": [("cartes-kayou", "Collection ou jeu ?", "reconnaître les boîtes qui se jouent"), ("starters", "Starters et achats", "les prix relevés en France"), ("meta", "La méta", "ce que ces extensions changent aux decks")],
-    "starters.html": [("cartes-kayou", "Collection ou jeu ?", "éviter d'acheter les mauvaises cartes"), ("debuter", "Ta première partie, pas à pas", "dès que la boîte est ouverte"), ("strategie", "Les guides de deck", "faire évoluer ton starter")],
+    "starters.html": [("cartes-kayou", "Collection ou jeu ?", "éviter d'acheter les mauvaises cartes"), ("debuter", "Débuter, pas à pas", "dès que la boîte est ouverte"), ("strategie", "Les guides de deck", "faire évoluer ton starter")],
     "cartes-kayou.html": [("starters", "Quel starter acheter", "les six decks prêts à jouer"), ("debuter", "Débuter", "le jeu en 3 phrases"), ("extensions", "Extensions et raretés", "les codes imprimés sur les cartes")],
     "partie.html": [("aide-de-jeu", "L'aide de jeu", "les règles en 2 pages, à garder à côté"), ("faq", "Questions et litiges", "un doute pendant la partie"), ("tournoi", "Organisateur de tournoi", "quand vous êtes quatre ou plus")],
     "defi.html": [("ecole", "École de stratégie", "comprendre pourquoi un Contact est perdu"), ("regles", "Règles et lexique", "le Contact et les Inspo Boost en détail"), ("essai", "Main d'essai", "l'autre exercice : garder ou renvoyer ?")],
@@ -165,7 +168,7 @@ CONTINUER = {
     "videos.html": [("debuter", "Débuter", "la première partie, à lire cette fois"), ("strategie", "Les guides de deck", "comprendre les decks vus en vidéo"), ("ecole", "École de stratégie", "six leçons avec des exercices")],
     "quiz.html": [("strategie", "Les guides de deck", "tous les decks, si ton résultat t'étonne"), ("starters", "Quel starter acheter", "la boîte de ton poney et son prix"), ("debuter", "Débuter", "ta première partie, pas à pas")],
 }
-titre_entier = lambda court, fichier: court + (" : " if re.match("les |ta |compteur|un |où ", SUITES_TITRE[fichier]) else " ") + SUITES_TITRE[fichier]
+titre_entier = lambda court, fichier: court + (" : " if re.match("les |ta |six |compteur|un |où ", SUITES_TITRE[fichier]) else " ") + SUITES_TITRE[fichier]
 RARETES = {
     "Common": "#6b6b6b", "Uncommon": "#2e7d32", "Silver Rare": "#546e7a",
     "Sapphire Rare": "#1565c0", "Emerald Rare": "#00796b", "Gold Rare": "#8f5f00",
@@ -1209,13 +1212,13 @@ def page_mentions() -> str:
 <h2>Ce qui reste sur ton appareil</h2>
 <p>Ces données servent seulement à faire marcher ce que tu utilises. Elles ne me sont jamais envoyées et ne servent pas à te suivre : c'est pourquoi le site n'affiche pas de bandeau de cookies.</p>
 <ul><li><strong>Une copie des pages,</strong> après ta première visite, pour que le site marche sans réseau. Elle ne contient rien sur toi.</li>
-<li><strong>Tes données de jeu :</strong> l'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection les gardent pour que tu les retrouves. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » les suppriment, comme l'effacement des données du site dans ton navigateur.</li></ul>
+<li><strong>Tes données de jeu :</strong> l'organisateur de tournoi, le compagnon de partie, le défi du jour et ta collection les gardent pour que tu les retrouves. Les <a href="premiere-partie.html">mini-jeux</a> retiennent seulement lesquels tu as finis. Les boutons « Effacer ce tournoi », « Vider le carnet » et « Vider la collection » suppriment les données de ces outils. Effacer les données du site dans ton navigateur supprime tout.</li></ul>
 <p>La recherche du site se fait aussi sur ton appareil : les mots que tu y tapes ne sont pas envoyés.</p>
 <h2>Droits et marques</h2>
 <p>Site non officiel, ni publié, ni approuvé, ni financé par Hasbro ou Kayou. My Little Pony, ses personnages, les visuels et les textes des cartes appartiennent à Hasbro et Kayou. Les vidéos des joueurs appartiennent à leurs auteurs.</p>
 <p>Les textes, les dessins et les mini-vidéos de poneytcg.fr sont des créations du site. Tu peux partager les mini-vidéos et imprimer l'aide de jeu librement ; pour reprendre un guide ailleurs, cite le site avec un lien. Un contenu t'appartient et tu veux le faire retirer ? Écris à <a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a>, avec le lien de la page.</p>
 <p>Les prix cités sont relevés à la main et donnés à titre indicatif. Ce site ne vend rien et ne touche rien sur les achats faits dans les boutiques citées.</p>
-<p class="infos">Page revue le 24 décembre 2026.</p>"""
+<p class="infos">Page revue le 28 décembre 2026.</p>"""
 
 
 COULEURS = {"applejack": "#b8560b", "rainbow-dash": "#1668a8", "twilight-sparkle": "#6b3fa0", "fluttershy": "#8a7413", "rarity": "#5b5f97", "pinkie-pie": "#b32a74"}
@@ -1440,7 +1443,7 @@ def plan_du_site(fichiers: list, dates: dict) -> str:
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{adresses}</urlset>\n'
 
 
-CHEMINS = [("Apprendre", "#ff7d9c", [("debuter", "Débuter", "le jeu en 3 phrases"), ("regles", "Règles et lexique", "numéros officiels, mots anglais"),
+CHEMINS = [("Apprendre", "#ff7d9c", [("debuter", "Débuter", "le jeu en 3 phrases"), ("premiere-partie", "Mini-jeux", "apprendre en jouant, sans cartes"), ("regles", "Règles et lexique", "numéros officiels, mots anglais"),
                                      ("faq", "Questions et litiges", "les doutes en pleine partie"), ("aide-de-jeu", "Aide de jeu", "2 pages à imprimer"), ("quiz", "Quel poney es-tu ?", "six questions, un deck")]),
            ("Decks", "#ffab6b", [("strategie", "Les 7 guides de deck", "main de départ, erreurs, listes"), ("meta", "La méta", "en France et ailleurs"), ("ecole", "École de stratégie", "six leçons et des exercices"),
                                  ("analyse", "Analyseur de deck", "légal ? régulier ?"), ("essai", "Main d'essai", "garder ou mulligan ?")]),
@@ -1465,7 +1468,7 @@ def page_accueil(maj: str, meta: dict, poneys: dict, videos: str) -> str:
 <div><ol><li><span>Raconte une <strong>histoire en 4 étapes</strong> : le premier à l'étape IV gagne.</span></li>
 <li><span>Pour avancer, il faut un personnage <strong>sans adversaire en face</strong>, dans l'un des 3 couloirs.</span></li>
 <li><span>Face à face, celui qui a le plus d'<strong>Inspiration</strong> reste. L'autre part.</span></li></ol>
-<p><a class="bouton" href="debuter.html">Ta première partie, pas à pas</a></p></div></div></section>
+<p class="boutons"><a class="bouton" href="premiere-partie.html">Apprendre en jouant</a> <a class="bouton clair" href="debuter.html">Débuter, pas à pas</a></p></div></div></section>
 <section><h2>Joue tout de suite</h2><div class="jeux">
 <div class="jeu quiz"><h2>Quel poney es-tu ?</h2><p>Six questions, et le deck qui te ressemble.</p><a class="bouton clair" href="quiz.html">Faire le quiz</a><div class="eventail" aria-hidden="true">{eventail}</div></div>
 <div class="jeu defi"><h2>Le défi du jour</h2><p>Trois Contacts à résoudre contre un adversaire parfait. Le même pour tout le monde.</p><a class="bouton clair" href="defi.html">Relever le défi</a></div></div></section>

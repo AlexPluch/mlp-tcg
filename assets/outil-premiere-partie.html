@@ -1,0 +1,39 @@
+<style>
+#premiere .jeux-choix { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; padding: 0; }
+#premiere .jeux-choix [aria-current="true"] { background: var(--soleil); color: #3d2150; }
+#premiere .plateau { background: var(--creux); border-radius: 24px; padding: 14px; max-width: 640px; scroll-margin-top: 0; }
+#premiere .consigne { background: var(--carte); border-radius: 18px; padding: 12px 16px; box-shadow: var(--ombre); margin-bottom: 12px; }
+#premiere .consigne p { margin: 0; } #premiere .consigne .pas { color: var(--doux); font-size: 14px; }
+#premiere .consigne .retour { min-height: 3.1em; margin-top: 6px; } #premiere .retour.non { color: var(--alerte); font-weight: 600; } #premiere .retour.oui { font-weight: 600; }
+#premiere .rangee { display: flex; justify-content: center; gap: 10px; margin: 0 0 10px; }
+#premiere .legende { text-align: center; font-size: 14px; color: var(--doux); margin: 0 0 4px; }
+#premiere .place { width: 108px; aspect-ratio: 220 / 304; border: 2px dashed var(--bord); border-radius: 14px; background: none; padding: 0; color: var(--doux); font: inherit; font-size: 14px; display: grid; place-items: center; min-width: 0; box-shadow: none; }
+#premiere .place.pleine { border-color: transparent; }
+#premiere button.place { cursor: pointer; } #premiere button.place.prete { border: 3px solid var(--rose); background: var(--carte); color: var(--encre); }
+#premiere .c { padding: 0; border: 0; background: none; border-radius: 14px; width: 108px; min-width: 0; line-height: 0; box-shadow: none; transition: transform .35s, opacity .35s; }
+#premiere button.c { cursor: pointer; } #premiere .c canvas, #premiere .place canvas { width: 100%; height: auto; display: block; }
+#premiere .c[aria-pressed="true"]:not(.scene) { transform: translateY(-8px); outline: 4px solid var(--rose); }
+#premiere :is(.c, .place):focus-visible { outline: 4px solid var(--lien); outline-offset: 2px; }
+#premiere .scenes { gap: 28px; min-height: 92px; align-items: center; } #premiere .scene { width: 58px; } #premiere .scene[aria-pressed="true"] { transform: rotate(90deg); } #premiere .scene.payee { opacity: .55; }
+#premiere .main { min-height: 162px; padding-top: 12px; }
+#premiere .heurt-haut { animation: heurt-haut .6s; } #premiere .heurt-bas { animation: heurt-bas .6s; } #premiere .part { opacity: 0; transform: translateX(70px) rotate(18deg); transition-delay: .45s; }
+@keyframes heurt-haut { 45% { transform: translateY(16px); } } @keyframes heurt-bas { 45% { transform: translateY(-16px); } }
+#premiere .suite button, #premiere .reglages button { scroll-margin-bottom: 90px; } #premiere .place.vise { outline: 4px solid var(--soleil); outline-offset: 1px; }
+#premiere .mini { width: 42px; } #premiere .mini.incl { transform: rotate(90deg); } #premiere .scene:disabled { opacity: 1; cursor: default; }
+#premiere .histoires { width: 100%; table-layout: fixed; margin: 0 0 10px; text-align: center; } #premiere .histoires caption { color: var(--doux); font-size: 14px; padding: 0 0 4px; } #premiere .histoires :is(th, td) { padding: 3px 2px; height: 34px; text-align: center; vertical-align: middle; font-size: 14px; } #premiere .histoires thead :is(th, td) { height: auto; }
+#premiere .histoires canvas { height: 38px; width: auto; margin: -4px auto; display: inline-block; vertical-align: middle; } #premiere .histoires td.ici { background: var(--puce); }
+#premiere .plan { display: inline-block; background: #6a3f9c; color: #fff; border-radius: 6px; padding: 2px 6px; font-size: 13px; line-height: 1.4; } #premiere .lu { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#premiere .tete { position: sticky; top: 64px; z-index: 2; background: var(--creux); padding-bottom: 6px; } #premiere .tete .consigne { margin-bottom: 8px; } #premiere .tete .consigne .retour { min-height: 0; } #premiere .bas .rangee { margin: 0; gap: 8px; } #premiere .table .place { width: 78px; } #premiere .table .rangee { margin-bottom: 8px; } #premiere .petites { flex-wrap: wrap; gap: 6px 16px; min-height: 44px; align-items: center; } #premiere .petites .mini { width: 32px; }
+#premiere .petite-main { flex-wrap: wrap; padding-top: 8px; } #premiere .petite-main .c { width: 78px; } #premiere .petite-main .chere { opacity: .6; }
+#premiere .fin { background: var(--carte); border-radius: 18px; padding: 16px 20px; } #premiere .fin h2 { margin-top: 0; }
+@media (max-width: 960px) { #premiere .tete { top: 100px; } }
+@media (max-width: 700px) { #premiere .plateau { scroll-margin-top: -70px; } #premiere .tete { top: 0; } }
+@media (max-width: 480px) { #premiere .jeux-choix { display: grid; grid-template-columns: 1fr 1fr; } #premiere .jeux-choix button { font-size: 14px; padding-inline: 8px; } #premiere .plateau { padding: 8px; } #premiere :is(.place, .c:not(.scene, .mini)) { width: 92px; } #premiere .table .place { width: 66px; } #premiere .table .petite-main .c { width: 57px; } #premiere .petite-main { gap: 6px; } #premiere .bas button { padding: 9px 14px; font-size: 15px; } #premiere .scene { width: 46px; } #premiere .scenes { gap: 20px; min-height: 74px; } #premiere .main { min-height: 142px; } }
+@media (prefers-reduced-motion: reduce) { #premiere * { animation: none !important; transition: none !important; } }
+</style>
+<p class="sous">Apprends à jouer en jouant, sans avoir de cartes. Des mini-jeux courts, avec la règle expliquée à chaque coup.</p>
+<noscript><p class="bandeau">Cette page a besoin de JavaScript.</p></noscript>
+<div id="premiere" hidden>
+<div class="jeux-choix" role="group" aria-label="Choisir un mini-jeu"></div>
+<div class="plateau"></div></div>
+<p>Les cartes de ces mini-jeux sont des exemples dessinés pour le site. Les numéros entre parenthèses renvoient au règlement officiel, résumé dans <a href="regles.html">Règles et lexique</a>.</p>

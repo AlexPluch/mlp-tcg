@@ -16,10 +16,11 @@ Toutes les bases en français, sans voix : tout est écrit à l'écran, avec un 
 
 ## Ta première partie, pas à pas
 
-1. **Regarde la vidéo** juste au-dessus. Kayou a aussi la sienne : [Learn to Play with Twilight Sparkle & Pinkie Pie](https://www.youtube.com/watch?v=F1PQVxPw8BI) (8 min, en anglais).
-2. **Garde l'aide de jeu à côté de toi** : [2 pages avec des schémas](aide-de-jeu.html), à imprimer ou à lire sur ton téléphone.
-3. **Joue les 2 premiers tours cartes visibles.** Il n'y a pas encore de combat : c'est le bon moment pour poser des questions.
-4. **Une question pendant la partie ?** Elle est peut-être dans la [FAQ](faq.html). Sinon, cherche dans les [règles détaillées](regles.html).
+1. **Essaie les mini-jeux** : [Ta première partie](premiere-partie.html), six jeux courts pour apprendre sans avoir de cartes.
+2. **Regarde la vidéo** juste au-dessus. Kayou a aussi la sienne : [Learn to Play with Twilight Sparkle & Pinkie Pie](https://www.youtube.com/watch?v=F1PQVxPw8BI) (8 min, en anglais).
+3. **Garde l'aide de jeu à côté de toi** : [2 pages avec des schémas](aide-de-jeu.html), à imprimer ou à lire sur ton téléphone.
+4. **Joue les 2 premiers tours cartes visibles.** Il n'y a pas encore de combat : c'est le bon moment pour poser des questions.
+5. **Une question pendant la partie ?** Elle est peut-être dans la [FAQ](faq.html). Sinon, cherche dans les [règles détaillées](regles.html).
 
 ## Un tour complet en exemple
 
