@@ -185,6 +185,47 @@ function podium(t) {   // 17,5 à 22 s
   g.globalAlpha = prog(u, .8, .4); boite(130, 1690, 820, 66, 33, '#2b1f3dd9'); ecrit(`Source : DreamTCG, ${TOTAL} decks, surtout en Thaïlande`, W / 2, 1726, 34, '#fff'); g.globalAlpha = 1;
 }
 
+// Vidéo « defi1 », série « À toi de jouer » : une situation, un compte à rebours, la réponse jouée. Règles 404.3.4a, 404.4.1, 404.4.2 et 304.5
+const CX = [215, 540, 865], YL = 575, YM = 825, FD = '#4a2a86';
+function carteP(x, y, e, r, o, camp, a = 1) {   // un personnage : coût en haut à gauche, Inspiration en bas à droite, comme sur les cartes du site
+  place(x, y, e, r, () => { g.shadowColor = '#2b104055'; g.shadowBlur = 22; g.shadowOffsetY = 12; boite(-110, -152, 220, 304, 26, camp); g.shadowColor = 'transparent'; g.save(); g.beginPath(); g.roundRect(-98, -140, 196, 280, 16); g.clip(); g.fillStyle = degrade(-140, 140, '#bfe3ff', '#fff3d6'); g.fillRect(-98, -140, 196, 280); rond(0, 190, 170, '#a5dcc4'); poney(8, 6, .4, .12, ...o.p); g.restore();
+    g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(-66 + 50 * Math.cos(i * PI / 3 + PI / 6), -106 + 50 * Math.sin(i * PI / 3 + PI / 6)); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 9; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#4a2360'; g.fill(); ecrit(o.cout, -66, -100, 66, '#fff');
+    rond(58, 96, 60, '#fff'); rond(58, 96, 51, '#ffc93c'); ecrit(o.insp, 58, 104, 78, '#4a2360'); }, a);
+}
+const LUI4 = { cout: 2, insp: 4, p: ['#cfe6fb', ['#3f6fc4', '#fff', '#8ec9f2']] }, GRAND = { cout: 3, insp: 5, p: ['#ffe0c4', ['#35b8ad', '#ff8f7a', '#ffd66e']] }, PETIT = { cout: 1, insp: 2, p: ['#ffd3e2', ['#c2408a', '#ff9ec4', '#fff']] };
+const CHOIX = ['A.  Le 5 à gauche, le 2 au milieu', 'B.  Le 5 au milieu, le 2 à droite', "C.  Impossible : son Plan bloque"];
+function table1(t, { pion = 2, plan = 0, mg = 0, md = 0, lui = 1, paye = 0, vus = 9 }) {   // vus : ce qui est déjà apparu, en secondes depuis le début de la situation
+  ['I', 'II', 'III', 'IV'].forEach((s, i) => { const x = 180 + i * 240, k = rebond(prog(vus, .1 + i * .08, .4)); place(x, 365, k, 0, () => { boite(-100, -58, 200, 116, 28, i === 3 ? '#ffe07a' : '#ffffffd9'); ecrit(s, i === 2 || i === 3 ? -52 : 0, 8, 60, FD); }); });
+  if (vus > .5) place(180 + pion * 240 + 34, 362 - 60 * Math.sin(PI * (pion % 1)), rebond(prog(vus, .5, .4)), .08 * Math.sin(t * 5), () => { rond(0, 0, 46, '#d8438c'); etoile(0, 0, 25, '#fff'); });
+  if (plan < 1) { const k = rebond(prog(vus, 2.1, .4)); dos(934 + 200 * plan, 366 - 260 * plan, .42 * k, .06 * Math.sin(t * 6) + plan * 2, '#1668a8'); }
+  CX.forEach((x, i) => { const k = rebond(prog(vus, .2 + i * .1, .4)); place(x, 700, k, 0, () => { boite(-148, -240, 296, 480, 34, '#ffffff3a'); g.setLineDash([16, 14]); g.lineWidth = 5; g.strokeStyle = '#ffffffb0'; for (const y of [YL, YM]) { g.beginPath(); g.roundRect(-82, y - 700 - 112, 164, 224, 20); g.stroke(); ecrit(y === YL ? 'en face' : 'toi', 0, y - 700, 36, '#ffffffd0'); } g.setLineDash([]); }); });
+  if (lui > 0) carteP(CX[0], YL, .74 * rebond(prog(vus, .6, .4)), 0, LUI4, '#2f7fc4', lui);
+  const km = rebond(prog(vus, 4.1, .4)), pose = (de, o, vers, q) => { const p = doux(q); carteP(mix(de, vers, p), mix(1085, YM, p) - 90 * Math.sin(PI * p), mix(.62, .74, p) * km, 0, o, '#d8438c'); };
+  for (let i = 0; i < 4; i++) { const kk = rebond(prog(vus, 4.4 + i * .08, .35)), inc = doux(borne(paye * 4 - i)); place(610 + i * 112, 1085, kk * .3, inc * PI / 2, () => { boite(-110, -152, 220, 304, 26, '#fff'); boite(-92, -134, 184, 268, 18, inc > .5 ? '#7fae95' : '#2f9e62'); etoile(0, 0, 62, '#fff6d8'); }); }
+  return pose;
+}
+function situation(t) {   // 2,5 à 14,5 s
+  const u = t - 2.5; g.save(); rayons(t, 0, 760); const l = [['Une étape, et tu gagnes !', 0, 2], ['Mais son Plan bloque la IV', 2, 4], ['2 cartes, 4 Scènes pour payer', 4, 6], ['Comment gagner ce tour-ci ?', 6, 99]].find(x => u < x[2]);
+  const rebours = u > 6.8, d = DECKS[0][4]; texte(l[0], 215, u > 6 ? 62 : 68, { t: u - l[1], a: .05, c: '#fff', bord: d, x: u > 6 ? 455 : W / 2, esp: .03 });
+  const pose = table1(t, { vus: u }); pose(205, GRAND, 0, 0); pose(370, PETIT, 0, 0);
+  if (u > 4.2 && u < 6) { g.globalAlpha = prog(u, 4.3, .3); ecrit('En haut : le coût. En bas : l\'Inspiration.', W / 2, 1260, 46, '#fff', d); ecrit("Aucune carte n'a d'effet.", W / 2, 1330, 46, '#fff', d); g.globalAlpha = 1; }
+  CHOIX.forEach((s, i) => { const k = sortie(prog(u, 6.2 + i * .25, .4)); if (k <= 0) return; g.save(); g.globalAlpha = k; g.translate((1 - k) * 200, 0); boite(70, 1210 + i * 112, 900, 94, 47, '#fff'); g.font = `700 48px ${POLICE}`; g.fillStyle = FD; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(s, 112, 1262 + i * 112); g.restore(); });
+  if (rebours) { const q = u - 7, reste = Math.max(1, 5 - Math.floor(Math.max(0, q))), p = q - Math.floor(q); place(945, 205, rebond(prog(u, 6.8, .3)), 0, () => { rond(0, 0, 86, '#ffffff33'); g.strokeStyle = '#ffd95e'; g.lineWidth = 15; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 78, -PI / 2, -PI / 2 + TAU * (1 - borne(q / 5))); g.stroke(); place(0, 8, q < 0 ? 1 : 1 + .4 * (1 - sortie(borne(p * 3))), 0, () => ecrit(reste, 0, 0, 104, '#fff', d)); }); }
+  g.restore();
+}
+function solution(t) {   // 14,5 à 26,5 s : la réponse B est jouée, puis « pourquoi pas A »
+  const v = t - 14.5, d = DECKS[0][4]; g.save(); rayons(t, 0, 760); secousse(v - .16); secousse(v - 6.4);
+  const pion = 2 + doux(prog(v, 5.4, .8)), plan = prog(v, 3.5, .7), pose = table1(t, { pion, plan, paye: prog(v, 1, 1) });
+  const vise = (i, a, b) => { if (v > a && v < b) { g.lineWidth = 12; g.strokeStyle = '#ffd23f'; g.beginPath(); g.roundRect(CX[i] - 148, 460, 296, 480, 34); g.stroke(); } }; vise(1, 2.7, 4.5); vise(2, 4.5, 6.4);
+  pose(205, GRAND, CX[1], prog(v, 1, .7)); pose(370, PETIT, CX[2], prog(v, 1.5, .7));
+  if (v < 1.9) tampon('RÉPONSE B', W / 2, 1290, 120, prog(v, 0, .18), '#1f9d63'); jet(W / 2, 1290, prog(v, .15, .7), 520, 26);
+  const dit = (s, y, a, b, o = {}) => { if (v >= a && v < b) texte(s, y, o.n ?? 66, { t: v - a, a: .02, c: o.c ?? '#fff', bord: d, esp: .025 }); };
+  dit('Deux voies libres = 2 actions', 215, 1.2, 6); dit('Au milieu : Intervene', 1255, 2.7, 4.5, { c: '#ffe58f', n: 78 }); dit('Son Plan IV est retiré', 1355, 3, 4.5); dit('À droite : Promote', 1255, 4.5, 6.2, { c: '#ffe58f', n: 78 }); dit("Tu passes à l'étape IV", 1355, 4.8, 6.2);
+  if (v > 6.2) { texte('Gagné !', 215, 100, { t: v - 6.2, a: 0, c: '#ffe58f', bord: d }); jet(900, 365, prog(v, 6.3, .8), 420, 28);
+    texte('Et la réponse A ?', 1235, 74, { t: v, a: 7.6, c: '#ffe58f', bord: d, esp: .03 }); texte('Ton 5 bat le 4, mais gagner un Contact', 1335, 50, { t: v, a: 8.1, c: '#fff', bord: d, esp: .02 }); texte("ne donne pas d'action. Il t'en manque une.", 1405, 50, { t: v, a: 8.6, c: '#fff', bord: d, esp: .02 }); if (v > 9.2) { g.globalAlpha = prog(v, 9.2, .3); ecrit('Règles 404.3.4a, 404.4.1 et 404.4.2', W / 2, 1490, 38, '#fff', d); g.globalAlpha = 1; } }
+  g.restore();
+}
+
 // Passage d'une scène à l'autre : un iris en étoile, bordé d'arc-en-ciel
 function vers(t, a, d, avant, apres, x = W / 2, y = 960) {
   const k = prog(t, a - d / 2, d); if (k <= 0) return avant(); if (k >= 1) return apres();
@@ -200,6 +241,7 @@ function render(t) {
     regles: () => [[0, () => titre(t, '5 règles', "qu'on oublie tout le temps", ['#c2408a', '#f08fb4', '#ffc9b8', '#ffeec9'])], ...REGLES.map((_, i) => [4 + 4.5 * i, () => regle(i, t)]), [26.5, () => fin(t, 'Toutes les règles', 'en français', 26.5)]],
     mulligan: () => [[0, () => titre(t, 'Garder', 'ou mulligan ?', ['#3f3a9c', '#7f66d6', '#f2a6cf', '#ffe0bd'])], [4, () => main(0, t)], [14.5, () => main(1, t)], [25, () => repere(t)], [29.5, () => fin(t, 'Entraîne-toi', 'avec 6 decks', 29.5)]],
     decks: () => [[0, () => titre(t, 'Les 3 decks', 'les plus joués', ['#2f7fc4', '#8fc4f2', '#ffd0dd', '#ffeec4'])], ...[2, 1, 0].map((q, i) => [4 + 4.5 * i, () => trio(q, t)]), [17.5, () => podium(t)], [22, () => fin(t, '7 guides de deck')]],
+    defi1: () => [[0, () => titre(t, 'À toi de jouer', 'Trouve le coup gagnant', ['#4b3aa8', '#9a63d0', '#ff9fc4', '#ffdcb0'])], [2.5, () => situation(t)], [14.5, () => solution(t)], [26.5, () => fin(t, 'Tu avais trouvé ?', 'Dis-le en commentaire', 26.5)]],
   }[VIDEO]();
   let i = S.findLastIndex(s => t >= s[0]); const d = .5, suiv = S[i + 1];
   if (suiv && t > suiv[0] - d / 2) vers(t, suiv[0], d, S[i][1], suiv[1], W / 2, 860); else if (i && t < S[i][0] + d / 2) vers(t, S[i][0], d, S[i - 1][1], S[i][1], W / 2, 860); else S[i][1]();

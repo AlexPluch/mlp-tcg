@@ -8,7 +8,7 @@
 
 Tout est dessiné et composé ici : aucun personnage, logo, visuel de carte ni musique de Hasbro ou Kayou.
 Vidéos : tcg (le jeu en 25 s), poney (quel poney es-tu ?), meta et decks (chiffres de assets/meta.json),
-         regles (5 règles qu'on oublie), mulligan (garder ou mulligan ?).
+         regles (5 règles qu'on oublie), mulligan (garder ou mulligan ?), defi1 (« À toi de jouer » : une situation, un compte à rebours, la réponse).
 Usage : python3 -I recap_video.py [--dry-run] [--seulement meta] [--site-seulement] [--musique-seulement]
 Dépendances déjà présentes : google-chrome, ffmpeg, node (pour piloter Chrome), python3-numpy.
 """
@@ -88,6 +88,18 @@ Site de fan, non officiel.
 
 #MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #JeuDeCartes #Quiz
 """},
+    # Série « À toi de jouer » : une situation par vidéo. « site: False » : pas de version légère dans docs/ tant que la vidéo n'est pas publiée
+    "defi1": {
+        "ton": 1, "duree": 30.5, "site": False, "coupes": [2.5, 14.5, 26.5], "coups": [4.6, 6.6, 9.5, 10.5, 11.5, 12.5, 13.5, 18.0], "eclats": [14.5, 20.5], "attente": [(10, 14.5)],
+        "texte": """À toi de jouer ! 🦄 Une étape te sépare de la victoire au My Little Pony TCG. A, B ou C ?
+Mets pause si tu veux, puis donne ta réponse en commentaire 👇
+
+Les cartes sont des exemples dessinés, sans aucun effet. Règles 404.3.4a, 404.4.1 et 404.4.2 du règlement officiel v1.3.0.
+Entraîne-toi avec six mini-jeux gratuits : {site}/premiere-partie.html
+Site de fan, non officiel.
+
+#MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #JeuDeCartes #Quiz
+"""},
     "decks": {
         "ton": 5, "coupes": [4, 8.5, 13, 17.5, 22], "coups": [5.3, 9.8, 14.3, 17.9, 18.2, 18.6], "eclats": [5.3, 9.8, 14.3, 19],
         "texte": """Les 3 decks les plus joués au My Little Pony TCG en décembre 🏆 Le tien est dedans ?
@@ -123,6 +135,8 @@ const [url, dossier, k, n, total, ips] = process.argv.slice(2), att = ms => new 
 
 def version_site(nom: str) -> None:
     """Version légère pour docs/ : 720 × 1280, et la couverture à la même taille."""
+    if not VIDEOS[nom].get("site", True):
+        return
     source, cible = SORTIE / f"recap-{nom}.mp4", DOCS / f"mini-{nom}.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-vf", "scale=720:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", "27",
                     "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", str(cible)], check=True)
@@ -179,7 +193,7 @@ def main() -> None:
         adresse = f"{SCENE.as_uri()}?video={nom}&site={quote(SITE)}&decks={quote(','.join(f'{NOMS[k]}:{n}' for k, n in decks.items()))}"
         texte = VIDEOS[nom]["texte"].format(site=SITE, total=sum(decks.values()), premier=decks["rainbow-dash"])
         duree = VIDEOS[nom].get("duree", 26)
-        print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt et docs/mini-{nom}.mp4, .jpg")
+        print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt{f' et docs/mini-{nom}.mp4, .jpg' if VIDEOS[nom].get("site", True) else ""}")
         if a.dry_run:
             print(f"  aperçu : {adresse}&t=8")
         elif a.musique_seulement:
