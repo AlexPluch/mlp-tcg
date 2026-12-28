@@ -19,7 +19,7 @@ body:not(.p-index, .p-deck)::before { content: ""; position: absolute; top: 74px
 header { background: var(--barre); padding: 8px 20px 12px; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; position: sticky; top: 0; z-index: 3; }
 header::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: linear-gradient(90deg, #ff7d9c 0 16.6%, #ffab6b 0 33.3%, #ffe07a 0 50%, #8fe3a4 0 66.6%, #7cc8f5 0 83.3%, #b79af0 0); }
 .marque { display: flex; align-items: center; gap: 8px; font: 700 23px/1 var(--police); color: #fff; text-decoration: none; }
-.marque svg { width: 46px; height: 34px; }
+.marque svg { width: 38px; height: 41px; margin-block: -4px; }
 nav { display: flex; flex-wrap: wrap; gap: 6px; }
 nav a { color: var(--encre); text-decoration: none; padding: 5px 12px; border-radius: 16px; }
 header nav a { color: #f3e8ff; }

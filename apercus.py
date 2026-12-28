@@ -28,7 +28,7 @@ h1 { margin: 0; line-height: 1; } p { margin: 0; }
   background: radial-gradient(circle 300px at 275px 50%, var(--clair), var(--bande, var(--fonce))); }
 .deck-lien::before { content: ""; position: absolute; width: 2600px; aspect-ratio: 1; left: 275px; top: 50%; translate: -50% -50%; background: repeating-conic-gradient(#0000002b 0 12.8deg, transparent 0 25.7deg); }
 .deck-lien > * { position: relative; } .deck-lien > svg { width: 430px; } .deck-lien h1 { color: #fff; font-size: 92px; } .deck-lien p { font: 700 38px/1.25 var(--police); margin-top: 22px; }
-.deck-lien .marque { margin-top: 54px; font-size: 40px; gap: 14px; } .deck-lien .marque svg { width: 84px; height: 62px; }"""
+.deck-lien .marque { margin-top: 54px; font-size: 40px; gap: 14px; } .deck-lien .marque svg { width: 88px; height: 92px; }"""
 
 
 def pages() -> dict:

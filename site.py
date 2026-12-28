@@ -358,7 +358,7 @@ def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": objets}, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
-ICONES = ["icone-192.png", "icone-512.png"]                      # l'emoji licorne de la police libre Noto, pas un visuel du jeu
+ICONES = ["icone-192.png", "icone-512.png", "icone-96.png"]      # notre logo, dessiné par logo.py ; la troisième est celle de l'onglet
 MANIFESTE = {"name": f"{NOM_SITE} : règles, decks et outils", "short_name": NOM_SITE, "lang": "fr", "start_url": "./", "scope": "./", "id": "./",
              "display": "standalone", "background_color": "#a99cf0", "theme_color": "#5c2f9c",
              "icons": [{"src": f, "sizes": f"{t}x{t}", "type": "image/png", "purpose": u} for f, t in zip(ICONES, (192, 512)) for u in ("any", "maskable")],
@@ -521,7 +521,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 {apercu(deck)}<meta name="theme-color" content="#5c2f9c" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#120d2e" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icone-192.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icone-96.png">
 {avance}<link rel="preload" href="manjari-gras.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={empreinte(CSS)}">
 <script src="site.js?v={empreinte(JS)}" data-visuels="visuels.js?v={empreinte(VISUELS)}" data-recherche="recherche.js?v=__RECHERCHE__" defer></script>

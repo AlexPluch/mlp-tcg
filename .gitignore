@@ -8,6 +8,7 @@
 !/musique.py
 !/tuto_video.py
 !/apercus.py
+!/logo.py
 !/files/
 !/assets/
 !/docs/
@@ -29,7 +30,7 @@
 *.webp
 *.png
 *.jpg
-# Sauf l'icône du site (emoji de la police libre Noto, pas un visuel du jeu)
+# Sauf l'icône du site (notre logo, logo.py)
 !/assets/icone-*.png
 !/docs/icone-*.png
 # Couvertures de nos mini-vidéos : dessins originaux du site
