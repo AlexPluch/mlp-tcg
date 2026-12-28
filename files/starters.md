@@ -71,7 +71,7 @@ Je n'ai aucun lien avec ces boutiques, et je ne touche rien si tu y achètes.
 
 ## Les autres extensions
 
-Au 22 décembre 2026, je n'ai trouvé que les starters et Fantasy Wonderland en vente en France. Les extensions 2 à 4 sont sorties au Royaume-Uni en décembre. Avant de commander à l'étranger :
+Au 22 décembre 2026, je n'ai trouvé que les starters et Fantasy Wonderland en vente en France. Au Royaume-Uni, la quatrième, Hearth's Warming Eve, est sortie [le 11 décembre](extensions.html#les-sorties-en-anglais). Avant de commander à l'étranger :
 
 - vérifie que la boîte est **en anglais** : il existe des éditions dans d'autres langues, dont le chinois ;
 - compte la TVA et les frais de douane pour un envoi depuis le Royaume-Uni ou les États-Unis ;

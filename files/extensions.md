@@ -6,15 +6,15 @@ Le jeu avance vite : quatre extensions existent maintenant en anglais. Voici où
 
 | Extension | Code | Amérique du Nord | Royaume-Uni | Nouveauté | Cartes |
 |---|---|---|---|---|---|
-| Fantasy Wonderland | BP01 | 1er mai 2026 | 4 décembre 2026 | La base du jeu, avec les 6 starters | 191 |
-| Discord!!! | BP02 | date non trouvée | 4 décembre 2026 | Beaucoup de cartes liées aux Événements (Twilight) et aux Objets (Pinkie Pie) | 191 |
-| Nightmare Night | BP03 | septembre 2026 | 4 décembre 2026 | Les jetons **Treat** | 190 |
+| Fantasy Wonderland | BP01 | 1er mai 2026 | date non trouvée | La base du jeu, avec les 6 starters | 191 |
+| Discord!!! | BP02 | date non trouvée | date non trouvée | Beaucoup de cartes liées aux Événements (Twilight) et aux Objets (Pinkie Pie) | 191 |
+| Nightmare Night | BP03 | septembre 2026 | date non trouvée | Les jetons **Treat** | 190 |
 | Hearth's Warming Eve | BP04 | 30 octobre 2026 | 11 décembre 2026 | Les jetons **Present** | 197, dont 6 jetons Present |
 | The Coronation | 5e extension | 19 février 2027 | pas annoncée | Trois nouvelles mécaniques : Leap In, Revelation et Triumph | – |
 
 Les versions Shining sont comprises dans le nombre de cartes, repris de [Collectable Cartel](https://collectablecartel.com.au/blogs/news/my-little-pony-tcg-rarity-pull-rate-guide).
 
-Sources : [Kayou](https://www.kayouofficial.com/en-US/series/series-27z4pa09) (Nightmare Night), [Vimini Toys](https://viminitoys.com/en/my-little-pony-tcg-fantasy-wonderland-kayou/) (Fantasy Wonderland et Hearth's Warming Eve), [Collector's Edge](https://collectorsedge.co.uk/pages/how-to-play-my-little-pony-tcg) (Royaume-Uni), [ICv2](https://icv2.com/articles/news/view/63860/new-mylp-tcg-booster-set-gallops-toward-retail) (The Coronation).
+Sources : [Kayou](https://www.kayouofficial.com/en-US/series/series-27z4pa09) (Nightmare Night), [Vimini Toys](https://viminitoys.com/en/my-little-pony-tcg-fantasy-wonderland-kayou/) (Fantasy Wonderland et Hearth's Warming Eve), [Collector's Edge](https://collectorsedge.co.uk/pages/how-to-play-my-little-pony-tcg) (Hearth's Warming Eve au Royaume-Uni), [ICv2](https://icv2.com/articles/news/view/63860/new-mylp-tcg-booster-set-gallops-toward-retail) (The Coronation).
 
 **Et en France ?** Je n'ai trouvé que les starters et Fantasy Wonderland dans les boutiques en ligne : prix et conseils dans [Starters et achats](starters.html#les-prix-releves). Pour The Coronation, aucune date française n'est annoncée ([Palais des Goodies](https://www.palais-des-goodies.fr/blog/jeux-de-societe/my-little-pony-tcg-the-coronation.html)).
 
