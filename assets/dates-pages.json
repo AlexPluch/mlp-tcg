@@ -1,7 +1,11 @@
 {
  "a-propos.html": {
-  "date": "2026-12-25",
-  "texte": "4c72e773"
+  "date": "2026-12-28",
+  "texte": "e27258d9"
+ },
+ "actualites.html": {
+  "date": "2026-12-28",
+  "texte": "4f111cb9"
  },
  "aide-de-jeu.html": {
   "date": "2026-12-28",
@@ -53,7 +57,7 @@
  },
  "index.html": {
   "date": "2026-12-28",
-  "texte": "0d35d90d"
+  "texte": "a5f2b060"
  },
  "mentions.html": {
   "date": "2026-12-28",
