@@ -2,7 +2,7 @@
  "name": "Poney TCG : règles, decks et outils",
  "short_name": "Poney TCG",
  "lang": "fr",
- "start_url": "index.html",
+ "start_url": "./",
  "scope": "./",
  "id": "./",
  "display": "standalone",

@@ -52,6 +52,8 @@ ESSAIS = [(s, f"{nom} (chapitre 1)", f"decks-chapitre1.json#{s}") for s, nom in
 CHAPITRE_1 = ["rainbow-dash", "applejack", "fluttershy", "rarity", "twilight-sparkle", "pinkie-pie"]
 # Outils interactifs : assets/outil-<slug>.html (texte) et .js, sans donnée envoyée nulle part
 OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact"), ("quiz", "Quel poney es-tu ?"), ("collection", "Ma collection")]
+# Outils en préparation : écrits seulement dans prive/site, jamais dans docs/. Pour publier : passer la ligne dans OUTILS, avec menu, titres et mentions
+BROUILLONS = [("premiere-partie", "Ta première partie")]
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions et litiges"),
             ("regles", "regles.md", "Règles et lexique"),
             ("meta", "meta.md", "La méta du My Little Pony TCG"), ("competition", "competition.md", "Guide des tournois"),
@@ -354,13 +356,14 @@ def json_ld(titre: str, fichier: str, description: str, rubrique: tuple) -> str:
 
 
 ICONES = ["icone-192.png", "icone-512.png"]                      # l'emoji licorne de la police libre Noto, pas un visuel du jeu
-MANIFESTE = {"name": f"{NOM_SITE} : règles, decks et outils", "short_name": NOM_SITE, "lang": "fr", "start_url": "index.html", "scope": "./", "id": "./",
+MANIFESTE = {"name": f"{NOM_SITE} : règles, decks et outils", "short_name": NOM_SITE, "lang": "fr", "start_url": "./", "scope": "./", "id": "./",
              "display": "standalone", "background_color": "#a99cf0", "theme_color": "#5c2f9c",
              "icons": [{"src": f, "sizes": f"{t}x{t}", "type": "image/png", "purpose": u} for f, t in zip(ICONES, (192, 512)) for u in ("any", "maskable")],
              "shortcuts": [{"name": n, "url": f} for f, n in (("partie.html", "Compagnon de partie"), ("tournoi.html", "Organiser un tournoi"), ("defi.html", "Défi du jour"))]}
 
-# Le navigateur récupère une page du site dès qu'on survole ou touche son lien (Chrome, Edge ; ignoré ailleurs)
-PRECHARGE = json.dumps({"prefetch": [{"where": {"href_matches": "/*.html*"}, "eagerness": "moderate"}]})
+# Le navigateur récupère une page du site dès qu'on survole ou touche son lien (Chrome, Edge ; ignoré ailleurs).
+# Un sélecteur et pas « href_matches » : Google a pris le motif « /*.html* » pour une adresse et l'a classé en 404 (2026-12-25).
+PRECHARGE = json.dumps({"prefetch": [{"where": {"selector_matches": "a[href*='.html']:not([href*=':'])"}, "eagerness": "moderate"}]})
 
 
 def apercu(deck: str) -> str:
@@ -496,6 +499,9 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
     marque = f"{NOM_SITE} 🔒 privé" if COIN else NOM_SITE
     deck = actif.removeprefix("poney-").removesuffix(".html") if actif.startswith("poney-") else ""
     classe, style = ("p-deck", couleurs(deck)) if deck else ("p-" + actif.removesuffix(".html"), "")
+    # L'accueil a une seule adresse, « / ». Le site privé garde index.html : il s'ouvre aussi depuis le dossier, sans serveur
+    accueil = "index.html" if COIN else "./"
+    menu, corps = (x.replace('href="index.html"', f'href="{accueil}"') for x in (menu, corps))
     return f"""<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -519,7 +525,7 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
 <script type="speculationrules">{PRECHARGE}</script>
 {json_ld(titre, actif, description, rubrique)}
 </head><body class="{classe}"{style}>
-{evite}<header><a class="marque" href="index.html">{MARQUE}{marque}</a><nav aria-label="Menu principal">{menu}</nav>{LOUPE}</header>
+{evite}<header><a class="marque" href="{accueil}">{MARQUE}{marque}</a><nav aria-label="Menu principal">{menu}</nav>{LOUPE}</header>
 <main id="contenu" tabindex="-1">
 {sous_menu}{corps}
 </main>
@@ -1316,8 +1322,13 @@ def page_a_propos() -> str:
 <p>Le site n'est lié ni à Hasbro ni à Kayou. Il n'affiche pas de publicité, ne vend rien et ne touche rien sur les achats faits dans les boutiques citées. Le reste est dans les <a href="mentions.html">mentions légales</a>.</p>"""
 
 
+def js_outil(slug: str) -> str:
+    """Le script d'un outil ; « /*DESSINS*/ » y est remplacé par les dessins communs aux vidéos."""
+    return (ASSETS / f"outil-{slug}.js").read_text(encoding="utf-8").replace("/*DESSINS*/", (ASSETS / "dessins.js").read_text(encoding="utf-8"))
+
+
 def page_outil(slug: str, titre: str, donnees: dict | None = None) -> str:
-    js = (ASSETS / f"outil-{slug}.js").read_text(encoding="utf-8")
+    js = js_outil(slug)
     bloc = f'<script type="application/json" id="donnees">{json.dumps(donnees, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")}</script>\n' if donnees else ""
     texte = (ASSETS / f"outil-{slug}.html").read_text(encoding="utf-8").replace("{{resultats}}", resultats_quiz())
     return f"<h1>{e(titre)}</h1>\n{texte}{bloc}<script src=\"outil-{slug}.js?v={empreinte(js)}\" defer></script>"
@@ -1557,8 +1568,11 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
     if coin:
         for slug, (titre, corps) in coin.pages(images).items():
             pages[f"{slug}.html"] = page(titre, f"{slug}.html", corps, maj, "Page personnelle, jamais publiée.")
+        for slug, titre in BROUILLONS:
+            pages[f"{slug}.html"] = page(titre, f"{slug}.html", page_outil(slug, titre), maj, "Brouillon, pas encore publié.")
+            pages[f"outil-{slug}.js"] = js_outil(slug)
     pages |= {"style.css": CSS, "site.js": JS, "visuels.js": VISUELS, "essai.js": (ASSETS / "essai.js").read_text(encoding="utf-8")}
-    pages |= {f"outil-{s}.js": (ASSETS / f"outil-{s}.js").read_text(encoding="utf-8") for s, _ in OUTILS}
+    pages |= {f"outil-{s}.js": js_outil(s) for s, _ in OUTILS}
     pages |= {f: (ASSETS / f).read_bytes() for f in (*ICONES, "manjari-gras.woff2", "ciel.svg")}
     pages["recherche.js"] = index_recherche(pages, cartes_1)
     version = empreinte(pages["recherche.js"])
