@@ -54,6 +54,15 @@ CHAPITRE_1 = ["rainbow-dash", "applejack", "fluttershy", "rarity", "twilight-spa
 OUTILS = [("tournoi", "Organisateur de tournoi"), ("analyse", "Analyseur de deck"), ("partie", "Compagnon de partie"), ("defi", "Le défi du Contact"), ("quiz", "Quel poney es-tu ?"), ("collection", "Ma collection"), ("premiere-partie", "Ta première partie")]
 # Outils en préparation : écrits seulement dans prive/site, jamais dans docs/. Pour publier : passer la ligne dans OUTILS, avec menu, titres et mentions
 BROUILLONS = []
+# Outils en essai : en ligne, mais accessibles seulement par leur lien. Ni menu, ni recherche, ni plan du site, ni copie hors ligne, et « noindex ».
+# Pour une vraie sortie : passer la ligne dans OUTILS, avec menu, titres et « Pour continuer »
+DISCRETES = [("vraie-partie", "Ta première vraie partie")]
+AVIS_ESSAI = """<p class="bandeau"><strong>Version d'essai.</strong> Joue une partie, puis réponds aux trois questions en bas de la page.</p>
+"""
+QUESTIONS_ESSAI = """<h2>Après ta partie, trois questions</h2>
+<ol><li>À quel moment as-tu hésité, ou pas su quoi faire ?</li><li>Avec tes mots, comment gagne-t-on ?</li><li>Aurais-tu envie d'en refaire une ?</li></ol>
+<p>Réponds simplement à la personne qui t'a envoyé ce jeu. Une capture d'écran aide beaucoup si quelque chose te paraît bizarre.</p>
+"""
 PAGES_MD = [("debuter", "debuter.md", "Débuter"), ("faq", "faq.md", "Questions et litiges"),
             ("regles", "regles.md", "Règles et lexique"),
             ("meta", "meta.md", "La méta du My Little Pony TCG"), ("competition", "competition.md", "Guide des tournois"),
@@ -501,6 +510,8 @@ def page(titre: str, actif: str, corps: str, maj: str, description: str = "", ti
     # Le site privé n'est pas en ligne : ni adresse de référence ni installation
     reference = '<meta name="robots" content="noindex">' if COIN else f'<meta name="robots" content="max-image-preview:large">\n<link rel="canonical" href="{adresse}">\n<link rel="manifest" href="manifest.webmanifest">'
     evite = '<a class="evite" href="#contenu">Aller au contenu</a>\n'
+    if actif in {f"{s}.html" for s, _ in DISCRETES}:
+        reference = '<meta name="robots" content="noindex">'
     if actif == "404.html":                                      # servie à n'importe quelle adresse : les liens partent de la racine du site
         reference, evite = f'<meta name="robots" content="noindex">\n<base href="{urllib.parse.urlparse(SITE).path}">', ""
     marque = f"{NOM_SITE} 🔒 privé" if COIN else NOM_SITE
@@ -1331,8 +1342,9 @@ def page_a_propos() -> str:
 
 
 def js_outil(slug: str) -> str:
-    """Le script d'un outil ; « /*DESSINS*/ » y est remplacé par les dessins communs aux vidéos."""
-    return (ASSETS / f"outil-{slug}.js").read_text(encoding="utf-8").replace("/*DESSINS*/", (ASSETS / "dessins.js").read_text(encoding="utf-8"))
+    """Le script d'un outil ; « /*DESSINS*/ » y est remplacé par les dessins communs aux vidéos, « /*MOTEUR*/ » par le moteur de jeu."""
+    return (ASSETS / f"outil-{slug}.js").read_text(encoding="utf-8").replace(
+        "/*DESSINS*/", (ASSETS / "dessins.js").read_text(encoding="utf-8")).replace("/*MOTEUR*/", (ASSETS / "moteur-partie.js").read_text(encoding="utf-8"))
 
 
 def page_outil(slug: str, titre: str, donnees: dict | None = None) -> str:
@@ -1623,10 +1635,15 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
         for slug, titre in BROUILLONS:
             pages[f"{slug}.html"] = page(titre, f"{slug}.html", page_outil(slug, titre), maj, "Brouillon, pas encore publié.")
             pages[f"outil-{slug}.js"] = js_outil(slug)
+    for slug, titre in DISCRETES:
+        corps = page_outil(slug, titre).replace("<noscript>", AVIS_ESSAI + "<noscript>", 1).replace("<h2>Bon à savoir</h2>", QUESTIONS_ESSAI + "<h2>Bon à savoir</h2>", 1)
+        pages[f"{slug}.html"] = page(titre, f"{slug}.html", corps, maj, "Une partie guidée pour apprendre à jouer, en version d'essai.")
+        pages[f"outil-{slug}.js"] = js_outil(slug)
+    discrets = {f for s, _ in DISCRETES for f in (f"{s}.html", f"outil-{s}.js")}
     pages |= {"style.css": CSS, "site.js": JS, "visuels.js": VISUELS, "essai.js": (ASSETS / "essai.js").read_text(encoding="utf-8")}
     pages |= {f"outil-{s}.js": js_outil(s) for s, _ in OUTILS}
     pages |= {f: (ASSETS / f).read_bytes() for f in (*ICONES, "manjari-gras.woff2", "ciel.svg")}
-    pages["recherche.js"] = index_recherche(pages, cartes_1)
+    pages["recherche.js"] = index_recherche({f: c for f, c in pages.items() if f not in discrets}, cartes_1)
     version = empreinte(pages["recherche.js"])
     pages = {f: typographie(c.replace("__RECHERCHE__", version)) if f.endswith(".html") else c for f, c in pages.items()}
     if not coin:
@@ -1638,10 +1655,10 @@ def construire(d: dict, images: dict, maj: str, coin=None) -> dict:
         pages["manifest.webmanifest"] = json.dumps(MANIFESTE, ensure_ascii=False, indent=1) + "\n"
         # La liste des fichiers gardés hors ligne, avec leur empreinte (tout sauf les vidéos et le plan du site)
         octets = lambda c: c if isinstance(c, bytes) else c.encode()
-        gardes = {f: hashlib.sha256(octets(c)).hexdigest()[:8] for f, c in pages.items()}
+        gardes = {f: hashlib.sha256(octets(c)).hexdigest()[:8] for f, c in pages.items() if f not in discrets}
         modele = (ASSETS / "sw.js").read_text(encoding="utf-8")
         liste = json.dumps(gardes, separators=(",", ":"))
-        pages["sitemap.xml"] = plan_du_site([f for f in pages if f not in REDIRECTIONS], d["dates"])
+        pages["sitemap.xml"] = plan_du_site([f for f in pages if f not in REDIRECTIONS and f not in discrets], d["dates"])
         pages["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n"
         pages["404.html"] = page("Page introuvable", "404.html", page_404(), maj, "Cette page n'existe pas ou a changé d'adresse.", f"Page introuvable – {NOM_SITE}").replace("__RECHERCHE__", version).replace("__DATE_FR__", maj).replace("__DATE_ISO__", datetime.date.today().isoformat())
         pages["sw.js"] = modele.replace("__FICHIERS__", liste).replace("__VERSION__", empreinte(modele + liste))
