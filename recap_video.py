@@ -36,6 +36,8 @@ FRANCE = [["twilight-sparkle"], ["rainbow-dash", "fluttershy", "applejack"], ["r
 
 # Pour la musique (musique.py) : coupes = passages en étoile, sur un premier temps (1 s + 1,5 s par mesure) ; coups = ce qui tombe à l'image ; eclats = révélations ;
 # attente = passages où la musique retient son souffle avant une réponse ; ton = hauteur, en demi-tons
+# generique = seconde où s'insère le générique (assets/generique.js, 1,5 s), juste après l'accroche : une des coupes, 4 en général. À mettre dans toute nouvelle vidéo.
+# Les autres temps et « duree » restent ceux de la vidéo sans générique : avec_generique décale tout. Les vidéos publiées avant le 2026-12-29 n'en ont pas.
 VIDEOS = {
     "tcg": {
         "ton": 0, "coupes": [4, 7, *(10 + 1.5 * i for i in range(6)), 19, 22], "coups": [8.25, 8.57, 8.89], "eclats": [],
@@ -111,6 +113,21 @@ Site de fan, non officiel.
 #MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #Meta #Decklist
 """},
 }
+
+
+def avec_generique(video: dict) -> dict:
+    """Les temps réels de la vidéo : ce qui suit le générique est décalé d'une mesure."""
+    g = video.get("generique")
+    if not g:
+        return video
+    if g not in video["coupes"]:
+        sys.exit(f"« generique » : {g} n'est pas une coupe de la vidéo ({video['coupes']})")
+    d = musique.MESURE
+    apres, avant = (lambda t: t + d if t >= g else t), (lambda t: t + d if t > g else t)          # une fin de passage à g reste avant le générique
+    return {**video, "duree": video.get("duree", 26) + d, "coupes": [g, *map(apres, video["coupes"])], **{k: [apres(t) for t in video[k]] for k in ("coups", "eclats")},
+            **{k: [(apres(a), avant(b)) for a, b in video[k]] for k in ("attente", "calme") if k in video}}
+
+
 CAPTURE = r"""
 const { spawn } = require('node:child_process'), { writeFileSync, mkdirSync, readFileSync, existsSync } = require('node:fs');
 const [url, dossier, k, n, total, ips] = process.argv.slice(2), att = ms => new Promise(r => setTimeout(r, ms));
@@ -148,9 +165,12 @@ def changer_musique(nom: str) -> None:
     cible = SORTIE / f"recap-{nom}.mp4"
     if not cible.exists():
         sys.exit(f"{cible} n'existe pas : lancer d'abord sans --musique-seulement")
+    reelle = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=duration", "-of", "csv=p=0", str(cible)], check=True, capture_output=True, text=True).stdout)
+    if abs(reelle - (prevue := avec_generique(VIDEOS[nom]).get("duree", 26))) > .1:
+        sys.exit(f"{cible} dure {reelle:.1f} s au lieu de {prevue} s (générique ajouté ou retiré ?) : relancer sans --musique-seulement")
     with tempfile.TemporaryDirectory(prefix="recap-") as d:
         son, neuf = Path(d) / "musique.wav", Path(d) / "video.mp4"
-        musique.ecrire(son, VIDEOS[nom])
+        musique.ecrire(son, avec_generique(VIDEOS[nom]))
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(cible), "-i", str(son), "-map", "0:v", "-map", "1:a", "-c:v", "copy", *SON, "-movflags", "+faststart", "-shortest", str(neuf)], check=True)
         cible.write_bytes(neuf.read_bytes())
     version_site(nom)
@@ -158,12 +178,12 @@ def changer_musique(nom: str) -> None:
 
 
 def produire(nom: str, adresse: str, texte: str) -> None:
-    cible, total, debut = SORTIE / f"recap-{nom}.mp4", int(VIDEOS[nom].get("duree", 26) * IPS), time.time()
+    cible, total, debut = SORTIE / f"recap-{nom}.mp4", int(avec_generique(VIDEOS[nom]).get("duree", 26) * IPS), time.time()
     with tempfile.TemporaryDirectory(prefix="recap-", ignore_cleanup_errors=True) as d:
         dossier = Path(d)
         (dossier / "capture.cjs").write_text(CAPTURE, encoding="utf-8")
         lots = [subprocess.Popen(["node", str(dossier / "capture.cjs"), adresse, d, str(k), str(CHROMES), str(total), str(IPS)]) for k in range(CHROMES)]
-        musique.ecrire(dossier / "musique.wav", VIDEOS[nom])
+        musique.ecrire(dossier / "musique.wav", avec_generique(VIDEOS[nom]))
         if any([x.wait() for x in lots]) or len(list(dossier.glob("[0-9]*.jpg"))) != total:
             sys.exit(f"{nom} : des images manquent, rien n'a été écrit dans output/")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(IPS), "-i", str(dossier / "%04d.jpg"), "-i", str(dossier / "musique.wav"),
@@ -192,8 +212,9 @@ def main() -> None:
     for nom in [a.seulement] if a.seulement else VIDEOS:
         adresse = f"{SCENE.as_uri()}?video={nom}&site={quote(SITE)}&decks={quote(','.join(f'{NOMS[k]}:{n}' for k, n in decks.items()))}"
         texte = VIDEOS[nom]["texte"].format(site=SITE, total=sum(decks.values()), premier=decks["rainbow-dash"])
-        duree = VIDEOS[nom].get("duree", 26)
-        print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt{f' et docs/mini-{nom}.mp4, .jpg' if VIDEOS[nom].get("site", True) else ""}")
+        duree, g = avec_generique(VIDEOS[nom]).get("duree", 26), VIDEOS[nom].get("generique")
+        adresse += f"&generique={g}" if g else ""
+        print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt{f' et docs/mini-{nom}.mp4, .jpg' if VIDEOS[nom].get("site", True) else ""}, {f'générique à {g} s' if g else 'sans générique'}")
         if a.dry_run:
             print(f"  aperçu : {adresse}&t=8")
         elif a.musique_seulement:

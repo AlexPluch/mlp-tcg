@@ -3,6 +3,7 @@
 <style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
 <script>const W = 1080, H = 1920, g = document.getElementById('c').getContext('2d');</script>
 <script src="dessins.js"></script>
+<script src="generique.js"></script>
 <script>
 const Q = new URLSearchParams(location.search), SITE = Q.get('site') || 'poneytcg.fr', VIDEO = Q.get('video') || 'tcg';   // tcg, poney, meta, regles, mulligan ou decks
 const DUREE = 26;
@@ -232,9 +233,8 @@ function vers(t, a, d, avant, apres, x = W / 2, y = 960) {
   avant(); const r = 2600 * k * k * k + 260 * k, forme = q => { g.beginPath(); for (let i = 0; i < 10; i++) { const s = i % 2 ? q * .55 : q, b = i * PI / 5 - PI / 2 + k; g.lineTo(x + s * Math.cos(b), y + s * Math.sin(b)); } g.closePath(); };
   ARC.forEach((c, i) => { forme(r + (6 - i) * 46 * (1 + k)); g.fillStyle = c; g.fill(); }); g.save(); forme(r); g.clip(); apres(); g.restore();
 }
-function render(t) {
-  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowColor = 'transparent';
-  const S = {
+const GENERIQUE = +(Q.get('generique') || 0);   // seconde où s'insère le générique ; 0 = pas de générique
+const scenes = t => ({
     tcg: () => [[0, () => titre(t)], [4, () => but(t)], ...DECKS.map((_, i) => [D0 + i * DD, () => deck(i, t)]), [19, () => starter(t)], [22, () => fin(t)]],
     poney: () => [[0, () => titre(t, 'Quel poney es-tu ?', '6 questions, 6 decks', ['#4b3aa8', '#9a63d0', '#ff9fc4', '#ffdcb0'])], ...QUIZ.map((_, i) => [4 + 3 * i, () => quiz(i, t)]), [22, () => fin(t, 'Alors, tu es qui ?', 'Dis-le en commentaire')]],
     meta: () => [[0, () => titre(t, 'La méta', 'de décembre', ['#4f86d9', '#9fc0f5', '#ffc9dd', '#ffe9c4'])], [4, () => tours(t)], [11.5, () => pinkie(t)], [16, () => france(t)], [22, () => fin(t, '7 guides de deck')]],
@@ -242,7 +242,11 @@ function render(t) {
     mulligan: () => [[0, () => titre(t, 'Garder', 'ou mulligan ?', ['#3f3a9c', '#7f66d6', '#f2a6cf', '#ffe0bd'])], [4, () => main(0, t)], [14.5, () => main(1, t)], [25, () => repere(t)], [29.5, () => fin(t, 'Entraîne-toi', 'avec 6 decks', 29.5)]],
     decks: () => [[0, () => titre(t, 'Les 3 decks', 'les plus joués', ['#2f7fc4', '#8fc4f2', '#ffd0dd', '#ffeec4'])], ...[2, 1, 0].map((q, i) => [4 + 4.5 * i, () => trio(q, t)]), [17.5, () => podium(t)], [22, () => fin(t, '7 guides de deck')]],
     defi1: () => [[0, () => titre(t, 'À toi de jouer', 'Trouve le coup gagnant', ['#4b3aa8', '#9a63d0', '#ff9fc4', '#ffdcb0'])], [2.5, () => situation(t)], [14.5, () => solution(t)], [26.5, () => fin(t, 'Tu avais trouvé ?', 'Dis-le en commentaire', 26.5)]],
-  }[VIDEO]();
+  })[VIDEO]();
+function render(t) {
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.shadowColor = 'transparent';
+  const D = DUREE_GENERIQUE, S = !GENERIQUE ? scenes(t) : [...scenes(t).filter(s => s[0] < GENERIQUE), [GENERIQUE, () => generique(t - GENERIQUE)],
+    ...scenes(t - D).filter(s => s[0] >= GENERIQUE).map(([debut, f]) => [debut + D, f])];   // la suite est décalée, ses secondes à elle ne changent pas
   let i = S.findLastIndex(s => t >= s[0]); const d = .5, suiv = S[i + 1];
   if (suiv && t > suiv[0] - d / 2) vers(t, suiv[0], d, S[i][1], suiv[1], W / 2, 860); else if (i && t < S[i][0] + d / 2) vers(t, S[i][0], d, S[i - 1][1], S[i][1], W / 2, 860); else S[i][1]();
 }

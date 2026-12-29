@@ -95,6 +95,21 @@ class Epique:
         for k, m in enumerate(SIGNATURE):
             self.poser(t + k * ecart, self.cuivre(m, tenue if k == 3 else ecart * .95), vol, -.15 + .1 * k, .35)
 
+    def generique(self, t):                                       # « La licorne bondit » : une mesure, calée sur assets/generique.js
+        self.poser(t, self.montee(.5), .16, 0, .3)
+        for k, vol, m in ((0, .34, 43), (1, .42, 43), (2, .72, 38)):                       # ta-ta-TOUM : la carte tremble
+            self.poser(t + k * PAS, self.tambour(m, .6), vol, 0, .25)
+        self.poser(t + .5, self.impact(1.6), .55, 0, .3)                                   # la licorne sort
+        self.poser(t + .5, self.claque(.3), .22, 0, .5)
+        self.signature(t + 1 - 3 * PAS, .30, PAS, 1.1)                                     # la dernière note tombe à 1 s
+        for m in (50, 57, 66):
+            self.poser(t + 1, self.cuivre(m, 1.1, .8), .13, 0, .5)
+        self.poser(t + 1, self.tambour(38, .9), .5, 0, .35)
+        x = temps(1.4)
+        for k, m in enumerate((86, 93, 98)):                                               # la corne brille : trois clochettes
+            cloche = sum(a * np.sin(2 * np.pi * hz(m + self.ton) * r * x) * np.exp(-x * c) for r, a, c in ((1, 1, 4), (2.76, .35, 9)))
+            self.poser(t + 1 + .045 * k, cloche, .05, -.3 + .3 * k, .6)
+
     # ---------- Composition ----------
     def composer(self):
         n = round((self.duree - 1 - DEBUT) / MESURE) + 1          # la dernière note tombe une seconde avant la fin
@@ -103,6 +118,7 @@ class Epique:
         coupes = {round(mesure(t)) for t in self.v["coupes"]}
         attente = {i for a, b in self.v.get("attente", []) for i in range(n) if a - .01 <= DEBUT + MESURE * i < b - .01}
         calme = {i for a, b in self.v.get("calme", []) for i in range(n) if a - .01 <= DEBUT + MESURE * i < b - .01}      # vidéo longue : en retrait pendant la lecture
+        generique = round(mesure(self.v["generique"])) if self.v.get("generique") else None
         retenue = {0, 1, n - 5, n - 4} | attente | calme
         self.poser(0, self.montee(1.0), .10, 0, .3)
         self.poser(DEBUT, self.impact(), .42, 0, .3)
@@ -113,6 +129,9 @@ class Epique:
                 self.signature(t - MESURE / 2, .30, PAS, 1.0)
                 self.poser(t, self.cuivre(50, 1.0), .3, 0, .5)
                 break
+            if i == generique:
+                self.generique(t)
+                continue
             if i in coupes:
                 self.poser(t, self.impact(1.8), .6 if i in (2, n - 3) else .42, 0, .3)
             if i in calme:
