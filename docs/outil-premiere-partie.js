@@ -233,7 +233,7 @@ const DECKS = [['Twilight Sparkle', 'Choisis le bon moment', 'livre', '#9a6be0',
     { texte: 'Ta voie est libre : tu as 1 action. Laquelle est possible ?', moi: { stade: 0, plans: [1, 1, 1, 1] }, lui: { stade: 0, plans: [1, 1, 1, 1] }, actions: 1,
       fin: 'Oui ! Intervene retire toujours le Plan de l\'étape la plus basse. L\'étape I est ouverte.' },
     { texte: 'Deux voies libres, donc 2 actions. Sers-toi des deux.', moi: { stade: 0, plans: [1, 1, 1, 1] }, lui: { stade: 0, plans: [0, 1, 1, 1] }, actions: 2,
-      fin: 'Bien joué. Une action par voie libre, et tu choisis Promote ou Intervene à chaque fois.' },
+      fin: 'Bien joué. Une action par voie libre, et tu choisis à chaque fois. Avec de vraies cartes, chaque Promote applique aussi l\'effet écrit sur ta carte Story (404.4.1).' },
     { texte: 'Tu es à l\'étape III, avec 2 actions. Gagne la partie !', moi: { stade: 3, plans: [0, 0, 1, 1] }, lui: { stade: 2, plans: [0, 0, 0, 1] }, actions: 2,
       fin: 'Gagné ! Arriver à l\'étape IV suffit, tout de suite (104.1).' }];
   function voie(n) {
@@ -357,7 +357,9 @@ const DECKS = [['Twilight Sparkle', 'Choisis le bon moment', 'livre', '#9a6be0',
         dire(peutPromote(moi, lui) ? `Son Plan ${ETAPES[moi.stade + 1]} n'est pas là : les deux actions ${peutIntervene(lui) ? 'sont possibles.' : 'ne le sont pas, il n\'a plus de Plan. Avance !'}` : `Son Plan ${ETAPES[moi.stade + 1]} bloque ton étape ${ETAPES[moi.stade + 1]}.`);
         for (;;) {
           const v = await T.bouton([['Promote : avancer', 'p'], ['Intervene : retirer un Plan', 'i']]);
-          if (v === 'p') { if (!peutPromote(moi, lui)) { dire(bloque(moi), 'non'); continue; } promote(moi); dire(`Tu passes à l'étape ${ETAPES[moi.stade]}.`, 'oui'); break; }
+          if (v === 'p') { if (!peutPromote(moi, lui)) { dire(bloque(moi), 'non'); continue; } promote(moi);
+            const effet = guide && moi.stade === 1; if (effet) moi.main.push(moi.pioche.pop());      // l'effet de la carte Story, comme dans files/debuter.md
+            dire(`Tu passes à l'étape ${ETAPES[moi.stade]}.${effet ? ' L\'effet écrit sur cette carte Story s\'applique : ici, tu pioches 1 carte (404.4.1).' : ''}`, 'oui'); break; }
           if (!peutIntervene(lui)) { dire('Il n\'a plus aucun Plan à retirer : avance.', 'non'); continue; }
           const x = intervene(lui); if (lui.pioche.length) lui.main.push(lui.pioche.pop()); dire(`Son Plan ${x} est retiré. Pas de Pre-plan dessus : il reprend la carte en main (404.4.2).`, 'oui'); break;
         }
@@ -381,7 +383,7 @@ const DECKS = [['Twilight Sparkle', 'Choisis le bon moment', 'livre', '#9a6be0',
 
   // ---------- 5. Un tour complet : l'exemple de la page Débuter et de la vidéo (files/debuter.md, tuto-scene.html) ----------
   async function tour() {
-    const moi = { stade: 0, plans: [1, 1, 1, 1], cases: [{ cout: 2, insp: 4, p: 0 }, { cout: 2, insp: 3, p: 2 }, null], scenes: [neuve(false), neuve(false), neuve(false)], main: [], pioche: [{ cout: 3, insp: 5, p: 4 }] };
+    const moi = { stade: 0, plans: [1, 1, 1, 1], cases: [{ cout: 2, insp: 4, p: 0 }, { cout: 2, insp: 3, p: 2 }, null], scenes: [neuve(false), neuve(false), neuve(false)], main: [], pioche: [{ cout: 1, insp: 2, p: 0 }, { cout: 3, insp: 5, p: 4 }] };
     const lui = { stade: 0, plans: [0, 1, 1, 1], cases: [{ cout: 2, insp: 4, p: 3 }, null, null], scenes: [neuve(false), neuve(false), neuve(false)], main: [], pioche: [{ cout: 3, insp: 5, p: 1 }, { cout: 1, insp: 2, p: 3 }] };
     moi.scenes.forEach(x => { x.incl = true; }); const T = table(moi, lui, 0, 4), { dire } = T;
     const ORDRE = [['r', 'Tes cartes sont redressées : tes Scènes peuvent repayer.', () => debutTour(moi)], ['p', 'Tu as pioché un personnage 3/5 : coût 3, Inspiration 5.', () => moi.main.push(moi.pioche.pop())], ['s', 'Une Scène de plus, face visible. Elle pourra donner +1.', () => moi.scenes.push(neuve(true))]];
@@ -399,7 +401,7 @@ const DECKS = [['Twilight Sparkle', 'Choisis le bon moment', 'livre', '#9a6be0',
   }
 
   // ---------- 6. La mini-partie ----------
-  // Raccourcis annoncés au joueur : départ à l'étape II (4 actions au lieu de 8), personnages sans effet, ni Événement ni Objet, tous les Inspo Boost à +1.
+  // Raccourcis annoncés au joueur : départ à l'étape II (4 actions au lieu de 8), personnages et Story sans effet, ni Événement ni Objet, tous les Inspo Boost à +1.
   const PAQUET = [[1, 2, 8], [2, 3, 6], [2, 4, 9], [3, 5, 9], [4, 6, 6], [5, 7, 4]];
   function joueur(visible) {
     const pioche = PAQUET.flatMap(([cout, insp, n]) => Array.from({ length: n }, () => ({ cout, insp, p: Math.floor(Math.random() * PONEYS.length) })));
@@ -418,7 +420,7 @@ const DECKS = [['Twilight Sparkle', 'Choisis le bon moment', 'livre', '#9a6be0',
     const moi = joueur(false), lui = joueur(true), T = table(moi, lui, 0, 1), { dire } = T;                         // Scène de départ : cachée pour le premier, visible pour le second (103.4.3)
     const finir = (gagne, x) => fin(6, gagne ? 'Tu as gagné !' : 'Il a gagné cette fois', x);
     T.consigne('Mini-partie', 'Le premier à l\'étape IV gagne. Tu commences.');
-    dire('Partie raccourcie : vous partez de l\'étape II, donc 4 actions pour gagner au lieu de 8. Les personnages n\'ont pas d\'effet, et chaque Scène face visible donne +1.');
+    dire('Partie raccourcie : vous partez de l\'étape II, donc 4 actions pour gagner au lieu de 8. Les personnages et les cartes Story n\'ont pas d\'effet, et chaque Scène face visible donne +1.');
     await T.bouton([['Commencer', 1]]);
     for (let t = 1; ; t++) {
       const aMoi = t % 2 === 1, j = aMoi ? moi : lui; debutTour(j);
@@ -438,10 +440,10 @@ const DECKS = [['Twilight Sparkle', 'Choisis le bon moment', 'livre', '#9a6be0',
   // ---------- Le menu et la fin ----------
   const JEUX = { 1: ['Pose ton premier poney', () => pose(0), ['Le coût se paie en inclinant autant de Scènes.', 'Un personnage se pose dans un emplacement vide.', 'On peut poser plusieurs personnages dans le même tour.']],
     2: ['Contact !', () => contact(0), ['Face à face, la plus basse Inspiration part.', 'À égalité, les deux partent.', 'Le gagnant garde sa place et ne fait rien d\'autre.', 'Aux deux premiers tours de la partie, il n\'y a pas de Contact (404.1).']],
-    3: ['La voie libre', () => voie(0), ['Personne en face de ton personnage : 1 action.', 'Promote fait avancer d\'une étape, sauf si l\'adversaire a un Plan sur cette étape.', 'Intervene retire son Plan le plus bas. Certains Plans ont un effet Pre-plan à ce moment-là, les autres reviennent dans sa main.', 'La partie complète demande 8 actions : 4 Plans à retirer et 4 étapes à monter.']],
+    3: ['La voie libre', () => voie(0), ['Personne en face de ton personnage : 1 action.', 'Promote fait avancer d\'une étape, sauf si l\'adversaire a un Plan sur cette étape.', 'Chaque carte Story a un effet, qui s\'applique quand tu y arrives. Celui de l\'étape I fait souvent piocher 1 carte.', 'Intervene retire son Plan le plus bas. Certains Plans ont un effet Pre-plan à ce moment-là, les autres reviennent dans sa main.', 'La partie complète demande 8 actions : 4 Plans à retirer et 4 étapes à monter.']],
     4: ['L\'Inspo Boost', () => boost(0), ['En Contact, retourner une Scène face visible donne un bonus.', 'Le joueur dont c\'est le tour décide d\'abord, l\'autre répond.', 'Une Scène face cachée paie encore, mais ne donne plus de bonus.', 'Sur les vraies cartes, beaucoup de Scènes n\'aident qu\'un poney précis : lis-les bien.']],
-    5: ['Un tour complet', tour, ['Starting : redresser, piocher 1 carte, ajouter 1 Scène.', 'Main : poser et payer ses cartes.', 'Contact : les 3 couloirs, un par un.', 'End : les bonus s\'arrêtent, et on garde 10 cartes au plus.', 'Il te restait 7 actions avant ce tour, et 5 maintenant.']],
-    6: ['Mini-partie', partie, ['Une voie laissée libre fait avancer l\'adversaire.', 'Garder des Scènes face visible, c\'est pouvoir répondre.', 'Une vraie partie ajoute les effets des personnages, les Événements et les Objets.']] };
+    5: ['Un tour complet', tour, ['Starting : redresser, piocher 1 carte, ajouter 1 Scène.', 'Main : poser et payer ses cartes.', 'Contact : les 3 couloirs, un par un.', 'Arriver sur une étape applique l\'effet de sa carte Story.', 'End : les bonus s\'arrêtent, et on garde 10 cartes au plus.', 'Il te restait 7 actions avant ce tour, et 5 maintenant.']],
+    6: ['Mini-partie', partie, ['Une voie laissée libre fait avancer l\'adversaire.', 'Garder des Scènes face visible, c\'est pouvoir répondre.', 'Une vraie partie ajoute les effets des personnages et des cartes Story, les Événements et les Objets.']] };
   function menu(actif) {
     const fait = memoire();
     zone.querySelector('.jeux-choix').replaceChildren(...Object.entries(JEUX).map(([n, [t]]) => { const b = el('button', { type: 'button', className: 'discret', textContent: `${n}. ${t}${fait[n] ? ' ✓' : ''}`, onclick: () => lancer(+n) }); b.setAttribute('aria-current', +n === actif); return b; }));

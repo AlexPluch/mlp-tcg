@@ -35,13 +35,13 @@ Tu n'as pas encore avancé dans ton histoire, mais tu as déjà retiré le Plan 
 1. **Starting :** tu redresses tes cartes, tu pioches 1 carte, un 3/5, et tu ajoutes ta 4e Scène, face visible.
 2. **Main :** tu inclines 3 Scènes et tu poses ton 3/5 à droite, où il n'y a personne en face.
 3. **Contact à gauche :** 4 contre 4, les deux partiraient. Tu retournes ta Scène face visible, qui donne +1 à ton personnage : 5 contre 4. L'adversaire n'a plus de Scène visible pour répondre, son personnage part.
-4. **Contact au milieu :** la voie est libre, tu as 1 action. Son Plan I n'est plus là : tu fais **Promote**, tu passes à l'étape I et tu appliques son effet.
+4. **Contact au milieu :** la voie est libre, tu as 1 action. Son Plan I n'est plus là : tu fais **Promote**, tu passes à l'étape I. Chaque carte Story a un effet, écrit dessus, qui s'applique quand tu y arrives : ici, tu pioches 1 carte.
 5. **Contact à droite :** la voie est libre aussi. Son Plan II bloque l'étape II : tu fais **Intervene**, et il reprend ce Plan en main.
 6. **End :** il te reste **5 actions**. À gauche, tu as gagné ton Contact, mais ça ne donne pas d'action : seule une voie libre fait avancer.
 
 Le détail de chaque phase est dans les [règles](regles.html#un-tour-402-a-405).
 
-## Les 6 mots à connaître
+## Les 7 mots à connaître
 
 Les cartes sont en anglais. Avec ces mots, tu peux déjà jouer. Tous les autres sont dans le [lexique](regles.html#lexique-les-mots-des-cartes).
 
@@ -50,6 +50,7 @@ Les cartes sont en anglais. Avec ces mots, tu peux déjà jouer. Tous les autres
 | Character | Un personnage, posé dans un des 3 emplacements |
 | Scene | Ton énergie : on incline des Scènes pour payer les cartes |
 | Inspiration | La force d'un personnage, en bas à droite de sa carte |
+| Story | Une des 4 cartes de ton histoire, de l'étape I à l'étape IV. Son effet s'applique quand tu y arrives |
 | Plan | Une carte face cachée sur une étape de l'histoire. Les Plans adverses bloquent ton avancée |
 | Promote | Avancer d'une étape dans ton histoire |
 | Intervene | Retirer un Plan adverse |

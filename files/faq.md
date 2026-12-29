@@ -63,6 +63,9 @@ Non, elle s'arrête à 0 (607.1). Un personnage à 0 n'est pas retiré pour auta
 ### Pourquoi je ne peux pas avancer ?
 Parce que l'adversaire a encore un Plan sur l'étape où tu veux aller. Exemple : pour passer de I à II, il ne doit plus avoir de Plan sur son étape II. Retire-le d'abord avec Intervene (404.4.1).
 
+### Pourquoi est-ce que je pioche en avançant ?
+Parce que chaque carte Story a un effet, écrit dessus. Il s'applique dès que ton personnage principal arrive sur cette étape (206.4 et 404.4.1). Celui de l'étape I fait souvent piocher 1 carte ; les autres changent d'une histoire à l'autre, lis les tiennes avant de jouer. À l'étape IV, tu gagnes la partie.
+
 ### Où va un Plan retiré ?
 S'il a un effet *Pre-plan*, l'effet s'applique et la carte va dans la Retirement Area. Sinon, son propriétaire la prend en main (404.4.2).
 
