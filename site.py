@@ -1046,11 +1046,11 @@ def page_poney(slug: str, v: dict, images: dict, extensions: list, poneys: dict)
     texte = f'{v["nom"]} – {v["joueur"]}, {v["place"]}, {v["tournoi"]}, {v["date"]}\n' + "\n".join(map(ligne, v["cartes"]))
     liens = [(identifiant(x), x) for x in re.findall(r"^## (.*)", md, re.M)]
     a_venir = next((g for g in extensions if g.get("deck") == slug), None)
-    corps = [f'<div class="tete-deck">{dessin(slug)}<div><h1>Deck {e(v["nom"])} : le guide</h1>{markdown(intro)}</div></div>', sommaire([liens[0], ("cles", "Cartes clés"), *liens[1:], *([("pistes", "Prochaines extensions")] if a_venir else []), ("liste", "Liste de tournoi")]),
-             '<p class="sous">La liste, les résultats et les textes des cartes sont sourcés. Les conseils sont une analyse '
-             "à partir de ces textes et des règles, pas encore testée en partie.</p>"]
+    corps = [f'<div class="tete-deck">{dessin(slug)}<div><h1>Deck {e(v["nom"])} : le guide</h1>{markdown(intro)}</div></div>', sommaire([liens[0], ("cles", "Cartes clés"), *liens[1:], *([("pistes", "Prochaines extensions")] if a_venir else []), ("liste", "Liste de tournoi")])]
     gagne, *autres = ("## " + suite).split("\n## ")
     corps += [markdown(gagne), '<h2 id="cles">Cartes clés</h2>', grille([{k: x for k, x in cartes[n].items() if k != "qte"} for n in v["cles"]], images, details=True),
+             '<p>La liste, les résultats et les textes des cartes sont sourcés. Les conseils sont une analyse '
+             "à partir de ces textes et des règles, pas encore testée en partie.</p>",
               *[markdown("## " + a) + (liste_chapitre_1(slug, images) if a.startswith("Version chapitre 1") else "") for a in autres],
               *([f'<h2 id="pistes">Des cartes des extensions suivantes</h2>{pistes(a_venir, images)}'] if a_venir else []),
               '<h2 id="liste">Une liste de tournoi</h2>',
@@ -1522,13 +1522,13 @@ def page_accueil(maj: str, meta: dict, poneys: dict, videos: str, actus: dict) -
 <p class="sous">Le jeu de cartes Mon Petit Poney de Kayou&nbsp;: règles, decks, méta et cartes traduites.</p>
 <p class="boutons"><a class="bouton" href="debuter.html">Apprendre à jouer</a> <a class="bouton clair" href="quiz.html">Quel poney es-tu ?</a></p></div>
 {(ASSETS / "scene-accueil.html").read_text(encoding="utf-8")}</section>
-<section class="apres-heros"><div><h2>Choisis ton deck</h2><p>Six poneys, six façons de jouer. Chaque guide explique comment gagner avec, et comment le battre.</p>
-<ul class="tuiles serrees">{tuiles}</ul></div></section>
-<section><h2>Jamais joué ?</h2><div class="debut"><video controls preload="none" playsinline poster="{videos}mini-tcg.jpg" src="{videos}mini-tcg.mp4" aria-label="Le My Little Pony TCG en 25 secondes, avec musique et textes affichés"></video>
+<section class="apres-heros"><div><h2>Jamais joué ?</h2><div class="debut"><video controls preload="none" playsinline poster="{videos}mini-tcg.jpg" src="{videos}mini-tcg.mp4" aria-label="Le My Little Pony TCG en 25 secondes, avec musique et textes affichés"></video>
 <div><ol><li><span>Raconte une <strong>histoire en 4 étapes</strong> : le premier à l'étape IV gagne.</span></li>
 <li><span>Pour avancer, il faut un personnage <strong>sans adversaire en face</strong>, dans l'un des 3 couloirs.</span></li>
 <li><span>Face à face, celui qui a le plus d'<strong>Inspiration</strong> reste. L'autre part.</span></li></ol>
-<p class="boutons"><a class="bouton" href="premiere-partie.html">Apprendre en jouant</a> <a class="bouton clair" href="debuter.html">Débuter, pas à pas</a></p></div></div></section>
+<p class="boutons"><a class="bouton" href="premiere-partie.html">Apprendre en jouant</a> <a class="bouton clair" href="debuter.html">Débuter, pas à pas</a></p></div></div></div></section>
+<section><h2>Choisis ton deck</h2><p>Six poneys, six façons de jouer. Chaque guide explique comment gagner avec, et comment le battre.</p>
+<ul class="tuiles serrees">{tuiles}</ul></section>
 <section><h2>Joue tout de suite</h2><div class="jeux">
 <div class="jeu quiz"><h2>Quel poney es-tu ?</h2><p>Six questions, et le deck qui te ressemble.</p><a class="bouton clair" href="quiz.html">Faire le quiz</a><div class="eventail" aria-hidden="true">{eventail}</div></div>
 <div class="jeu defi"><h2>Le défi du jour</h2><p>Trois Contacts à résoudre contre un adversaire parfait. Le même pour tout le monde.</p><a class="bouton clair" href="defi.html">Relever le défi</a></div></div></section>
