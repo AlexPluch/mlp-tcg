@@ -1215,7 +1215,7 @@ def page_mentions() -> str:
 <ul><li><strong>Qui s'en occupe :</strong> l'éditeur du site, à l'adresse <a href="mailto:contact@poneytcg.fr">contact@poneytcg.fr</a>.</li>
 <li><strong>Pour quoi faire :</strong> te répondre, et publier ce que tu proposes si tu es d'accord. Jamais de publicité, de revente ni de liste de diffusion.</li>
 <li><strong>Sur quelle base :</strong> mon intérêt légitime à répondre aux messages reçus, et ton accord pour publier ton pseudo. Tu peux le retirer quand tu veux.</li>
-<li><strong>Qui les voit :</strong> moi, et les services qui acheminent et gardent les messages : OVHcloud (France) et Microsoft (États-Unis).</li>
+<li><strong>Qui les voit :</strong> moi, et le service qui achemine et garde les messages : OVHcloud (France). Les messages reçus avant le 31 décembre 2026 sont aussi passés par Microsoft (États-Unis).</li>
 <li><strong>Combien de temps :</strong> un an au plus après notre dernier échange, puis je supprime les messages.</li>
 <li><strong>Tes droits :</strong> demander à voir tes données, à les corriger, à les effacer ou à en limiter l'usage, et t'opposer à cet usage. Écris-moi : je réponds en un mois au plus. Si ma réponse ne te convient pas, tu peux <a href="https://www.cnil.fr/fr/plaintes">te plaindre à la CNIL</a>.</li></ul>
 <p>Tu as moins de 15 ans ? Demande à un parent avant de m'écrire, et ne donne ni ton nom complet, ni ton adresse, ni ton école.</p>
