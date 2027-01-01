@@ -29,18 +29,19 @@ SCENE, SORTIE = RACINE / "assets" / "recap-scene.html", RACINE / "output"
 DOCS = RACINE / "docs"
 SITE = "poneytcg.fr"                             # à changer en même temps que SITE dans site.py
 IPS, CHROMES = 30, 5
-SON = ["-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000"]
+SON = ["-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=.75:attack=2:release=60:level=false", "-ar", "48000"]
 NOMS = {"twilight-sparkle": "Twilight Sparkle", "rainbow-dash": "Rainbow Dash", "fluttershy": "Fluttershy", "applejack": "Applejack", "rarity": "Rarity", "pinkie-pie": "Pinkie Pie"}
 # Rangs français dessinés par FRANCE dans la scène : à changer aux deux endroits
 FRANCE = [["twilight-sparkle"], ["rainbow-dash", "fluttershy", "applejack"], ["rarity", "pinkie-pie"]]
 
 # Pour la musique (musique.py) : coupes = passages en étoile, sur un premier temps (1 s + 1,5 s par mesure) ; coups = ce qui tombe à l'image ; eclats = révélations ;
 # attente = passages où la musique retient son souffle avant une réponse ; ton = hauteur, en demi-tons
+# style = epique (par défaut), taverne, duel ou velours : on alterne dans cet ordre, jamais deux fois le même de suite
 # generique = seconde où s'insère le générique (assets/generique.js, 1,5 s), juste après l'accroche : une des coupes, 4 en général. À mettre dans toute nouvelle vidéo.
 # Les autres temps et « duree » restent ceux de la vidéo sans générique : avec_generique décale tout. Les vidéos publiées avant le 2026-12-29 n'en ont pas.
 VIDEOS = {
     "tcg": {
-        "ton": 0, "coupes": [4, 7, *(10 + 1.5 * i for i in range(6)), 19, 22], "coups": [8.25, 8.57, 8.89], "eclats": [],
+        "style": "taverne", "ton": 0, "coupes": [4, 7, *(10 + 1.5 * i for i in range(6)), 19, 22], "coups": [8.25, 8.57, 8.89], "eclats": [],
         "texte": """Le My Little Pony TCG, c'est quoi ? 🌈 Le jeu de cartes expliqué en 25 secondes ✨
 Et toi, tu joues quel poney ? Dis-le en commentaire 👇
 
@@ -71,7 +72,7 @@ Site de fan, non officiel.
 #MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #Meta #JeuDeCartes
 """},
     "regles": {
-        "ton": 3, "duree": 30.5, "coupes": [4 + 4.5 * i for i in range(6)], "coups": [4.95, 9.4, 15.4, 23.0], "eclats": [6 + 4.5 * i for i in range(5)],
+        "style": "duel", "ton": 3, "duree": 30.5, "coupes": [4 + 4.5 * i for i in range(6)], "coups": [4.95, 9.4, 15.4, 23.0], "eclats": [6 + 4.5 * i for i in range(5)],
         "texte": """5 règles du My Little Pony TCG qu'on oublie tout le temps 🙈 Tu les avais toutes ?
 Dis ton score sur 5 en commentaire 👇
 
@@ -81,7 +82,7 @@ Site de fan, non officiel.
 #MyLittlePonyTCG #MLPTCG #MyLittlePony #TCG #JeuDeCartes #Regles
 """},
     "mulligan": {
-        "ton": -3, "duree": 33.5, "coupes": [4, 14.5, 25, 29.5], "coups": [7, 8, 9, 17.5, 18.5, 19.5], "eclats": [10, 20.5], "attente": [(7, 10), (17.5, 20.5)],
+        "style": "velours", "ton": -3, "duree": 33.5, "coupes": [4, 14.5, 25, 29.5], "coups": [7, 8, 9, 17.5, 18.5, 19.5], "eclats": [10, 20.5], "attente": [(7, 10), (17.5, 20.5)],
         "texte": """Tu gardes ou tu renvoies ? ⏱️ Réponds avant la fin du compte à rebours !
 Le repère : 2 personnages à 3 ou moins, dont un à 1 ou 2.
 
@@ -214,7 +215,7 @@ def main() -> None:
         texte = VIDEOS[nom]["texte"].format(site=SITE, total=sum(decks.values()), premier=decks["rainbow-dash"])
         duree, g = avec_generique(VIDEOS[nom]).get("duree", 26), VIDEOS[nom].get("generique")
         adresse += f"&generique={g}" if g else ""
-        print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt{f' et docs/mini-{nom}.mp4, .jpg' if VIDEOS[nom].get("site", True) else ""}, {f'générique à {g} s' if g else 'sans générique'}")
+        print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt{f' et docs/mini-{nom}.mp4, .jpg' if VIDEOS[nom].get("site", True) else ""}, {f'générique à {g} s' if g else 'sans générique'}, musique {VIDEOS[nom].get('style', 'epique')}")
         if a.dry_run:
             print(f"  aperçu : {adresse}&t=8")
         elif a.musique_seulement:
