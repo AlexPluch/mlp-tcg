@@ -1,12 +1,21 @@
 <!DOCTYPE html><html lang="fr"><meta charset="utf-8"><title>Récap vidéo</title>
 <!-- Scène de recap_video.py : render(t) dessine l'image à la seconde t. Tout est dessiné ici : aucun visuel Hasbro ou Kayou. -->
 <style>body{margin:0;background:#000}canvas{display:block}</style><canvas id="c" width="1080" height="1920"></canvas>
-<script>const W = 1080, H = 1920, g = document.getElementById('c').getContext('2d');</script>
+<script>const W = 1080, H = 1920; let g = document.getElementById('c').getContext('2d');</script>
 <script src="dessins.js"></script>
 <script src="generique.js"></script>
+<script src="mascotte.js"></script>
 <script>
 const Q = new URLSearchParams(location.search), SITE = Q.get('site') || 'poneytcg.fr', VIDEO = Q.get('video') || 'tcg';   // tcg, poney, meta, regles, mulligan ou decks
 const DUREE = 26;
+// Pioche présente la vidéo (« pioche » dans VIDEOS de recap_video.py). Sans ce réglage, un petit poney traverse l'accroche et la fin, comme avant.
+const PIOCHE = Q.has('pioche');
+const parle = (t, a, b) => t > a && t < b ? .15 + .75 * Math.abs(Math.sin(t * 11) * Math.sin(t * 4.3 + 1)) : 0;   // bouche qui parle, de a à b
+function pioche(t, x, y, e, o, arrivee = 0) {   // arrivee : seconde où elle bondit depuis le bas ; y = centre de la tête
+  const k = prog(t, arrivee, .5); if (k <= 0) return;
+  const sol = y + 432 * e, p = rebond(k); g.fillStyle = '#2f6b5033'; g.beginPath(); g.ellipse(x, sol, 215 * e * borne(p), 26 * e, 0, 0, TAU); g.fill();
+  mascotte(x, mix(y + 1100, y, p), e, { t, clin: (t + .9) % 2.3 < .13 ? 1 : 0, ...o });
+}
 function paysage(t, { arc = 1, haut = ['#8f7be0', '#d59be4', '#ffc3d4', '#ffe9c9'], ch = 1, defile = 60 } = {}) {
   g.fillStyle = degrade(0, 1500, ...haut); g.fillRect(0, 0, W, H);
   const s = g.createRadialGradient(W / 2, 1180, 40, W / 2, 1180, 780); s.addColorStop(0, '#fff6dccc'); s.addColorStop(1, '#fff6dc00'); g.fillStyle = s; g.fillRect(0, 0, W, H);
@@ -37,6 +46,7 @@ function but(t) {   // 4 à 7 s : l'histoire en 4 étapes ; 7 à 10 s : le face-
     g.lineCap = 'round'; g.setLineDash([2, 34]); g.strokeStyle = '#fff'; g.lineWidth = 16; g.beginPath(); P.forEach(p => g.lineTo(...p)); g.stroke(); g.setLineDash([]);
     P.forEach(([x, y], i) => { const k = rebond(prog(u, .25 + i * .1, .4)), vu = av >= i - .02; rond(x, y, 82 * k, '#fff'); rond(x, y, 68 * k, vu ? (i === 3 ? '#ffc93c' : '#e0559b') : '#c9b6f0'); place(x, y + 6, k, 0, () => { g.font = `700 62px ${POLICE}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(['I', 'II', 'III', 'IV'][i], 0, 0); }); });
     const x = mix(P[n][0], P[n + 1][0], q), y = mix(P[n][1], P[n + 1][1], q) - 128 - 90 * Math.sin(PI * q); for (let i = 1; i < 7; i++) eclat(x - i * 26, y + i * 14 + 8 * Math.sin(i * 3 + t * 9), 24 - i * 3, .8 - i * .1, '#fff3b8'); etoile(x, y, 50, '#ffd23f', Math.sin(t * 6) * .25);
+    if (PIOCHE) pioche(t, 715, 1430, .8, u < 2.5 ? { pose: 'pense', humeur: u < 1.2 ? 'malin' : 'content' } : { pose: 'victoire', humeur: 'surpris' }, 4.15);
     if (u > 2.5) for (let i = 0; i < 26; i++) { const d = sortie(prog(u, 2.5, .6)), a = i * TAU / 26; etoile(880 + 270 * d * Math.cos(a), 840 + 270 * d * Math.sin(a), 17 * (1 - d) + 2, ARC[i % 6], a); }
   } else {
     const v = t - 7; texte('Trois couloirs', 380, 104, { t: v, a: .05 }); texte('Le plus inspiré reste !', 510, 68, { t: v, a: .4, c: '#fff', bord: '#7a4a9c' });
@@ -51,20 +61,23 @@ function starter(t) {   // 19 à 22 s
   const u = t - 19; paysage(t, { ch: 0, haut: ['#f49ac1', '#ffc0d3', '#ffe2c9', '#fff6da'] }); texte('Un starter suffit', 380, 112, { t: u, a: .1 }); texte('Un deck complet, prêt à jouer', 520, 62, { t: u, a: .4, c: '#fff', bord: '#a5407c' });
   const o = sortie(prog(u, .55, .6)); for (let i = 0; i < 6; i++) { const a = (i - 2.5) * .27 * o; carte(W / 2 + 560 * Math.sin(a) * o, 1235 - 330 * o * Math.cos(a), .92, a, ['#ff9ec4', '#f28fb8', '#e56fa6', '#e56fa6', '#f28fb8', '#ff9ec4'][i], null); }
   const k = rebond(prog(u, 0, .4)); place(W / 2, 1290, k, 0, () => { g.shadowColor = '#4a1f6655'; g.shadowBlur = 30; g.shadowOffsetY = 16; boite(-215, -120, 430, 330, 28, '#c2408a'); g.shadowColor = 'transparent'; boite(-215, -120, 430, 74, [28, 28, 0, 0], '#e56fa6'); etoile(0, 78, 78, '#ffe07a', Math.sin(t * 3) * .12); }); paillettes(t, 26, 300, 600, 1300);
+  if (PIOCHE) pioche(t, 235, 1400, .72, { pose: 'salut', humeur: 'malin', bouche: parle(u, 1, 2.3) }, 19.5);
 }
 
 function fin(t, l1 = 'Tout est expliqué', l2 = 'en français', debut = 22) {   // les 4 dernières secondes
-  const u = t - debut; paysage(t, { arc: doux(prog(u, .1, 1)), defile: 200, ch: .9, haut: ['#5d4fb8', '#a879d6', '#ffb0cb', '#ffe3bd'] }); paillettes(t, 40, 500, 0, 900);
+  const u = t - debut; paysage(t, { arc: doux(prog(u, .1, 1)), defile: PIOCHE ? 30 : 200, ch: PIOCHE ? 0 : .9, haut: ['#5d4fb8', '#a879d6', '#ffb0cb', '#ffe3bd'] }); paillettes(t, 40, 500, 0, 900);
   texte(l1, 330, 100, { t: u, a: .15 }); texte(l2, 446, l2.length > 16 ? 84 : 100, { t: u, a: .4, c: '#c2307e' });
-  poney(mix(-320, 540, sortie(prog(u, .1, 1.7))) + 14 * Math.sin(t * 2), 1560, 1.02, t * 1.9);
+  if (PIOCHE) pioche(t, W / 2 - 15, 1100 - 46 * Math.abs(Math.sin((u - .8) * 6)) * borne(1 - (u - .8) / 1.4) * (u > .8), 1.18, u < 2.2 ? { pose: 'victoire', humeur: 'fier', bouche: .8 } : { pose: 'salut', bouche: parle(u, 2.2, 3.5) }, debut + .1);
+  else poney(mix(-320, 540, sortie(prog(u, .1, 1.7))) + 14 * Math.sin(t * 2), 1560, 1.02, t * 1.9);
   const k = rebond(prog(u, .8, .5)); place(W / 2, 592, k, 0, () => { g.shadowColor = '#4a1f6655'; g.shadowBlur = 26; g.shadowOffsetY = 10; boite(-430, -62, 860, 124, 62, '#fff'); g.shadowColor = 'transparent'; g.font = `700 54px ${POLICE}`; g.fillStyle = '#5b2a72'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(SITE, 0, 6); });
   g.globalAlpha = prog(u, 1.2, .5); boite(W / 2 - 330, 1772, 660, 62, 31, '#2b1f3dcc'); g.font = `400 32px ${POLICE}`; g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText('Site de fan, non officiel. Dessins originaux.', W / 2, 1806); g.globalAlpha = 1;
 }
 
 function titre(t, l1 = 'Le My Little Pony TCG', l2 = 'en 25 secondes', haut) {   // 0 à 4 s
-  paysage(t, { arc: doux(prog(t, 0, 1.1)), defile: 200, ...(haut && { haut }) }); paillettes(t, 40, 20, 0, 1000);
+  paysage(t, { arc: doux(prog(t, 0, 1.1)), defile: PIOCHE ? 30 : 200, ...(PIOCHE && { ch: 0 }), ...(haut && { haut }) }); paillettes(t, 40, 20, 0, 1000);
   const a = PI + PI * doux(prog(t, 0, 1.1)); if (t < 1.4) { const x = W / 2 + 415 * Math.cos(a), y = 1260 + 415 * Math.sin(a); for (let i = 0; i < 12; i++) eclat(x + 70 * (alea(i + Math.floor(t * 20)) - .5) * 2, y + 140 * (alea(i * 3 + Math.floor(t * 20)) - .5), 30 * alea(i + 2), 1.4 - t, '#fffbe0'); }
   texte(l1, 350, l1.length > 19 ? 96 : 108, { t, a: -.25 }); texte(l2, 480, l2.length > 22 ? 78 : l2.length > 16 ? 90 : 112, { t, a: .35, c: '#c2307e' });
+  if (PIOCHE) return pioche(t, W / 2 - 15, 1060, 1.18, { pose: t < 2.9 ? 'salut' : 'presente', bouche: parle(t, .6, 3.4) });
   poney(mix(-300, 1420, prog(t, .1, 3.9)), 1560, 1.02, t * 1.9); for (let i = 0; i < 14; i++) { const q = (t * 1.3 + i / 14) % 1; etoile(mix(-300, 1420, prog(t, .1, 3.9)) - 250 - 260 * q, 1500 + 90 * Math.sin(i * 5) - 40 * q, 20 * (1 - q), ARC[i % 6], i + t); }
 }
 

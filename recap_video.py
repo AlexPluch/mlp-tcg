@@ -9,7 +9,7 @@
 Tout est dessiné et composé ici : aucun personnage, logo, visuel de carte ni musique de Hasbro ou Kayou.
 Vidéos : tcg (le jeu en 25 s), poney (quel poney es-tu ?), meta et decks (chiffres de assets/meta.json),
          regles (5 règles qu'on oublie), mulligan (garder ou mulligan ?), defi1 (« À toi de jouer » : une situation, un compte à rebours, la réponse).
-Usage : python3 -I recap_video.py [--dry-run] [--seulement meta] [--site-seulement] [--musique-seulement]
+Usage : python3 -I recap_video.py [--dry-run] [--seulement meta] [--site-seulement] [--musique-seulement] [--essai-pioche]
 Dépendances déjà présentes : google-chrome, ffmpeg, node (pour piloter Chrome), python3-numpy.
 """
 import argparse
@@ -37,6 +37,7 @@ FRANCE = [["twilight-sparkle"], ["rainbow-dash", "fluttershy", "applejack"], ["r
 # Pour la musique (musique.py) : coupes = passages en étoile, sur un premier temps (1 s + 1,5 s par mesure) ; coups = ce qui tombe à l'image ; eclats = révélations ;
 # attente = passages où la musique retient son souffle avant une réponse ; ton = hauteur, en demi-tons
 # style = epique (par défaut), taverne, duel ou velours : on alterne dans cet ordre, jamais deux fois le même de suite
+# pioche = True : la mascotte (assets/mascotte.js) présente la vidéo à la place du poney qui passe ; à mettre dans les prochaines vidéos, pas dans celles déjà publiées ou programmées
 # generique = seconde où s'insère le générique (assets/generique.js, 1,5 s), juste après l'accroche : une des coupes, 4 en général. À mettre dans toute nouvelle vidéo.
 # Les autres temps et « duree » restent ceux de la vidéo sans générique : avec_generique décale tout. Les vidéos publiées avant le 2026-12-29 n'en ont pas.
 VIDEOS = {
@@ -178,8 +179,9 @@ def changer_musique(nom: str) -> None:
     print(f"ok : {cible}, nouvelle musique")
 
 
-def produire(nom: str, adresse: str, texte: str) -> None:
-    cible, total, debut = SORTIE / f"recap-{nom}.mp4", int(avec_generique(VIDEOS[nom]).get("duree", 26) * IPS), time.time()
+def produire(nom: str, adresse: str, texte: str, essai: bool = False) -> None:
+    cible, total, debut = (SORTIE / "essai-pioche" if essai else SORTIE) / f"recap-{nom}.mp4", int(avec_generique(VIDEOS[nom]).get("duree", 26) * IPS), time.time()
+    cible.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="recap-", ignore_cleanup_errors=True) as d:
         dossier = Path(d)
         (dossier / "capture.cjs").write_text(CAPTURE, encoding="utf-8")
@@ -192,7 +194,8 @@ def produire(nom: str, adresse: str, texte: str) -> None:
                         *SON, "-movflags", "+faststart", "-shortest", str(cible)], check=True)
         cible.with_suffix(".jpg").write_bytes((dossier / f"{int(2.2 * IPS):04d}.jpg").read_bytes())
     cible.with_suffix(".txt").write_text(texte, encoding="utf-8")
-    version_site(nom)
+    if not essai:
+        version_site(nom)
     print(f"ok : {cible} ({cible.stat().st_size / 1e6:.1f} Mo, {time.time() - debut:.0f} s de calcul)")
 
 
@@ -202,7 +205,10 @@ def main() -> None:
     p.add_argument("--seulement", choices=VIDEOS)
     p.add_argument("--site-seulement", action="store_true", help="refait seulement docs/mini-*.mp4 à partir de output/")
     p.add_argument("--musique-seulement", action="store_true", help="refait le son de output/recap-*.mp4, sans recalculer les images")
+    p.add_argument("--essai-pioche", action="store_true", help="essai avec la mascotte dans output/essai-pioche/ : ni output/recap-*, ni docs/ ne changent")
     a = p.parse_args()
+    if a.essai_pioche and (not a.seulement or a.site_seulement or a.musique_seulement):
+        p.error("--essai-pioche s'utilise avec --seulement <nom>, sans autre option que --dry-run")
     meta = json.loads((RACINE / "assets" / "meta.json").read_text(encoding="utf-8"))
     decks = meta["decembre"]
     if [[x[0] for x in r["poneys"]] for r in meta["france"]] != FRANCE:
@@ -215,6 +221,11 @@ def main() -> None:
         texte = VIDEOS[nom]["texte"].format(site=SITE, total=sum(decks.values()), premier=decks["rainbow-dash"])
         duree, g = avec_generique(VIDEOS[nom]).get("duree", 26), VIDEOS[nom].get("generique")
         adresse += f"&generique={g}" if g else ""
+        adresse += "&pioche=1" if a.essai_pioche or VIDEOS[nom].get("pioche") else ""
+        if a.essai_pioche:
+            print(f"essai avec Pioche : {duree * IPS:.0f} images → output/essai-pioche/recap-{nom}.mp4, .jpg, .txt (rien d'autre n'est écrit)")
+            print(f"  aperçu : {adresse}&t=8") if a.dry_run else produire(nom, adresse, texte, essai=True)
+            continue
         print(f"{nom} : {duree * IPS:.0f} images, {duree} s → output/recap-{nom}.mp4, .jpg, .txt{f' et docs/mini-{nom}.mp4, .jpg' if VIDEOS[nom].get("site", True) else ""}, {f'générique à {g} s' if g else 'sans générique'}, musique {VIDEOS[nom].get('style', 'epique')}")
         if a.dry_run:
             print(f"  aperçu : {adresse}&t=8")
